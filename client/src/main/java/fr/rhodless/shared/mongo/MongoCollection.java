@@ -2,6 +2,7 @@ package fr.rhodless.shared.mongo;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.LongSerializationPolicy;
 import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.model.UpdateOptions;
 import com.mongodb.client.result.InsertOneResult;
@@ -23,7 +24,10 @@ public abstract class MongoCollection {
             .int64Converter((value, writer) -> writer.writeNumber(value.toString()))
             .build();
 
-    protected static final Gson gson = new GsonBuilder().create();
+    protected static final Gson GSON = new GsonBuilder()
+            .setLongSerializationPolicy(LongSerializationPolicy.STRING)
+            .setPrettyPrinting()
+            .create();
 
     protected com.mongodb.reactivestreams.client.MongoCollection<Document> collection;
     protected String collectionName;
@@ -52,7 +56,7 @@ public abstract class MongoCollection {
         if (sort != null) {
             req = req.sort(sort);
         }
-        return Mono.from(req.first()).map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+        return Mono.from(req.first()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
     }
 
     public Mono<Document> findOne(Bson query) {
@@ -60,11 +64,11 @@ public abstract class MongoCollection {
     }
 
     public <T> Flux<T> findAll(Class<T> clazz) {
-        return Flux.from(collection.find()).map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+        return Flux.from(collection.find()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
     }
 
     public <T> Flux<T> find(Class<T> clazz, Bson query) {
-        return Flux.from(collection.find(query)).map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+        return Flux.from(collection.find(query)).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
     }
 
     public Mono<Long> count(Bson query) {
@@ -83,7 +87,7 @@ public abstract class MongoCollection {
         return Mono.from(
                 collection.replaceOne(
                         query,
-                        Document.parse(gson.toJson(obj)),
+                        Document.parse(GSON.toJson(obj)),
                         new ReplaceOptions().upsert(
                                 upsert)));
     }
@@ -102,12 +106,12 @@ public abstract class MongoCollection {
 
     public Mono<InsertOneResult> insert(Object obj) {
         // Convert the object to json and insert it.
-        return Mono.from(collection.insertOne(Document.parse(gson.toJson(obj))));
+        return Mono.from(collection.insertOne(Document.parse(GSON.toJson(obj))));
     }
 
     public <T> Flux<T> aggregate(Class<T> clazz, Bson... pipeline) {
         return Flux.from(collection.aggregate(Arrays.asList(pipeline)))
-                .map(document -> gson.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+                .map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
     }
 
     public Flux<Document> aggregate(Bson... pipeline) {
