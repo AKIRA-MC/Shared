@@ -23,7 +23,7 @@ public abstract class MongoCollection {
             .int64Converter((value, writer) -> writer.writeNumber(value.toString()))
             .build();
 
-    protected Gson gson;
+    protected static final Gson gson = new GsonBuilder().create();
 
     protected com.mongodb.reactivestreams.client.MongoCollection<Document> collection;
     protected String collectionName;
@@ -33,7 +33,6 @@ public abstract class MongoCollection {
         this.collectionName = collectionName;
 
         this.collection.listIndexes();
-        this.gson = new GsonBuilder().create();
     }
 
     public static Bson equalsIgnoreCase(String key, String value) {
