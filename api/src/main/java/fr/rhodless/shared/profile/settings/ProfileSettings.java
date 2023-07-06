@@ -1,0 +1,21 @@
+package fr.rhodless.shared.profile.settings;
+
+public interface ProfileSettings {
+    MessagesSettings getMessagesSettings();
+
+    void setMessagesSettings(MessagesSettings messagesSettings);
+
+    boolean isMessagesSound();
+
+    void setMessagesSound(boolean messagesSound);
+
+    boolean isFriendRequests();
+
+    void setFriendRequests(boolean friendRequests);
+
+    boolean isNotifications();
+
+    void setNotifications(boolean notifications);
+
+    boolean isGameNotifications();
+}
