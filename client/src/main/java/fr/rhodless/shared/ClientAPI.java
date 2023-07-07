@@ -1,7 +1,9 @@
 package fr.rhodless.shared;
 
+import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.mongo.MongoHandler;
-import fr .rhodless.shared.profile.ClientProfileHandler;
+import fr.rhodless.shared.profile.ClientProfileHandler;
+import fr.rhodless.shared.rabbitmq.ClientProtocolHandler;
 import lombok.Getter;
 
 import java.util.logging.Logger;
@@ -15,6 +17,8 @@ public class ClientAPI implements API.Implementation {
 
     private final MongoHandler mongoHandler;
     private final ClientProfileHandler profileHandler;
+    private final HazelcastHandler hazelcastHandler;
+    private final ClientProtocolHandler protocolHandler;
 
     public ClientAPI(Logger logger) {
         instance = this;
@@ -23,5 +27,7 @@ public class ClientAPI implements API.Implementation {
 
         this.mongoHandler = new MongoHandler(this);
         this.profileHandler = new ClientProfileHandler(this);
+        this.hazelcastHandler = new HazelcastHandler(this);
+        this.protocolHandler = new ClientProtocolHandler(this);
     }
 }

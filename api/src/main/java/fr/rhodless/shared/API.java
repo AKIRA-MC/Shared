@@ -1,6 +1,7 @@
 package fr.rhodless.shared;
 
 import fr.rhodless.shared.profile.ProfileHandler;
+import fr.rhodless.shared.rabbitmq.ProtocolHandler;
 
 import java.util.logging.Logger;
 
@@ -23,9 +24,15 @@ public class API {
         return implementation.getProfileHandler();
     }
 
+    public static ProtocolHandler getProtocolHandler() {
+        return implementation.getProtocolHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
         ProfileHandler getProfileHandler();
+
+        ProtocolHandler getProtocolHandler();
     }
 }

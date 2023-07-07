@@ -7,7 +7,7 @@ import java.util.Collection;
 import java.util.UUID;
 
 public interface ProfileHandler {
-    Collection<Profile> getProfiles();
+    Collection<Profile> getOnlineProfiles();
 
     Profile getProfile(UUID uniqueId);
 
@@ -17,7 +17,11 @@ public interface ProfileHandler {
 
     ProfileResult loadProfile(UUID uniqueId);
 
-    CustomResult<Boolean> hasProfile(UUID uniqueId);
+    Profile createProfile(UUID uniqueId, String name, boolean online);
+
+    boolean hasProfile(UUID uniqueId);
+
+    boolean hasProfile(String name);
 
     ProfileResult loadProfile(String name);
 }
