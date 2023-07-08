@@ -37,7 +37,7 @@ public class ClientProfileHandler implements ProfileHandler {
     }
 
     public Map<UUID, Profile> getOnlineProfilesMap() {
-        return onlineProfiles;
+        return this.onlineProfiles;
     }
 
     public Profile getProfile(UUID uuid) {
