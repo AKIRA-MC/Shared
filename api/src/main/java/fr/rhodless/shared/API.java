@@ -1,5 +1,6 @@
 package fr.rhodless.shared;
 
+import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.rhodless.shared.profile.ProfileHandler;
 import fr.rhodless.shared.rabbitmq.ProtocolHandler;
 
@@ -28,11 +29,17 @@ public class API {
         return implementation.getProtocolHandler();
     }
 
+    public static ListeningScheduledExecutorService getExecutorService() {
+        return implementation.getExecutorService();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
         ProfileHandler getProfileHandler();
 
         ProtocolHandler getProtocolHandler();
+
+        ListeningScheduledExecutorService getExecutorService();
     }
 }

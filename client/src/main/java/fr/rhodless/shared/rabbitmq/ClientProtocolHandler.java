@@ -184,7 +184,14 @@ public class ClientProtocolHandler implements ProtocolHandler {
             output.writeLong(clientId.getLeastSignificantBits());
             packet.write(output);
 
-            channel.basicPublish("", packet.getClass().getSimpleName(), null, output.toByteArray());
+            API.getExecutorService().execute(() -> {
+                try {
+                    channel.basicPublish("", packet.getClass().getSimpleName(), null, output.toByteArray());
+                } catch (IOException e) {
+                    API.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
+                    e.printStackTrace();
+                }
+            });
         } catch (IOException e) {
             API.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
             e.printStackTrace();
