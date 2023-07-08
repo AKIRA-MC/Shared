@@ -1,11 +1,14 @@
 package fr.rhodless.shared;
 
+import com.google.common.util.concurrent.ListeningScheduledExecutorService;
+import com.google.common.util.concurrent.MoreExecutors;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.messaging.listeners.ProfileUpdateListener;
 import fr.rhodless.shared.messaging.packets.ProfileUpdatePacket;
 import fr.rhodless.shared.mongo.MongoHandler;
 import fr.rhodless.shared.profile.ClientProfileHandler;
 import fr.rhodless.shared.rabbitmq.ClientProtocolHandler;
+import fr.rhodless.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;
 
 import java.util.logging.Logger;
@@ -21,6 +24,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientProfileHandler profileHandler;
     private final HazelcastHandler hazelcastHandler;
     private final ClientProtocolHandler protocolHandler;
+    private final ListeningScheduledExecutorService executorService;
 
     public ClientAPI(Logger logger) {
         instance = this;
@@ -31,11 +35,13 @@ public class ClientAPI implements API.Implementation {
         this.profileHandler = new ClientProfileHandler(this);
         this.hazelcastHandler = new HazelcastHandler(this);
         this.protocolHandler = new ClientProtocolHandler(this);
+        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
 
         this.registerPackets();
     }
 
     private void registerPackets() {
+        // Profile update
         protocolHandler.registerPacket(ProfileUpdatePacket.class);
         protocolHandler.registerListener(new ProfileUpdateListener());
     }

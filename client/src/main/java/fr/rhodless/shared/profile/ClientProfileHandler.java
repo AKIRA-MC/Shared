@@ -78,7 +78,7 @@ public class ClientProfileHandler implements ProfileHandler {
         this.playersCache.setAsync(profile.getUniqueId(), clientProfile);
         this.clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
 
-        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
+        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile.getUniqueId()));
     }
 
     @Override
