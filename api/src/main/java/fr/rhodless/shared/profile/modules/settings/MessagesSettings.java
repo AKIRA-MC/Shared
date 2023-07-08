@@ -1,4 +1,4 @@
-package fr.rhodless.shared.profile.settings;
+package fr.rhodless.shared.profile.modules.settings;
 
 public enum MessagesSettings {
     EVERYONE,

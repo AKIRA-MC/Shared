@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
  * @author Hugo
  */
 public abstract class Packet {
-    public abstract void write(DataOutput input) throws IOException;
+    public abstract void write(DataOutput output) throws IOException;
 
     public abstract void read(DataInput input) throws IOException;
 

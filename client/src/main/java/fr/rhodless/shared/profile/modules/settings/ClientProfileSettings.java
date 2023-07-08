@@ -1,5 +1,7 @@
-package fr.rhodless.shared.profile.settings;
+package fr.rhodless.shared.profile.modules.settings;
 
+import fr.rhodless.shared.profile.modules.settings.MessagesSettings;
+import fr.rhodless.shared.profile.modules.settings.ProfileSettings;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;

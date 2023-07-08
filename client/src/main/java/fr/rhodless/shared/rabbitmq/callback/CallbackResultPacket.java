@@ -23,11 +23,11 @@ public class CallbackResultPacket extends Packet {
     private String data;
 
     @Override
-    public void write(DataOutput input) throws IOException {
-        input.writeLong(callbackId.getMostSignificantBits());
-        input.writeLong(callbackId.getLeastSignificantBits());
+    public void write(DataOutput output) throws IOException {
+        output.writeLong(callbackId.getMostSignificantBits());
+        output.writeLong(callbackId.getLeastSignificantBits());
 
-        writeString(input, data);
+        writeString(output, data);
     }
 
     @Override
