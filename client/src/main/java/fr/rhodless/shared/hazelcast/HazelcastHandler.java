@@ -17,6 +17,7 @@ import java.util.UUID;
 public class HazelcastHandler {
     public static final String PROFILES_MAP = "profiles";
     public static final String NAME_TO_UUID_MAP = "nameToUUID";
+    public static final String UUID_TO_NAME_MAP = "uuidToName";
 
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
@@ -53,27 +54,7 @@ public class HazelcastHandler {
                 .setMultiplier(2)
                 .setJitter(0.2);
 
-        // Near caches
-        setupNearCaches(config);
-
         hzcInstance = HazelcastClient.newHazelcastClient(config);
     }
 
-    private void setupNearCaches(ClientConfig config) {
-        // players cache
-
-        config.addNearCacheConfig(new NearCacheConfig()
-                .setName(PROFILES_MAP)
-                .setInvalidateOnChange(true)
-                .setInMemoryFormat(InMemoryFormat.OBJECT)
-                .setCacheLocalEntries(true)
-                .setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.CACHE_ON_UPDATE));
-
-        config.addNearCacheConfig(new NearCacheConfig()
-                .setName(NAME_TO_UUID_MAP)
-                .setInvalidateOnChange(true)
-                .setInMemoryFormat(InMemoryFormat.OBJECT)
-                .setCacheLocalEntries(true)
-                .setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.CACHE_ON_UPDATE));
-    }
 }

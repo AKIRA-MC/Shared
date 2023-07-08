@@ -1,6 +1,7 @@
 package fr.rhodless.shared.profile;
 
-import fr.rhodless.shared.profile.settings.ProfileSettings;
+import fr.rhodless.shared.profile.modules.rank.ProfileRanks;
+import fr.rhodless.shared.profile.modules.settings.ProfileSettings;
 
 import java.util.UUID;
 
@@ -12,6 +13,8 @@ public interface Profile {
     void setName(String name);
 
     ProfileSettings getSettings();
+
+    ProfileRanks getRanks();
 
     long getLastSeen();
 

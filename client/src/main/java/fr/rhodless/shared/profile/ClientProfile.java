@@ -1,7 +1,8 @@
 package fr.rhodless.shared.profile;
 
 import com.google.gson.annotations.SerializedName;
-import fr.rhodless.shared.profile.settings.ClientProfileSettings;
+import fr.rhodless.shared.profile.modules.ranks.ClientProfileRanks;
+import fr.rhodless.shared.profile.modules.settings.ClientProfileSettings;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,17 +20,19 @@ public class ClientProfile implements Profile {
 
     private String name;
 
-    private ClientProfileSettings settings;
+    private ClientProfileSettings settings = new ClientProfileSettings();
 
-    private long lastSeen;
+    private ClientProfileRanks ranks = new ClientProfileRanks();
 
-    private long firstSeen;
+    private long lastSeen = -1L;
 
-    private long playTime;
+    private long firstSeen = -1L;
 
-    private int coins;
+    private long playTime = -1L;
 
-    private int hosts;
+    private int coins = 2000;
+
+    private int hosts = 0;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;

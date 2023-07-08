@@ -24,7 +24,7 @@ public abstract class MongoCollection {
             .int64Converter((value, writer) -> writer.writeNumber(value.toString()))
             .build();
 
-    protected static final Gson GSON = new GsonBuilder()
+    public static final Gson GSON = new GsonBuilder()
             .setLongSerializationPolicy(LongSerializationPolicy.STRING)
             .setPrettyPrinting()
             .create();
@@ -65,6 +65,10 @@ public abstract class MongoCollection {
 
     public <T> Flux<T> findAll(Class<T> clazz) {
         return Flux.from(collection.find()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+    }
+
+    public Flux<Document> findAll() {
+        return Flux.from(collection.find());
     }
 
     public <T> Flux<T> find(Class<T> clazz, Bson query) {
@@ -116,5 +120,9 @@ public abstract class MongoCollection {
 
     public Flux<Document> aggregate(Bson... pipeline) {
         return Flux.from(collection.aggregate(Arrays.asList(pipeline)));
+    }
+
+    public com.mongodb.reactivestreams.client.MongoCollection<Document> getCollection() {
+        return collection;
     }
 }
