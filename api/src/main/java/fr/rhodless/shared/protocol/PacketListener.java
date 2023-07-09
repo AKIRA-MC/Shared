@@ -1,4 +1,4 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
 /**
  * @author Hugo

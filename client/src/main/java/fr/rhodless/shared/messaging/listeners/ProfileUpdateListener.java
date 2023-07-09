@@ -3,7 +3,7 @@ package fr.rhodless.shared.messaging.listeners;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.messaging.packets.ProfileUpdatePacket;
 import fr.rhodless.shared.profile.ClientProfileHandler;
-import fr.rhodless.shared.rabbitmq.PacketListener;
+import fr.rhodless.shared.protocol.PacketListener;
 
 import java.util.UUID;
 

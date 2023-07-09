@@ -1,6 +1,6 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
-import fr.rhodless.shared.rabbitmq.callback.CallbackHandler;
+import fr.rhodless.shared.protocol.callback.CallbackHandler;
 
 /*
  * This file is part of titanus.

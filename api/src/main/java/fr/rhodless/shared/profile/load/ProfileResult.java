@@ -2,6 +2,7 @@ package fr.rhodless.shared.profile.load;
 
 import fr.rhodless.shared.profile.Profile;
 
+import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
 public class ProfileResult {

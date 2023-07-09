@@ -1,7 +1,7 @@
-package fr.rhodless.shared.rabbitmq.callback;
+package fr.rhodless.shared.protocol.callback;
 
-import fr.rhodless.shared.rabbitmq.Packet;
-import fr.rhodless.shared.rabbitmq.PacketMeta;
+import fr.rhodless.shared.protocol.Packet;
+import fr.rhodless.shared.protocol.PacketMeta;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

@@ -1,7 +1,7 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
-import fr.rhodless.shared.rabbitmq.callback.CallbackHandler;
-import fr.rhodless.shared.rabbitmq.callback.CallbackPacket;
+import fr.rhodless.shared.protocol.callback.CallbackHandler;
+import fr.rhodless.shared.protocol.callback.CallbackPacket;
 
 import java.util.HashMap;
 import java.util.Map;

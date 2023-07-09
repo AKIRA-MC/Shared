@@ -87,6 +87,11 @@ public class ClientProfileHandler implements ProfileHandler {
 
         // once the uuid is loaded, get the profile
         this.nameToUUIDCache.getAsync(name.toLowerCase()).thenAccept(uniqueId -> {
+            if (this.onlineProfiles.containsKey(uniqueId)) {
+                profileResult.getSuccess().accept(this.onlineProfiles.get(uniqueId));
+                return;
+            }
+
             if (uniqueId != null) {
                 this.loadProfileResult(profileResult, uniqueId);
             } else {
@@ -110,6 +115,11 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public ProfileResult loadProfile(UUID uniqueId) {
         ProfileResult profileResult = new ProfileResult();
+
+        if (this.onlineProfiles.containsKey(uniqueId)) {
+            profileResult.getSuccess().accept(this.onlineProfiles.get(uniqueId));
+            return profileResult;
+        }
 
         this.loadProfileResult(profileResult, uniqueId);
 

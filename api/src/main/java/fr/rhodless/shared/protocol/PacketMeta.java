@@ -1,4 +1,4 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

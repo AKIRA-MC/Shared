@@ -1,4 +1,4 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
 import com.google.common.io.ByteArrayDataInput;
 import com.google.common.io.ByteArrayDataOutput;
@@ -6,10 +6,10 @@ import com.google.common.io.ByteStreams;
 import com.rabbitmq.client.*;
 import fr.rhodless.shared.API;
 import fr.rhodless.shared.ClientAPI;
-import fr.rhodless.shared.rabbitmq.callback.CallbackListener;
-import fr.rhodless.shared.rabbitmq.callback.CallbackPacket;
-import fr.rhodless.shared.rabbitmq.callback.CallbackResultListener;
-import fr.rhodless.shared.rabbitmq.callback.CallbackResultPacket;
+import fr.rhodless.shared.protocol.callback.CallbackListener;
+import fr.rhodless.shared.protocol.callback.CallbackPacket;
+import fr.rhodless.shared.protocol.callback.CallbackResultListener;
+import fr.rhodless.shared.protocol.callback.CallbackResultPacket;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
@@ -49,7 +49,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
             Connection connection = factory.newConnection();
             this.channel = connection.createChannel();
         } catch (Exception e) {
-            API.getLogger().severe("Failed to connect to RabbitProtocol. See stacktrace below.");
+            client.getLogger().severe("Failed to connect to RabbitProtocol. See stacktrace below.");
             e.printStackTrace();
         }
 
@@ -91,10 +91,10 @@ public class ClientProtocolHandler implements ProtocolHandler {
                 incomingSelfListeningPackets.add(packet.getAnnotation(PacketMeta.class).packetId());
             }
         } catch (Exception e) {
-            API.getLogger().severe("Failed to register adapter. See stacktrace below.");
+            client.getLogger().severe("Failed to register adapter. See stacktrace below.");
             e.printStackTrace();
         }
-        API.getLogger().info("Registered packet " + packet.getSimpleName() + " to RabbitProtocol.");
+        client.getLogger().info("Registered packet " + packet.getSimpleName() + " to RabbitProtocol.");
     }
 
     /**
@@ -105,7 +105,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
     public void registerListener(PacketListener<? extends Packet> listener) {
         this.listeners.add((PacketListener<Packet>) listener);
 
-        API.getLogger().info("Registered listener " + listener.getClass().getSimpleName() + " to RabbitProtocol.");
+        client.getLogger().info("Registered listener " + listener.getClass().getSimpleName() + " to RabbitProtocol.");
     }
 
     /**
@@ -138,7 +138,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
                         .filter(listener -> listener.getClazz().getSimpleName().equals(packet.getClass().getSimpleName()))
                         .findFirst().orElse(null);
                 if (packetListener == null) {
-                    API.getLogger().warning("No listener found for packet " + packet.getClass().getSimpleName());
+                    client.getLogger().warning("No listener found for packet " + packet.getClass().getSimpleName());
                     return;
                 }
                 if (packetListener instanceof CallbackListener<?> && packet instanceof CallbackPacket) {
@@ -152,9 +152,9 @@ public class ClientProtocolHandler implements ProtocolHandler {
                     packetListener.onReceive(packet);
                 }
 
-                API.getLogger().info("Successfully received packet: " + packet.getClass().getSimpleName());
+                client.getLogger().info("Successfully received packet: " + packet.getClass().getSimpleName());
             } catch (Exception e) {
-                API.getLogger().warning("Failed to read packet " + packetId + ". See stacktrace below.");
+                client.getLogger().warning("Failed to read packet " + packetId + ". See stacktrace below.");
                 e.printStackTrace();
             }
 
@@ -168,7 +168,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
      * @return The cancel callback.
      */
     private CancelCallback getCancelCallback() {
-        return s -> API.getLogger().severe("Failed to consume packet. " + s);
+        return s -> client.getLogger().severe("Failed to consume packet. " + s);
     }
 
     /**
@@ -188,12 +188,12 @@ public class ClientProtocolHandler implements ProtocolHandler {
                 try {
                     channel.basicPublish("", packet.getClass().getSimpleName(), null, output.toByteArray());
                 } catch (IOException e) {
-                    API.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
+                    client.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
                     e.printStackTrace();
                 }
             });
         } catch (IOException e) {
-            API.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
+            client.getLogger().severe("Failed to send packet " + packet.getClass().getSimpleName() + " to RabbitProtocol. See stacktrace below.");
             e.printStackTrace();
         }
     }

@@ -1,8 +1,7 @@
 package fr.rhodless.shared.util.concurrent;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
-import fr.rhodless.bukkit.BukkitEngine;
-import org.jetbrains.annotations.NotNull;
+import fr.rhodless.shared.API;
 
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
@@ -31,14 +30,14 @@ public class DynamicResizeThreadPoolExecutor extends ThreadPoolExecutor {
     }
 
     @Override
-    public void execute(@NotNull Runnable command) {
+    public void execute(Runnable command) {
         long current = System.currentTimeMillis();
         if (current - lastCheck.get() > TimeUnit.SECONDS.toMillis(2L)) {
             if (getActiveCount() >= getCorePoolSize()) {
                 if (getCorePoolSize() < MAX_THREAD_POOL_SIZE) {
                     setCorePoolSize(getCorePoolSize() + MIN_THREAD_POOL_SIZE);
                 } else if (getQueue().size() > 25) {
-                    BukkitEngine.getInstance().getLogger().warning("Falling back to burst executor due to overload. Active threads: "
+                    API.getLogger().warning("Falling back to burst executor due to overload. Active threads: "
                             + getActiveCount() + ". Core threads: " + getCorePoolSize() + ". Queue Size: " + getQueue().size() + ".");
                     burstExecutor.execute(command);
                     return;

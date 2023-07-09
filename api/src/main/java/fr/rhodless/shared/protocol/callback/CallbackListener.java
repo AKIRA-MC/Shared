@@ -1,6 +1,6 @@
-package fr.rhodless.shared.rabbitmq.callback;
+package fr.rhodless.shared.protocol.callback;
 
-import fr.rhodless.shared.rabbitmq.PacketListener;
+import fr.rhodless.shared.protocol.PacketListener;
 
 /**
  * @author Hugo
