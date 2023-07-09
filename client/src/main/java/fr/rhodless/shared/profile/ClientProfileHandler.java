@@ -78,7 +78,7 @@ public class ClientProfileHandler implements ProfileHandler {
         this.playersCache.setAsync(profile.getUniqueId(), clientProfile);
         this.clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
 
-        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile.getUniqueId()));
+        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
     }
 
     @Override
@@ -126,11 +126,23 @@ public class ClientProfileHandler implements ProfileHandler {
         return profileResult;
     }
 
+    public ProfileResult forceLoadProfile(UUID uniqueId) {
+        ProfileResult profileResult = new ProfileResult();
+
+        this.loadProfileResult(profileResult, uniqueId);
+
+        return profileResult;
+    }
+
     private void loadProfileResult(ProfileResult profileResult, UUID uniqueId) {
+        System.out.println("Starting to load profile " + uniqueId);
+        long start = System.currentTimeMillis();
         if (this.playersCache.containsKey(uniqueId)) {
             this.playersCache.getAsync(uniqueId).thenAccept(profile -> {
                 if (profile != null) {
                     profileResult.getSuccess().accept(profile);
+
+                    System.out.println("Loaded profile " + uniqueId + " in " + (System.currentTimeMillis() - start) + "ms");
                 } else {
                     profileResult.getFailure().accept(new NullPointerException("Profile not found"));
                 }
@@ -140,6 +152,8 @@ public class ClientProfileHandler implements ProfileHandler {
                 if (clientProfile != null) {
                     this.playersCache.setAsync(uniqueId, clientProfile);
                     profileResult.getSuccess().accept(clientProfile);
+
+                    System.out.println("Loaded profile " + uniqueId + " in " + (System.currentTimeMillis() - start) + "ms");
                 } else {
                     profileResult.getFailure().accept(new NullPointerException("Profile not found"));
                 }

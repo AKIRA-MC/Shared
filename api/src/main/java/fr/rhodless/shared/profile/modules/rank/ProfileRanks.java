@@ -1,10 +1,9 @@
 package fr.rhodless.shared.profile.modules.rank;
 
 import java.util.Collection;
-import java.util.Set;
 
 public interface ProfileRanks {
-    Collection<ProfileGrant> getGrants();
+    Collection<ProfileGrant> getAllGrants();
 
     ProfileGrant getActiveGrant();
 

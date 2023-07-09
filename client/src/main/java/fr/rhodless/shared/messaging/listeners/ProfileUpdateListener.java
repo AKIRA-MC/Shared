@@ -2,10 +2,9 @@ package fr.rhodless.shared.messaging.listeners;
 
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.messaging.packets.ProfileUpdatePacket;
+import fr.rhodless.shared.profile.ClientProfile;
 import fr.rhodless.shared.profile.ClientProfileHandler;
 import fr.rhodless.shared.protocol.PacketListener;
-
-import java.util.UUID;
 
 public class ProfileUpdateListener extends PacketListener<ProfileUpdatePacket> {
     public ProfileUpdateListener() {
@@ -14,12 +13,12 @@ public class ProfileUpdateListener extends PacketListener<ProfileUpdatePacket> {
 
     @Override
     public void onReceive(ProfileUpdatePacket packet) {
-        UUID uuid = packet.getUuid();
+        ClientProfile clientProfile = packet.getClientProfile();
 
         ClientProfileHandler clientProfileHandler = ClientAPI.getInstance().getProfileHandler();
-        if (clientProfileHandler.getOnlineProfilesMap().containsKey(uuid)) {
+        if (clientProfileHandler.getOnlineProfilesMap().containsKey(clientProfile.getUniqueId())) {
             // load the profile, once its loaded, replace the original one by the new one
-            clientProfileHandler.loadProfile(uuid).whenLoaded(profile -> clientProfileHandler.getOnlineProfilesMap().replace(uuid, profile));
+            clientProfileHandler.getOnlineProfilesMap().put(clientProfile.getUniqueId(), clientProfile);
         }
     }
 }

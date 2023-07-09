@@ -92,8 +92,7 @@ public abstract class MongoCollection {
                 collection.replaceOne(
                         query,
                         Document.parse(GSON.toJson(obj)),
-                        new ReplaceOptions().upsert(
-                                upsert)));
+                        new ReplaceOptions().upsert(upsert)));
     }
 
     public Mono<UpdateResult> replace(Bson query, Document document) {

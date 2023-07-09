@@ -11,6 +11,8 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.io.DataInput;
+import java.io.DataOutput;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -39,7 +41,7 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
     }
 
     @Override
-    public Collection<ProfileGrant> getGrants() {
+    public Collection<ProfileGrant> getAllGrants() {
         return grants;
     }
 
@@ -65,20 +67,28 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
+        writeNormalData(output);
+    }
+
+    public void writeNormalData(DataOutput output) throws IOException {
         output.writeInt(grants.size());
         for (ProfileGrant grant : grants) {
             ClientProfileGrant profileGrant = (ClientProfileGrant) grant;
 
-            profileGrant.writeData(output);
+            profileGrant.writeNormalData(output);
         }
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
+        readNormalData(input);
+    }
+
+    public void readNormalData(DataInput input) throws IOException {
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
             ClientProfileGrant grant = new ClientProfileGrant();
-            grant.readData(input);
+            grant.readNormalData(input);
 
             grants.add(grant);
         }
