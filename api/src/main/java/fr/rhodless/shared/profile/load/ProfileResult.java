@@ -9,6 +9,11 @@ public class ProfileResult {
     private Consumer<Profile> success;
     private Consumer<Exception> failure;
 
+    public ProfileResult() {
+        success = profile -> {};
+        failure = exception -> {};
+    }
+
     public ProfileResult whenLoaded(Consumer<Profile> success) {
         this.success = success;
         return this;

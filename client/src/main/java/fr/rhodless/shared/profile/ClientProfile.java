@@ -1,7 +1,6 @@
 package fr.rhodless.shared.profile;
 
 import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -13,6 +12,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.io.DataInput;
+import java.io.DataOutput;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -60,13 +61,17 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
+        writeNormalData(output);
+    }
+
+    public void writeNormalData(DataOutput output) throws IOException {
         output.writeLong(_id.getMostSignificantBits());
         output.writeLong(_id.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, name);
 
-        settings.writeData(output);
-        ranks.writeData(output);
+        settings.writeNormalData(output);
+        ranks.writeNormalData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -77,12 +82,16 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
+        readNormalData(input);
+    }
+
+    public void readNormalData(DataInput input) throws IOException {
         _id = new UUID(input.readLong(), input.readLong());
 
         name = ObjectDataHelper.readString(input);
 
-        settings.readData(input);
-        ranks.readData(input);
+        settings.readNormalData(input);
+        ranks.readNormalData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
