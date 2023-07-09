@@ -1,4 +1,4 @@
-package fr.rhodless.shared.rabbitmq.callback;
+package fr.rhodless.shared.protocol.callback;
 
 /**
  * @author Hugo

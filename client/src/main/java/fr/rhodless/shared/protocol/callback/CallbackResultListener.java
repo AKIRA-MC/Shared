@@ -1,7 +1,7 @@
-package fr.rhodless.shared.rabbitmq.callback;
+package fr.rhodless.shared.protocol.callback;
 
-import fr.rhodless.shared.rabbitmq.PacketListener;
-import fr.rhodless.shared.rabbitmq.ClientProtocolHandler;
+import fr.rhodless.shared.protocol.PacketListener;
+import fr.rhodless.shared.protocol.ClientProtocolHandler;
 
 import java.util.UUID;
 

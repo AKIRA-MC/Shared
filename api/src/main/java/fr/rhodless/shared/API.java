@@ -2,7 +2,9 @@ package fr.rhodless.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.rhodless.shared.profile.ProfileHandler;
-import fr.rhodless.shared.rabbitmq.ProtocolHandler;
+import fr.rhodless.shared.protocol.ProtocolHandler;
+import fr.rhodless.shared.rank.Rank;
+import fr.rhodless.shared.rank.RankHandler;
 
 import java.util.logging.Logger;
 
@@ -29,6 +31,10 @@ public class API {
         return implementation.getProtocolHandler();
     }
 
+    public static RankHandler getRankHandler() {
+        return implementation.getRankHandler();
+    }
+
     public static ListeningScheduledExecutorService getExecutorService() {
         return implementation.getExecutorService();
     }
@@ -39,6 +45,8 @@ public class API {
         ProfileHandler getProfileHandler();
 
         ProtocolHandler getProtocolHandler();
+
+        RankHandler getRankHandler();
 
         ListeningScheduledExecutorService getExecutorService();
     }

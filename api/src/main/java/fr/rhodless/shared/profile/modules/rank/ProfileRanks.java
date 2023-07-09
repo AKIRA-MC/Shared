@@ -13,4 +13,6 @@ public interface ProfileRanks {
     void deleteGrant(ProfileGrant grant);
 
     void addGrant(ProfileGrant grant);
+
+    ProfileGrant getGrant(String id);
 }

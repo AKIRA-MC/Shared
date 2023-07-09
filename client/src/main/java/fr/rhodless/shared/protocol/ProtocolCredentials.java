@@ -1,4 +1,4 @@
-package fr.rhodless.shared.rabbitmq;
+package fr.rhodless.shared.protocol;
 
 import com.rabbitmq.client.ConnectionFactory;
 import lombok.Getter;

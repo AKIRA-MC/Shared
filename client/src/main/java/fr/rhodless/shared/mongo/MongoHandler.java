@@ -7,6 +7,7 @@ import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.mongo.collections.ProfileCollection;
+import fr.rhodless.shared.mongo.collections.RankCollection;
 import lombok.Getter;
 import org.bson.codecs.LongCodec;
 import org.bson.codecs.configuration.CodecRegistries;
@@ -27,6 +28,7 @@ public class MongoHandler {
     private final MongoDatabase database;
 
     private final ProfileCollection profileCollection;
+    private final RankCollection rankCollection;
 
     public MongoHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -47,5 +49,6 @@ public class MongoHandler {
         clientAPI.getLogger().info("Connected to MongoDB with db " + this.database.getName());
 
         this.profileCollection = new ProfileCollection(this);
+        this.rankCollection = new RankCollection(this);
     }
 }

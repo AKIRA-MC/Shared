@@ -5,13 +5,11 @@ import com.hazelcast.client.config.ClientConfig;
 import com.hazelcast.client.config.ClientConnectionStrategyConfig;
 import com.hazelcast.client.config.ClientNetworkConfig;
 import com.hazelcast.client.config.ConnectionRetryConfig;
-import com.hazelcast.config.InMemoryFormat;
-import com.hazelcast.config.NearCacheConfig;
+import com.hazelcast.config.SerializationConfig;
+import com.hazelcast.config.SerializerConfig;
 import com.hazelcast.core.HazelcastInstance;
 import fr.rhodless.shared.ClientAPI;
 import lombok.Getter;
-
-import java.util.UUID;
 
 @Getter
 public class HazelcastHandler {
@@ -30,12 +28,6 @@ public class HazelcastHandler {
         // Properties
         config.setProperty("hazelcast.client.statistics.enabled", "true");
         config.setProperty("pool.size", "10");
-
-        // Cluster name
-        config.setClusterName("master");
-
-        // Instance name
-        config.setInstanceName("master");
 
         // Client network config
         ClientNetworkConfig networkConfig = config.getNetworkConfig();
@@ -56,5 +48,4 @@ public class HazelcastHandler {
 
         hzcInstance = HazelcastClient.newHazelcastClient(config);
     }
-
 }
