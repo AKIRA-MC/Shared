@@ -11,8 +11,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.io.DataInput;
-import java.io.DataOutput;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -55,10 +53,6 @@ public class ClientProfileGrant implements ProfileGrant, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-        writeNormalData(output);
-    }
-
-    public void writeNormalData(DataOutput output) throws IOException {
         output.writeLong(id.getMostSignificantBits());
         output.writeLong(id.getLeastSignificantBits());
 
@@ -75,19 +69,15 @@ public class ClientProfileGrant implements ProfileGrant, DataSerializable {
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        readNormalData(input);
-    }
+        id = new UUID(input.readLong(), input.readLong());
 
-    public void readNormalData(DataInput objectDataInput) throws IOException {
-        id = new UUID(objectDataInput.readLong(), objectDataInput.readLong());
+        rankId = ObjectDataHelper.readString(input);
+        duration = input.readLong();
+        expiration = input.readLong();
+        executedAt = input.readLong();
 
-        rankId = ObjectDataHelper.readString(objectDataInput);
-        duration = objectDataInput.readLong();
-        expiration = objectDataInput.readLong();
-        executedAt = objectDataInput.readLong();
+        issuer = new UUID(input.readLong(), input.readLong());
 
-        issuer = new UUID(objectDataInput.readLong(), objectDataInput.readLong());
-
-        reason = ObjectDataHelper.readString(objectDataInput);
+        reason = ObjectDataHelper.readString(input);
     }
 }

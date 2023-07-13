@@ -3,12 +3,18 @@ package fr.rhodless.shared;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
-import fr.rhodless.shared.messaging.listeners.ProfileUpdateListener;
-import fr.rhodless.shared.messaging.packets.ProfileUpdatePacket;
+import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
+import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
 import fr.rhodless.shared.mongo.MongoHandler;
 import fr.rhodless.shared.profile.ClientProfileHandler;
 import fr.rhodless.shared.protocol.ClientProtocolHandler;
 import fr.rhodless.shared.rank.ClientRankHandler;
+import fr.rhodless.shared.server.ClientServerHandler;
+import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
+import fr.rhodless.shared.server.protocol.update.ServerDeleteListener;
+import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
+import fr.rhodless.shared.server.protocol.update.ServerUpdateListener;
+import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import fr.rhodless.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;
 
@@ -27,6 +33,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientProfileHandler profileHandler;
     private final ClientProtocolHandler protocolHandler;
     private final ClientRankHandler rankHandler;
+    private final ClientServerHandler serverHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -34,22 +41,25 @@ public class ClientAPI implements API.Implementation {
         instance = this;
 
         this.logger = logger;
+        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
 
         this.mongoHandler = new MongoHandler(this);
         this.hazelcastHandler = new HazelcastHandler(this);
 
         this.profileHandler = new ClientProfileHandler(this);
-        this.protocolHandler = new ClientProtocolHandler(this);
+        this.protocolHandler = new ClientProtocolHandler("shared-client");
         this.rankHandler = new ClientRankHandler(this);
+        this.serverHandler = new ClientServerHandler(this);
 
-        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
 
         this.registerPackets();
     }
 
     private void registerPackets() {
         // Profile update
-        protocolHandler.registerPacket(ProfileUpdatePacket.class);
-        protocolHandler.registerListener(new ProfileUpdateListener());
+        protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
+        protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
+        protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
+        protocolHandler.registerAdapter(SendPlayerPacket.class, null);
     }
 }

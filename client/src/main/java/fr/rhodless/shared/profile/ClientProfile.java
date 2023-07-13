@@ -4,6 +4,7 @@ import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.rhodless.shared.profile.modules.friend.ClientProfileFriends;
 import fr.rhodless.shared.profile.modules.ranks.ClientProfileRanks;
 import fr.rhodless.shared.profile.modules.settings.ClientProfileSettings;
 import fr.rhodless.shared.util.ObjectDataHelper;
@@ -35,6 +36,9 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileRanks ranks = new ClientProfileRanks();
 
     @Expose
+    private ClientProfileFriends friends = new ClientProfileFriends();
+
+    @Expose
     private long lastSeen = -1L;
 
     @Expose
@@ -61,17 +65,14 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-        writeNormalData(output);
-    }
-
-    public void writeNormalData(DataOutput output) throws IOException {
         output.writeLong(_id.getMostSignificantBits());
         output.writeLong(_id.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, name);
 
-        settings.writeNormalData(output);
-        ranks.writeNormalData(output);
+        settings.writeData(output);
+        ranks.writeData(output);
+        friends.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -82,16 +83,13 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        readNormalData(input);
-    }
-
-    public void readNormalData(DataInput input) throws IOException {
         _id = new UUID(input.readLong(), input.readLong());
 
         name = ObjectDataHelper.readString(input);
 
-        settings.readNormalData(input);
-        ranks.readNormalData(input);
+        settings.readData(input);
+        ranks.readData(input);
+        friends.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();

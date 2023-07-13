@@ -23,10 +23,6 @@ public class ClientProfileSettings implements ProfileSettings, DataSerializable 
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-        writeNormalData(output);
-    }
-
-    public void writeNormalData(DataOutput output) throws IOException {
         output.writeByte(messagesSettings.ordinal());
         output.writeBoolean(messagesSound);
         output.writeBoolean(friendRequests);
@@ -36,10 +32,6 @@ public class ClientProfileSettings implements ProfileSettings, DataSerializable 
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        readNormalData(input);
-    }
-
-    public void readNormalData(DataInput input) throws IOException {
         messagesSettings = MessagesSettings.values()[input.readByte()];
         messagesSound = input.readBoolean();
         friendRequests = input.readBoolean();
