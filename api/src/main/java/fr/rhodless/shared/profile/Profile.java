@@ -1,5 +1,6 @@
 package fr.rhodless.shared.profile;
 
+import fr.rhodless.shared.profile.modules.friend.ProfileFriends;
 import fr.rhodless.shared.profile.modules.rank.ProfileRanks;
 import fr.rhodless.shared.profile.modules.settings.ProfileSettings;
 
@@ -15,6 +16,8 @@ public interface Profile {
     ProfileSettings getSettings();
 
     ProfileRanks getRanks();
+
+    ProfileFriends getFriends();
 
     long getLastSeen();
 

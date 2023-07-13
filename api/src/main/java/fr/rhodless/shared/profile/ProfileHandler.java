@@ -4,6 +4,8 @@ import fr.rhodless.shared.profile.load.CustomResult;
 import fr.rhodless.shared.profile.load.ProfileResult;
 
 import java.util.Collection;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public interface ProfileHandler {
@@ -22,6 +24,8 @@ public interface ProfileHandler {
     boolean hasProfile(UUID uniqueId);
 
     boolean hasProfile(String name);
+
+    Map<UUID, String> getUsernames(Set<UUID> uuids);
 
     ProfileResult loadProfile(String name);
 }

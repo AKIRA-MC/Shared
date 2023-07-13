@@ -5,6 +5,7 @@ import fr.rhodless.shared.profile.ProfileHandler;
 import fr.rhodless.shared.protocol.ProtocolHandler;
 import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.rank.RankHandler;
+import fr.rhodless.shared.server.ServerHandler;
 
 import java.util.logging.Logger;
 
@@ -35,6 +36,11 @@ public class API {
         return implementation.getRankHandler();
     }
 
+
+    public static ServerHandler getServerHandler() {
+        return implementation.getServerHandler();
+    }
+
     public static ListeningScheduledExecutorService getExecutorService() {
         return implementation.getExecutorService();
     }
@@ -49,5 +55,7 @@ public class API {
         RankHandler getRankHandler();
 
         ListeningScheduledExecutorService getExecutorService();
+
+        ServerHandler getServerHandler();
     }
 }

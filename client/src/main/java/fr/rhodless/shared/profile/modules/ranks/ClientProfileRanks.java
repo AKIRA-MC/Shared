@@ -10,12 +10,14 @@ import fr.rhodless.shared.rank.Rank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.yaml.snakeyaml.nodes.CollectionNode;
 
 import java.io.DataInput;
 import java.io.DataOutput;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -23,7 +25,7 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientProfileRanks implements ProfileRanks, DataSerializable {
-    private List<ProfileGrant> grants = new ArrayList<>();
+    private List<ClientProfileGrant> grants = new ArrayList<>();
 
     @Override
     public ProfileGrant getActiveGrant() {
@@ -42,7 +44,7 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public Collection<ProfileGrant> getAllGrants() {
-        return grants;
+        return Collections.unmodifiableList(grants);
     }
 
     @Override
@@ -52,12 +54,12 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public void deleteGrant(ProfileGrant grant) {
-        this.grants.remove(grant);
+        this.grants.remove((ClientProfileGrant) grant);
     }
 
     @Override
     public void addGrant(ProfileGrant grant) {
-        this.grants.add(grant);
+        this.grants.add((ClientProfileGrant) grant);
     }
 
     @Override
@@ -67,28 +69,20 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-        writeNormalData(output);
-    }
-
-    public void writeNormalData(DataOutput output) throws IOException {
         output.writeInt(grants.size());
-        for (ProfileGrant grant : grants) {
-            ClientProfileGrant profileGrant = (ClientProfileGrant) grant;
-
-            profileGrant.writeNormalData(output);
+        for (ClientProfileGrant grant : grants) {
+            grant.writeData(output);
         }
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        readNormalData(input);
-    }
+        this.grants.clear();
 
-    public void readNormalData(DataInput input) throws IOException {
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
             ClientProfileGrant grant = new ClientProfileGrant();
-            grant.readNormalData(input);
+            grant.readData(input);
 
             grants.add(grant);
         }

@@ -3,14 +3,11 @@ package fr.rhodless.shared.profile;
 import com.hazelcast.map.IMap;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
-import fr.rhodless.shared.messaging.packets.ProfileUpdatePacket;
+import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
 import fr.rhodless.shared.profile.load.ProfileResult;
 import lombok.Getter;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 
 @Getter
@@ -97,9 +94,17 @@ public class ClientProfileHandler implements ProfileHandler {
             } else {
                 profileResult.getFailure().accept(new NullPointerException("Profile not found"));
             }
+        }).exceptionally(throwable -> {
+            profileResult.getFailure().accept(new NullPointerException("Profile not found"));
+            return null;
         });
 
         return profileResult;
+    }
+
+    @Override
+    public Map<UUID, String> getUsernames(Set<UUID> uuids) {
+        return this.uuidToNameCache.getAll(uuids);
     }
 
     @Override
@@ -126,12 +131,16 @@ public class ClientProfileHandler implements ProfileHandler {
         return profileResult;
     }
 
-    public ProfileResult forceLoadProfile(UUID uniqueId) {
-        ProfileResult profileResult = new ProfileResult();
+    public ClientProfile loadProfileSync(UUID uniqueId) {
+        if (this.onlineProfiles.containsKey(uniqueId)) {
+            return (ClientProfile) this.onlineProfiles.get(uniqueId);
+        }
 
-        this.loadProfileResult(profileResult, uniqueId);
-
-        return profileResult;
+        if (this.playersCache.containsKey(uniqueId)) {
+            return this.playersCache.get(uniqueId);
+        } else {
+            return this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
+        }
     }
 
     private void loadProfileResult(ProfileResult profileResult, UUID uniqueId) {
@@ -153,6 +162,7 @@ public class ClientProfileHandler implements ProfileHandler {
                     this.playersCache.setAsync(uniqueId, clientProfile);
                     profileResult.getSuccess().accept(clientProfile);
 
+                    playersCache.putAsync(uniqueId, clientProfile);
                     System.out.println("Loaded profile " + uniqueId + " in " + (System.currentTimeMillis() - start) + "ms");
                 } else {
                     profileResult.getFailure().accept(new NullPointerException("Profile not found"));
