@@ -39,28 +39,26 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
     @Override
     public void checkIp(String ip, Consumer<VPNResult> consumer) {
-        clientAPI.getExecutorService().execute(() -> {
-            if (this.whitelistedIps.contains(ip)) {
-                consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
+        if (this.whitelistedIps.contains(ip)) {
+            consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
+            return;
+        }
+
+        Request.Builder request = new Request.Builder()
+                .url("https://beta.iprisk.info/v1/" + ip)
+                .addHeader("User-Agent", "Akira - Anti VPN");
+
+        try (Response response = httpclient.newCall(request.build()).execute())	{
+            if (response.code() != 200 || response.body() == null) {
+                consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
                 return;
             }
 
-            Request.Builder request = new Request.Builder()
-                    .url("https://beta.iprisk.info/v1/" + ip)
-                    .addHeader("User-Agent", "Akira - Anti VPN");
-
-            try (Response response = httpclient.newCall(request.build()).execute())	{
-                if (response.code() != 200 || response.body() == null) {
-                    consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
-                    return;
-                }
-
-                consumer.accept(new ClientVPNResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class)));
-            } catch (Exception e) {
-                e.printStackTrace();
-                consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
-            }
-        });
+            consumer.accept(new ClientVPNResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class)));
+        } catch (Exception e) {
+            e.printStackTrace();
+            consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
+        }
     }
 
     @Override
