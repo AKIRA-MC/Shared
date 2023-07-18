@@ -1,6 +1,7 @@
 package fr.rhodless.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
+import fr.rhodless.shared.antivpn.AntiVPNHandler;
 import fr.rhodless.shared.guild.GuildHandler;
 import fr.rhodless.shared.profile.ProfileHandler;
 import fr.rhodless.shared.protocol.ProtocolHandler;
@@ -37,7 +38,6 @@ public class API {
         return implementation.getRankHandler();
     }
 
-
     public static ServerHandler getServerHandler() {
         return implementation.getServerHandler();
     }
@@ -48,6 +48,10 @@ public class API {
 
     public static ListeningScheduledExecutorService getExecutorService() {
         return implementation.getExecutorService();
+    }
+
+    public static AntiVPNHandler getAntiVPNHandler() {
+        return implementation.getAntiVPNHandler();
     }
 
     public interface Implementation {
@@ -64,5 +68,7 @@ public class API {
         GuildHandler getGuildHandler();
 
         ListeningScheduledExecutorService getExecutorService();
+
+        AntiVPNHandler getAntiVPNHandler();
     }
 }

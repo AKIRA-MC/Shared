@@ -19,6 +19,8 @@ public class HazelcastHandler {
 
     public static final String GUILDS_MAP = "guilds";
 
+    public static final String WHITELISTED_IPS_LIST = "whitelistedIps";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
