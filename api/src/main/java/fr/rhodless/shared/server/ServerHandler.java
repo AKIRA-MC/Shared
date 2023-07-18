@@ -1,6 +1,5 @@
 package fr.rhodless.shared.server;
 
-import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
 import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
 
@@ -13,6 +12,12 @@ public interface ServerHandler {
 
     Collection<ServerData> getServers(ServerType serverType);
 
+    Map<UUID, String> getNetworkPlayers();
+
+    String getServerForPlayer(UUID uuid);
+
+    boolean isPlayerOnline(UUID uuid);
+
     ServerData getServer(String id);
 
     ServerData getServer(int port);
@@ -20,6 +25,8 @@ public interface ServerHandler {
     void addServer(ServerData serverData);
 
     void removeServer(String id);
+
+    void removeServer(ServerData serverData);
 
     void updateServer(ServerData serverData);
 

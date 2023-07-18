@@ -6,6 +6,7 @@ import com.mongodb.reactivestreams.client.MongoClient;
 import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import fr.rhodless.shared.ClientAPI;
+import fr.rhodless.shared.mongo.collections.GuildCollection;
 import fr.rhodless.shared.mongo.collections.ProfileCollection;
 import fr.rhodless.shared.mongo.collections.RankCollection;
 import lombok.Getter;
@@ -29,6 +30,7 @@ public class MongoHandler {
 
     private final ProfileCollection profileCollection;
     private final RankCollection rankCollection;
+    private final GuildCollection guildCollection;
 
     public MongoHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -50,5 +52,6 @@ public class MongoHandler {
 
         this.profileCollection = new ProfileCollection(this);
         this.rankCollection = new RankCollection(this);
+        this.guildCollection = new GuildCollection(this);
     }
 }

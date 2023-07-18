@@ -19,20 +19,20 @@ public class ServerUpdaterThread extends Thread {
             e.printStackTrace();
         }
 
-        if (serverHandler.getServerUpdater() != null) {
-            for (ServerData server : serverHandler.getServers()) {
-                if (System.currentTimeMillis() - server.getLastUpdate() > 10 * 1000L) {
-                    serverHandler.removeServer(server.getId());
+        while (true) {
+            if (serverHandler.getServerUpdater() != null) {
+                for (ServerData server : serverHandler.getServers()) {
+                    if (System.currentTimeMillis() - server.getLastUpdate() > 10 * 1000L) {
+                        serverHandler.removeServer(server.getId());
+                    }
                 }
             }
-        }
 
-        while (true) {
+            if (serverHandler.getServerUpdater() != null) {
+                serverHandler.updateServer(serverHandler.getServerUpdater().updateServer());
+            }
+
             try {
-                if (serverHandler.getServerUpdater() != null) {
-                    serverHandler.updateServer(serverHandler.getServerUpdater().updateServer());
-                }
-
                 Thread.sleep(1000L);
             } catch (InterruptedException e) {
                 e.printStackTrace();

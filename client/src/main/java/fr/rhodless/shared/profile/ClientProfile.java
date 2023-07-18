@@ -1,11 +1,14 @@
 package fr.rhodless.shared.profile;
 
 import com.google.gson.annotations.Expose;
+import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.rhodless.shared.guild.Guild;
+import fr.rhodless.shared.profile.modules.block.ClientProfileBlocks;
 import fr.rhodless.shared.profile.modules.friend.ClientProfileFriends;
-import fr.rhodless.shared.profile.modules.ranks.ClientProfileRanks;
+import fr.rhodless.shared.profile.modules.rank.ClientProfileRanks;
 import fr.rhodless.shared.profile.modules.settings.ClientProfileSettings;
 import fr.rhodless.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
@@ -13,8 +16,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.io.DataInput;
-import java.io.DataOutput;
 import java.io.IOException;
 import java.util.UUID;
 
@@ -24,7 +25,8 @@ import java.util.UUID;
 @AllArgsConstructor
 public class ClientProfile implements Profile, DataSerializable {
     @Expose
-    private UUID _id;
+    @SerializedName("_id")
+    private UUID uniqueId;
 
     @Expose
     private String name;
@@ -37,6 +39,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private ClientProfileFriends friends = new ClientProfileFriends();
+
+    @Expose
+    private ClientProfileBlocks blocks = new ClientProfileBlocks();
 
     @Expose
     private long lastSeen = -1L;
@@ -53,48 +58,62 @@ public class ClientProfile implements Profile, DataSerializable {
     @Expose
     private int hosts = 0;
 
+    @Expose
+    private UUID guildId;
+
     @Override
     public UUID getUniqueId() {
-        return _id;
+        return uniqueId;
     }
 
     public ClientProfile(UUID uniqueId, String name) {
-        this._id = uniqueId;
+        this.uniqueId = uniqueId;
         this.name = name;
     }
 
     @Override
+    public Guild getGuild() {
+        return API.
+    }
+
+    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-        output.writeLong(_id.getMostSignificantBits());
-        output.writeLong(_id.getLeastSignificantBits());
+        output.writeLong(uniqueId.getMostSignificantBits());
+        output.writeLong(uniqueId.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, name);
 
         settings.writeData(output);
         ranks.writeData(output);
         friends.writeData(output);
+        blocks.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
         output.writeLong(playTime);
         output.writeInt(coins);
         output.writeInt(hosts);
+        output.writeLong(guildId.getMostSignificantBits());
+        output.writeLong(guildId.getLeastSignificantBits());
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        _id = new UUID(input.readLong(), input.readLong());
+        uniqueId = new UUID(input.readLong(), input.readLong());
 
         name = ObjectDataHelper.readString(input);
 
         settings.readData(input);
         ranks.readData(input);
         friends.readData(input);
+        blocks.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
         playTime = input.readLong();
         coins = input.readInt();
         hosts = input.readInt();
+
+        guildId = new UUID(input.readLong(), input.readLong());
     }
 }

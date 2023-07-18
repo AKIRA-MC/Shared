@@ -1,0 +1,30 @@
+package fr.rhodless.shared.guild;
+
+import java.util.Collection;
+import java.util.UUID;
+
+public interface Guild {
+    UUID getId();
+
+    String getName();
+
+    void setName(String name);
+
+    String getTag();
+
+    void setTag(String tag);
+
+    int getExperience();
+
+    void setExperience(int experience);
+
+    Collection<GuildMember> getMembers();
+
+    void addMember(UUID uniqueId);
+
+    void removeMember(UUID uniqueId);
+
+    void setRole(UUID uniqueId, GuildRole role);
+
+    void setTag(UUID uniqueId, String tag);
+}

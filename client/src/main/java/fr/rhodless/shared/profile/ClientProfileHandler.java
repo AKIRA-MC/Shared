@@ -4,10 +4,10 @@ import com.hazelcast.map.IMap;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
-import fr.rhodless.shared.profile.load.ProfileResult;
 import lombok.Getter;
 
 import java.util.*;
+import java.util.function.Consumer;
 
 
 @Getter
@@ -55,12 +55,13 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public Profile createProfile(UUID uniqueId, String name, boolean online) {
         ClientProfile newProfile = new ClientProfile(uniqueId, name);
+        newProfile.setFirstSeen(System.currentTimeMillis());
+        newProfile.setPlayTime(0);
+        newProfile.setLastSeen(System.currentTimeMillis());
 
-        this.playersCache.setAsync(uniqueId, newProfile);
-        this.nameToUUIDCache.setAsync(name.toLowerCase(), uniqueId);
-        this.uuidToNameCache.setAsync(uniqueId, name);
-
-        this.clientAPI.getMongoHandler().getProfileCollection().saveProfile(newProfile).subscribe();
+        this.playersCache.putAsync(uniqueId, newProfile);
+        this.nameToUUIDCache.putAsync(name.toLowerCase(), uniqueId);
+        this.uuidToNameCache.putAsync(uniqueId, name);
 
         if (online) {
             this.onlineProfiles.put(uniqueId, newProfile);
@@ -72,39 +73,57 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public void saveProfile(Profile profile) {
         ClientProfile clientProfile = (ClientProfile) profile;
-        this.playersCache.setAsync(profile.getUniqueId(), clientProfile);
-        this.clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
+        this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
 
         clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
+
+        if (!clientAPI.getServerHandler().isPlayerOnline(profile.getUniqueId())) {
+            clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
+        }
     }
 
     @Override
-    public ProfileResult loadProfile(String name) {
-        ProfileResult profileResult = new ProfileResult();
+    public void loadProfile(String name, Consumer<Profile> consumer) {
+
+        for (Map.Entry<UUID, Profile> entry : onlineProfiles.entrySet()) {
+            Profile profile = entry.getValue();
+
+            if (profile.getName().equalsIgnoreCase(name)) {
+                consumer.accept(profile);
+                return;
+            }
+        }
 
         // once the uuid is loaded, get the profile
         this.nameToUUIDCache.getAsync(name.toLowerCase()).thenAccept(uniqueId -> {
             if (this.onlineProfiles.containsKey(uniqueId)) {
-                profileResult.getSuccess().accept(this.onlineProfiles.get(uniqueId));
+                consumer.accept(this.onlineProfiles.get(uniqueId));
                 return;
             }
 
             if (uniqueId != null) {
-                this.loadProfileResult(profileResult, uniqueId);
+                this.loadProfileResult(consumer, uniqueId);
             } else {
-                profileResult.getFailure().accept(new NullPointerException("Profile not found"));
+                consumer.accept(null);
             }
         }).exceptionally(throwable -> {
-            profileResult.getFailure().accept(new NullPointerException("Profile not found"));
+            consumer.accept(null);
             return null;
         });
-
-        return profileResult;
     }
 
     @Override
     public Map<UUID, String> getUsernames(Set<UUID> uuids) {
         return this.uuidToNameCache.getAll(uuids);
+    }
+
+    @Override
+    public String getUsername(UUID uuid) {
+        if (uuid.equals(new UUID(0, 0))) {
+            return "Console";
+        }
+
+        return this.uuidToNameCache.get(uuid);
     }
 
     @Override
@@ -118,17 +137,13 @@ public class ClientProfileHandler implements ProfileHandler {
     }
 
     @Override
-    public ProfileResult loadProfile(UUID uniqueId) {
-        ProfileResult profileResult = new ProfileResult();
-
+    public void loadProfile(UUID uniqueId, Consumer<Profile> consumer) {
         if (this.onlineProfiles.containsKey(uniqueId)) {
-            profileResult.getSuccess().accept(this.onlineProfiles.get(uniqueId));
-            return profileResult;
+            consumer.accept(this.onlineProfiles.get(uniqueId));
+            return;
         }
 
-        this.loadProfileResult(profileResult, uniqueId);
-
-        return profileResult;
+        this.loadProfileResult(consumer, uniqueId);
     }
 
     public ClientProfile loadProfileSync(UUID uniqueId) {
@@ -143,29 +158,18 @@ public class ClientProfileHandler implements ProfileHandler {
         }
     }
 
-    private void loadProfileResult(ProfileResult profileResult, UUID uniqueId) {
-        System.out.println("Starting to load profile " + uniqueId);
-        long start = System.currentTimeMillis();
+    private void loadProfileResult(Consumer<Profile> consumer, UUID uniqueId) {
         if (this.playersCache.containsKey(uniqueId)) {
-            this.playersCache.getAsync(uniqueId).thenAccept(profile -> {
-                if (profile != null) {
-                    profileResult.getSuccess().accept(profile);
-
-                    System.out.println("Loaded profile " + uniqueId + " in " + (System.currentTimeMillis() - start) + "ms");
-                } else {
-                    profileResult.getFailure().accept(new NullPointerException("Profile not found"));
-                }
-            });
+            this.playersCache.getAsync(uniqueId).thenAccept(consumer);
         } else {
             this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
                 if (clientProfile != null) {
-                    this.playersCache.setAsync(uniqueId, clientProfile);
-                    profileResult.getSuccess().accept(clientProfile);
+                    this.playersCache.putAsync(uniqueId, clientProfile);
+                    consumer.accept(clientProfile);
 
                     playersCache.putAsync(uniqueId, clientProfile);
-                    System.out.println("Loaded profile " + uniqueId + " in " + (System.currentTimeMillis() - start) + "ms");
                 } else {
-                    profileResult.getFailure().accept(new NullPointerException("Profile not found"));
+                    consumer.accept(null);
                 }
             });
         }

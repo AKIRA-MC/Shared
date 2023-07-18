@@ -1,12 +1,10 @@
 package fr.rhodless.shared.profile;
 
-import fr.rhodless.shared.profile.load.CustomResult;
-import fr.rhodless.shared.profile.load.ProfileResult;
-
 import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public interface ProfileHandler {
     Collection<Profile> getOnlineProfiles();
@@ -17,7 +15,7 @@ public interface ProfileHandler {
 
     void saveProfile(Profile profile);
 
-    ProfileResult loadProfile(UUID uniqueId);
+    void loadProfile(UUID uniqueId, Consumer<Profile> consumer);
 
     Profile createProfile(UUID uniqueId, String name, boolean online);
 
@@ -26,6 +24,7 @@ public interface ProfileHandler {
     boolean hasProfile(String name);
 
     Map<UUID, String> getUsernames(Set<UUID> uuids);
+    String getUsername(UUID uuid);
 
-    ProfileResult loadProfile(String name);
+    void loadProfile(String name, Consumer<Profile> consumer);
 }

@@ -1,10 +1,9 @@
-package fr.rhodless.shared.profile.modules.ranks;
+package fr.rhodless.shared.profile.modules.rank;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.rhodless.shared.API;
-import fr.rhodless.shared.profile.modules.rank.ProfileGrant;
 import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;

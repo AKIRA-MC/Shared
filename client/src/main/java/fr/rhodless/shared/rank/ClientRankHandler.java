@@ -2,7 +2,7 @@ package fr.rhodless.shared.rank;
 
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.profile.modules.rank.ProfileGrant;
-import fr.rhodless.shared.profile.modules.ranks.ClientProfileGrant;
+import fr.rhodless.shared.profile.modules.rank.ClientProfileGrant;
 
 import java.util.ArrayList;
 import java.util.Collection;
