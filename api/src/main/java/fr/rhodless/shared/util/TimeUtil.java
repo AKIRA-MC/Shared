@@ -7,6 +7,7 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
 
@@ -15,6 +16,10 @@ public class TimeUtil {
     public static final SimpleDateFormat FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final ThreadLocal<DecimalFormat> SECONDS = ThreadLocal.withInitial(() -> new DecimalFormat("0.#"));
     public static final ThreadLocal<DecimalFormat> TRAILING = ThreadLocal.withInitial(() -> new DecimalFormat("0"));
+
+    static {
+        FORMAT.setTimeZone(TimeZone.getTimeZone("Europe/Paris"));
+    }
 
     private static String formatDuration(long input) {
         return DurationFormatUtils.formatDurationWords(input, true, true);
@@ -217,6 +222,18 @@ public class TimeUtil {
         long hours = minutes / 60;
         long days = hours / 24;
         return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+    }
+
+    public static String getReallyNiceTime3(long duration) {
+        if (duration == -2) return "Indéterminé";
+        if (duration == -1) return "Permanent";
+
+        long seconds = duration / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+        long months = days / 30;
+        return (months > 0 ? (months + "m ") : "") + (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
     }
 
     public static String millisToSmallRoundedTime(long millis) {

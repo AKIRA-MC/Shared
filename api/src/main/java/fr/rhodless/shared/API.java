@@ -1,6 +1,7 @@
 package fr.rhodless.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
+import fr.rhodless.shared.guild.GuildHandler;
 import fr.rhodless.shared.profile.ProfileHandler;
 import fr.rhodless.shared.protocol.ProtocolHandler;
 import fr.rhodless.shared.rank.Rank;
@@ -41,6 +42,10 @@ public class API {
         return implementation.getServerHandler();
     }
 
+    public static GuildHandler getGuildHandler() {
+        return implementation.getGuildHandler();
+    }
+
     public static ListeningScheduledExecutorService getExecutorService() {
         return implementation.getExecutorService();
     }
@@ -54,8 +59,10 @@ public class API {
 
         RankHandler getRankHandler();
 
-        ListeningScheduledExecutorService getExecutorService();
-
         ServerHandler getServerHandler();
+
+        GuildHandler getGuildHandler();
+
+        ListeningScheduledExecutorService getExecutorService();
     }
 }

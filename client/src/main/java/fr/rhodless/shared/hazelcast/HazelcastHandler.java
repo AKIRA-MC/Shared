@@ -17,6 +17,8 @@ public class HazelcastHandler {
     public static final String NAME_TO_UUID_MAP = "nameToUUID";
     public static final String UUID_TO_NAME_MAP = "uuidToName";
 
+    public static final String GUILDS_MAP = "guilds";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 

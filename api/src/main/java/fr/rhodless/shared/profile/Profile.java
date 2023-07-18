@@ -1,5 +1,7 @@
 package fr.rhodless.shared.profile;
 
+import fr.rhodless.shared.guild.Guild;
+import fr.rhodless.shared.profile.modules.block.ProfileBlocks;
 import fr.rhodless.shared.profile.modules.friend.ProfileFriends;
 import fr.rhodless.shared.profile.modules.rank.ProfileRanks;
 import fr.rhodless.shared.profile.modules.settings.ProfileSettings;
@@ -18,6 +20,8 @@ public interface Profile {
     ProfileRanks getRanks();
 
     ProfileFriends getFriends();
+
+    ProfileBlocks getBlocks();
 
     long getLastSeen();
 
@@ -38,4 +42,10 @@ public interface Profile {
     int getHosts();
 
     void setHosts(int hosts);
+
+    UUID getGuildId();
+
+    void setGuildId(UUID guildId);
+
+    Guild getGuild();
 }

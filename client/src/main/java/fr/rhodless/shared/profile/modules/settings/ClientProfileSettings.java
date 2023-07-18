@@ -7,8 +7,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.io.DataInput;
-import java.io.DataOutput;
 import java.io.IOException;
 
 @Getter
@@ -16,7 +14,7 @@ import java.io.IOException;
 @NoArgsConstructor
 public class ClientProfileSettings implements ProfileSettings, DataSerializable {
     private MessagesSettings messagesSettings = MessagesSettings.EVERYONE;
-    private boolean messagesSound = true;
+    private boolean joinAnnouncement = true;
     private boolean friendRequests = true;
     private boolean notifications = true;
     private boolean gameNotifications = true;
@@ -24,7 +22,7 @@ public class ClientProfileSettings implements ProfileSettings, DataSerializable 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeByte(messagesSettings.ordinal());
-        output.writeBoolean(messagesSound);
+        output.writeBoolean(joinAnnouncement);
         output.writeBoolean(friendRequests);
         output.writeBoolean(notifications);
         output.writeBoolean(gameNotifications);
@@ -33,7 +31,7 @@ public class ClientProfileSettings implements ProfileSettings, DataSerializable 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         messagesSettings = MessagesSettings.values()[input.readByte()];
-        messagesSound = input.readBoolean();
+        joinAnnouncement = input.readBoolean();
         friendRequests = input.readBoolean();
         notifications = input.readBoolean();
         gameNotifications = input.readBoolean();

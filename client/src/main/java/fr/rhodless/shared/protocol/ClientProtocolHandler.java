@@ -1,18 +1,13 @@
 package fr.rhodless.shared.protocol;
 
-import com.google.common.io.ByteArrayDataInput;
-import com.google.common.io.ByteArrayDataOutput;
-import com.google.common.io.ByteStreams;
 import com.google.gson.Gson;
-import fr.rhodless.shared.API;
-import fr.rhodless.shared.util.ObjectDataHelper;
+import fr.rhodless.shared.ClientAPI;
 import lombok.Getter;
 import org.redisson.Redisson;
 import org.redisson.api.RTopic;
 import org.redisson.api.RedissonClient;
 import org.redisson.api.listener.MessageListener;
 
-import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -20,6 +15,7 @@ import java.util.Map;
 
 @Getter
 public class ClientProtocolHandler implements ProtocolHandler {
+    private final ClientAPI clientAPI;
 
     private final RedissonClient client;
     private final RTopic topic;
@@ -29,7 +25,9 @@ public class ClientProtocolHandler implements ProtocolHandler {
     private final HashMap<Class<? extends Packet>, String> types;
     private final HashMap<String, Class<? extends Packet>> cTypes;
 
-    public ClientProtocolHandler(String topic) {
+    public ClientProtocolHandler(ClientAPI clientAPI, String topic) {
+        this.clientAPI = clientAPI;
+
         this.client = Redisson.create();
         this.topic = this.client.getTopic(topic);
 
@@ -48,14 +46,18 @@ public class ClientProtocolHandler implements ProtocolHandler {
     }
 
     public void sendPacket(Packet packet) {
-        API.getExecutorService().execute(() -> this.topic.publish(types.get(packet.getClass()) + ";" + gson.toJson(packet)));
+        clientAPI.getExecutorService().execute(() -> this.topic.publish(types.get(packet.getClass()) + ";" + gson.toJson(packet)));
     }
 
     private class MessagingListener implements MessageListener<String> {
         @Override
         public void onMessage(CharSequence charSequence, String s) {
-            API.getExecutorService().execute(() -> {
+            clientAPI.getExecutorService().execute(() -> {
                 try {
+                    if (s == null) {
+                        return;
+                    }
+
                     String id = s.split(";")[0];
                     Packet packet = gson.fromJson(s.split(";")[1], cTypes.get(id));
 

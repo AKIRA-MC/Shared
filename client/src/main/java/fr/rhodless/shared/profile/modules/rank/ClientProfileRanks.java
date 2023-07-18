@@ -1,19 +1,13 @@
-package fr.rhodless.shared.profile.modules.ranks;
+package fr.rhodless.shared.profile.modules.rank;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.rhodless.shared.API;
-import fr.rhodless.shared.profile.modules.rank.ProfileGrant;
-import fr.rhodless.shared.profile.modules.rank.ProfileRanks;
-import fr.rhodless.shared.rank.Rank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.yaml.snakeyaml.nodes.CollectionNode;
 
-import java.io.DataInput;
-import java.io.DataOutput;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;

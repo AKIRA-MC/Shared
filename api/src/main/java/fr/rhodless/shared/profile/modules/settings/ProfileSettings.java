@@ -5,9 +5,9 @@ public interface ProfileSettings {
 
     void setMessagesSettings(MessagesSettings messagesSettings);
 
-    boolean isMessagesSound();
+    boolean isJoinAnnouncement();
 
-    void setMessagesSound(boolean messagesSound);
+    void setJoinAnnouncement(boolean joinAnnouncement);
 
     boolean isFriendRequests();
 
@@ -18,4 +18,6 @@ public interface ProfileSettings {
     void setNotifications(boolean notifications);
 
     boolean isGameNotifications();
+
+    void setGameNotifications(boolean gameNotifications);
 }

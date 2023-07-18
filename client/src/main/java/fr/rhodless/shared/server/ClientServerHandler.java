@@ -22,6 +22,8 @@ import java.util.concurrent.ConcurrentHashMap;
 @Getter
 public class ClientServerHandler implements ServerHandler {
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
+    private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
+
     private final ServerUpdaterThread thread;
     private ServerUpdater serverUpdater;
     private boolean cloudNet;
@@ -45,6 +47,16 @@ public class ClientServerHandler implements ServerHandler {
 
             cloudNet = false;
         }
+    }
+
+    @Override
+    public boolean isPlayerOnline(UUID uuid) {
+        return networkPlayers.containsKey(uuid);
+    }
+
+    @Override
+    public String getServerForPlayer(UUID uuid) {
+        return networkPlayers.get(uuid);
     }
 
     @Override
@@ -81,6 +93,11 @@ public class ClientServerHandler implements ServerHandler {
     public void removeServer(String id) {
         this.serversData.remove(id);
         clientAPI.getProtocolHandler().sendPacket(new ServerDeletePacket(id));
+    }
+
+    @Override
+    public void removeServer(ServerData serverData) {
+        this.removeServer(serverData.getId());
     }
 
     @Override
