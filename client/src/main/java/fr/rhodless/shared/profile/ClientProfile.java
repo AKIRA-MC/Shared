@@ -94,8 +94,9 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeLong(playTime);
         output.writeInt(coins);
         output.writeInt(hosts);
-        output.writeLong(guildId.getMostSignificantBits());
-        output.writeLong(guildId.getLeastSignificantBits());
+
+        output.writeLong(guildId == null ? 0 : guildId.getMostSignificantBits());
+        output.writeLong(guildId == null ? 0 : guildId.getLeastSignificantBits());
     }
 
     @Override
@@ -115,6 +116,11 @@ public class ClientProfile implements Profile, DataSerializable {
         coins = input.readInt();
         hosts = input.readInt();
 
-        guildId = new UUID(input.readLong(), input.readLong());
+        UUID guildId = new UUID(input.readLong(), input.readLong());
+        if (guildId.equals(new UUID(0, 0))) {
+            this.guildId = null;
+        } else {
+            this.guildId = guildId;
+        }
     }
 }
