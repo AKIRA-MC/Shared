@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.rhodless.shared.API;
 import fr.rhodless.shared.guild.Guild;
 import fr.rhodless.shared.profile.modules.block.ClientProfileBlocks;
 import fr.rhodless.shared.profile.modules.friend.ClientProfileFriends;
@@ -73,7 +74,7 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public Guild getGuild() {
-        return API.
+        return API.getGuildHandler().getGuild(guildId);
     }
 
     @Override
