@@ -3,10 +3,12 @@ package fr.rhodless.shared.guild;
 import com.hazelcast.map.IMap;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
+import lombok.Getter;
 
 import java.util.*;
 import java.util.function.Consumer;
 
+@Getter
 public class ClientGuildHandler implements GuildHandler {
     private final ClientAPI clientAPI;
 
