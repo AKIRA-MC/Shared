@@ -12,9 +12,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
@@ -33,7 +31,7 @@ public class ClientGuild implements Guild, DataSerializable {
 
     @Expose
     private int experience;
-
+    
     @Expose
     List<ClientGuildMember> members;
 
@@ -42,6 +40,11 @@ public class ClientGuild implements Guild, DataSerializable {
         this.name = name;
         this.tag = tag;
         this.experience = 0;
+    }
+
+    @Override
+    public Collection<GuildMember> getMembers() {
+        return Collections.unmodifiableCollection(this.members);
     }
 
     @Override
