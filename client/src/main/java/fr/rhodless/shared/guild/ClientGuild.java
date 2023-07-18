@@ -31,7 +31,7 @@ public class ClientGuild implements Guild, DataSerializable {
 
     @Expose
     private int experience;
-    
+
     @Expose
     List<ClientGuildMember> members;
 

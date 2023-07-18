@@ -2,6 +2,7 @@ package fr.rhodless.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
+import fr.rhodless.shared.antivpn.ClientAntiVPNHandler;
 import fr.rhodless.shared.guild.ClientGuildHandler;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
@@ -40,6 +41,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientRankHandler rankHandler;
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
+    private final ClientAntiVPNHandler antiVPNHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -57,6 +59,7 @@ public class ClientAPI implements API.Implementation {
         this.rankHandler = new ClientRankHandler(this);
         this.serverHandler = new ClientServerHandler(this);
         this.guildHandler = new ClientGuildHandler(this);
+        this.antiVPNHandler = new ClientAntiVPNHandler(this);
 
 
         this.registerPackets();
