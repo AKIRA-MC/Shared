@@ -17,5 +17,7 @@ public interface GuildHandler {
 
     void saveGuild(Guild guild);
 
+    void createGuild(Guild guild);
+
     boolean exists(String name);
 }

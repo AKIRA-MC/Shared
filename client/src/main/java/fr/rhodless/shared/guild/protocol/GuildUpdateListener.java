@@ -16,7 +16,7 @@ public class GuildUpdateListener implements PacketListener {
     public void onReceive(GuildUpdatePacket packet) {
         ClientGuild clientGuild = packet.getClientGuild();
 
-        if (guildHandler.getLoadedGuildsMap().containsKey(clientGuild.getId())) {
+        if (packet.isForceCache() || guildHandler.getLoadedGuildsMap().containsKey(clientGuild.getId())) {
             guildHandler.getLoadedGuildsMap().put(clientGuild.getId(), clientGuild);
         }
     }

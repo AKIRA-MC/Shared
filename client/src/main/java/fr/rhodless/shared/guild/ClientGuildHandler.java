@@ -83,6 +83,15 @@ public class ClientGuildHandler implements GuildHandler {
     }
 
     @Override
+    public void createGuild(Guild guild) {
+        this.guilds.putAsync(guild.getId(), (ClientGuild) guild);
+        this.nameToId.putAsync(guild.getName().toLowerCase(), guild.getId());
+
+        clientAPI.getMongoHandler().getGuildCollection().saveGuild((ClientGuild) guild).subscribe();
+        clientAPI.getProtocolHandler().sendPacket(new GuildUpdatePacket((ClientGuild) guild, true));
+    }
+
+    @Override
     public boolean exists(String name) {
         return nameToId.containsKey(name.toLowerCase());
     }
