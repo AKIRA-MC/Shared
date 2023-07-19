@@ -14,4 +14,6 @@ public interface ProfileRanks {
     void addGrant(ProfileGrant grant);
 
     ProfileGrant getGrant(String id);
+
+    boolean hasPermission(int weight);
 }

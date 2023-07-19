@@ -11,5 +11,7 @@ public interface GuildMember {
 
     GuildRole getRole();
 
+    long getJoinTime();
+
     void setRole(GuildRole role);
 }

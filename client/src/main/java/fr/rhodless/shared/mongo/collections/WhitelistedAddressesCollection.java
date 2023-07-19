@@ -9,25 +9,18 @@ import fr.rhodless.shared.mongo.MongoHandler;
 import org.bson.Document;
 import reactor.core.publisher.Mono;
 
-import java.util.Objects;
-import java.util.UUID;
-
 import static fr.rhodless.shared.antivpn.ClientAntiVPNHandler.BYPASS_KEY;
 
-public class WhitelistedIpsCollection extends MongoCollection {
-    public WhitelistedIpsCollection(MongoHandler mongoHandler) {
-        super("whitelistedIps", mongoHandler);
+public class WhitelistedAddressesCollection extends MongoCollection {
+    public WhitelistedAddressesCollection(MongoHandler mongoHandler) {
+        super("whitelisted_addresses", mongoHandler);
     }
 
-    public Mono<Boolean> exists(String ip) {
-        return findOne(ClientVPNResult.class, Filters.eq("_id", ip)).map(Objects::nonNull);
-    }
-
-    public Mono<UpdateResult> save(String ip) {
+    public Mono<UpdateResult> saveAddress(String ip) {
         return replace(Filters.eq("_id", ip), new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL), true);
     }
 
-    public Mono<Document> remove(String ip) {
+    public Mono<Document> removeAddress(String ip) {
         return delete(Filters.eq("_id", ip));
     }
 }

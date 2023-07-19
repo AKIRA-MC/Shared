@@ -74,6 +74,10 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Override
     public Guild getGuild() {
+        if (guildId == null) {
+            return null;
+        }
+
         return API.getGuildHandler().getGuild(guildId);
     }
 

@@ -18,6 +18,7 @@ public class HazelcastHandler {
     public static final String UUID_TO_NAME_MAP = "uuidToName";
 
     public static final String GUILDS_MAP = "guilds";
+    public static final String GUILDS_NAME_TO_UUID_MAP = "guildsNameToUUID";
 
     public static final String WHITELISTED_IPS_LIST = "whitelistedIps";
 

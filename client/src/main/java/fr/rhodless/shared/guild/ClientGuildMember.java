@@ -27,10 +27,14 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
     @Expose
     private GuildRole role;
 
+    @Expose
+    private long joinTime;
+
     public ClientGuildMember(UUID uniqueId) {
         this.uniqueId = uniqueId;
         this.tag = "";
         this.role = GuildRole.MEMBER;
+        this.joinTime = System.currentTimeMillis();
     }
 
     @Override
@@ -39,6 +43,7 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
         output.writeLong(uniqueId.getLeastSignificantBits());
         ObjectDataHelper.writeString(output, tag);
         output.writeInt(role.ordinal());
+        output.writeLong(joinTime);
     }
 
     @Override
@@ -46,5 +51,6 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
         uniqueId = new UUID(input.readLong(), input.readLong());
         tag = ObjectDataHelper.readString(input);
         role = GuildRole.values()[input.readInt()];
+        joinTime = input.readLong();
     }
 }

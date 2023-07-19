@@ -10,15 +10,15 @@ public interface Guild {
 
     void setName(String name);
 
-    String getTag();
-
-    void setTag(String tag);
-
     int getExperience();
 
     void setExperience(int experience);
 
+    long getCreationDate();
+
     Collection<GuildMember> getMembers();
+
+    GuildMember getMember(UUID uniqueId);
 
     void addMember(UUID uniqueId);
 
@@ -27,4 +27,12 @@ public interface Guild {
     void setRole(UUID uniqueId, GuildRole role);
 
     void setTag(UUID uniqueId, String tag);
+
+    GuildMember getLeader();
+
+    Collection<UUID> getInvites();
+
+    void addInvite(UUID uniqueId);
+
+    void removeInvite(UUID uniqueId);
 }

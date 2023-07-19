@@ -27,19 +27,28 @@ public class ClientGuild implements Guild, DataSerializable {
     private String name;
 
     @Expose
-    private String tag;
-
-    @Expose
     private int experience;
 
     @Expose
-    List<ClientGuildMember> members;
+    private List<ClientGuildMember> members;
 
-    public ClientGuild(String name, String tag) {
+    @Expose
+    private List<UUID> invites;
+
+    @Expose
+    private long creationDate;
+
+    public ClientGuild(UUID holder, String name) {
         this.id = UUID.randomUUID();
         this.name = name;
-        this.tag = tag;
         this.experience = 0;
+        this.members = new ArrayList<>();
+        this.invites = new ArrayList<>();
+        this.creationDate = System.currentTimeMillis();
+
+        ClientGuildMember member = new ClientGuildMember(holder);
+        member.setRole(GuildRole.LEADER);
+        this.members.add(member);
     }
 
     @Override
@@ -48,34 +57,29 @@ public class ClientGuild implements Guild, DataSerializable {
     }
 
     @Override
-    public void writeData(ObjectDataOutput output) throws IOException {
-        output.writeLong(id.getMostSignificantBits());
-        output.writeLong(id.getLeastSignificantBits());
-        ObjectDataHelper.writeString(output, name);
-        ObjectDataHelper.writeString(output, tag);
-        output.writeInt(experience);
-
-        output.writeInt(members.size());
-        for (ClientGuildMember member : members) {
-            member.writeData(output);
+    public GuildMember getMember(UUID uniqueId) {
+        for (GuildMember member : this.members) {
+            if (member.getUniqueId().equals(uniqueId)) {
+                return member;
+            }
         }
+
+        return null;
     }
 
     @Override
-    public void readData(ObjectDataInput input) throws IOException {
-        id = new UUID(input.readLong(), input.readLong());
-        name = ObjectDataHelper.readString(input);
-        tag = ObjectDataHelper.readString(input);
-        experience = input.readInt();
+    public Collection<UUID> getInvites() {
+        return Collections.unmodifiableCollection(invites);
+    }
 
-        members = new ArrayList<>();
-        int size = input.readInt();
-        for (int i = 0; i < size; i++) {
-            ClientGuildMember member = new ClientGuildMember();
-            member.readData(input);
+    @Override
+    public void addInvite(UUID uniqueId) {
+        this.invites.add(uniqueId);
+    }
 
-            members.add(member);
-        }
+    @Override
+    public void removeInvite(UUID uniqueId) {
+        this.invites.remove(uniqueId);
     }
 
     @Override
@@ -105,6 +109,60 @@ public class ClientGuild implements Guild, DataSerializable {
                 m.setTag(tag);
                 break;
             }
+        }
+    }
+
+    @Override
+    public GuildMember getLeader() {
+        for (GuildMember member : this.members) {
+            if (member.getRole() == GuildRole.LEADER) {
+                return member;
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public void writeData(ObjectDataOutput output) throws IOException {
+        output.writeLong(id.getMostSignificantBits());
+        output.writeLong(id.getLeastSignificantBits());
+        ObjectDataHelper.writeString(output, name);
+        output.writeInt(experience);
+        output.writeLong(creationDate);
+
+        output.writeInt(members.size());
+        for (ClientGuildMember member : members) {
+            member.writeData(output);
+        }
+
+        output.writeInt(invites.size());
+        for (UUID invite : invites) {
+            output.writeLong(invite.getMostSignificantBits());
+            output.writeLong(invite.getLeastSignificantBits());
+        }
+    }
+
+    @Override
+    public void readData(ObjectDataInput input) throws IOException {
+        id = new UUID(input.readLong(), input.readLong());
+        name = ObjectDataHelper.readString(input);
+        experience = input.readInt();
+        creationDate = input.readLong();
+
+        members = new ArrayList<>();
+        int size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            ClientGuildMember member = new ClientGuildMember();
+            member.readData(input);
+
+            members.add(member);
+        }
+
+        invites = new ArrayList<>();
+        size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            invites.add(new UUID(input.readLong(), input.readLong()));
         }
     }
 }

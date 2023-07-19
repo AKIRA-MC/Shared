@@ -27,5 +27,9 @@ public interface Rank {
 
     void setAdministrator(boolean administrator);
 
+    boolean isInvisible();
+
+    void setInvisible(boolean invisible);
+
     boolean isSpaceAfterPrefix();
 }

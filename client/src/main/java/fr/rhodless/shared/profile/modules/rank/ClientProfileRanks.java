@@ -26,7 +26,7 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
         ProfileGrant toReturn = null;
 
         for (ProfileGrant grant : grants) {
-            if (grant.isActive()) {
+            if (grant.isActive() && !grant.getRank().isInvisible()) {
                 if (toReturn == null || grant.getRank().getWeight() > toReturn.getRank().getWeight()) {
                     toReturn = grant;
                 }
@@ -43,7 +43,14 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public Collection<ProfileGrant> getActiveGrants() {
-        return grants.stream().filter(ProfileGrant::isActive).collect(Collectors.toList());
+        List<ProfileGrant> list = new ArrayList<>();
+        for (ClientProfileGrant grant : grants) {
+            if (grant.isActive()) {
+                list.add(grant);
+            }
+        }
+
+        return list;
     }
 
     @Override
@@ -58,7 +65,24 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
 
     @Override
     public ProfileGrant getGrant(String id) {
-        return grants.stream().filter(grant -> grant.getId().toString().equals(id)).findFirst().orElse(null);
+        for (ClientProfileGrant grant : grants) {
+            if (grant.getId().toString().equals(id)) {
+                return grant;
+            }
+        }
+
+        return null;
+    }
+
+    @Override
+    public boolean hasPermission(int weight) {
+        for (ProfileGrant activeGrant : this.getActiveGrants()) {
+            if (activeGrant.getRank().getWeight() >= weight) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     @Override
