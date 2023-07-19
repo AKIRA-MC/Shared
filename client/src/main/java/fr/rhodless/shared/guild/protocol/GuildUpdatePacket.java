@@ -9,4 +9,10 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class GuildUpdatePacket implements Packet {
     private final ClientGuild clientGuild;
+    private final boolean forceCache;
+
+    public GuildUpdatePacket(ClientGuild clientGuild) {
+        this.clientGuild = clientGuild;
+        this.forceCache = false;
+    }
 }
