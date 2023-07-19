@@ -24,7 +24,10 @@ public interface ProfileHandler {
     boolean hasProfile(String name);
 
     Map<UUID, String> getUsernames(Set<UUID> uuids);
+
     String getUsername(UUID uuid);
+
+    UUID getUniqueId(String name);
 
     void loadProfile(String name, Consumer<Profile> consumer);
 }

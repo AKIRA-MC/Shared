@@ -26,6 +26,8 @@ public class ClientRank implements Rank {
 
     private boolean administrator;
 
+    private boolean invisible;
+
     @Override
     public boolean isSpaceAfterPrefix() {
         return prefix.length() > 2;

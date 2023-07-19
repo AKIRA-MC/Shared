@@ -1,30 +1,27 @@
 package fr.rhodless.shared.antivpn;
 
 import com.google.gson.JsonObject;
-import com.hazelcast.collection.IList;
 import fr.rhodless.shared.ClientAPI;
-import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.mongo.MongoCollection;
-import lombok.AccessLevel;
 import lombok.Getter;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Consumer;
 
 @Getter
 public class ClientAntiVPNHandler implements AntiVPNHandler {
-
-    @Getter(AccessLevel.NONE)
-    private final ClientAPI clientAPI;
-    private final IList<String> whitelistedIps;
-
     public final static String BYPASS_KEY = "BYPASS";
     public final static String REQUEST_ERROR_KEY = "REQUEST_ERROR";
 
+    private final ClientAPI clientAPI;
     private final OkHttpClient httpclient;
+
+    private final List<String> whitelistedIps = new ArrayList<>();
 
     public ClientAntiVPNHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -33,8 +30,6 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
                 .connectTimeout(Duration.ofSeconds(5))
                 .readTimeout(Duration.ofSeconds(5))
                 .build();
-
-		this.whitelistedIps = clientAPI.getHazelcastHandler().getHzcInstance().getList(HazelcastHandler.WHITELISTED_IPS_LIST);
     }
 
     @Override
@@ -63,16 +58,20 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
     @Override
     public boolean isWhitelisted(String ip) {
-        return false;
+        return this.whitelistedIps.contains(ip);
     }
 
     @Override
     public void addWhitelist(String ip) {
+        this.whitelistedIps.add(ip);
 
+        clientAPI.getMongoHandler().getWhitelistedIPsCollection().saveAddress(ip).subscribe();
     }
 
     @Override
     public void removeWhitelist(String ip) {
+        this.whitelistedIps.remove(ip);
 
+        clientAPI.getMongoHandler().getWhitelistedIPsCollection().removeAddress(ip).subscribe();
     }
 }

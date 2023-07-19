@@ -4,6 +4,8 @@ import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
 import fr.rhodless.shared.antivpn.ClientAntiVPNHandler;
 import fr.rhodless.shared.guild.ClientGuildHandler;
+import fr.rhodless.shared.guild.protocol.GuildUpdateListener;
+import fr.rhodless.shared.guild.protocol.GuildUpdatePacket;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
 import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
@@ -11,6 +13,7 @@ import fr.rhodless.shared.mongo.MongoHandler;
 import fr.rhodless.shared.profile.ClientProfileHandler;
 import fr.rhodless.shared.protocol.ClientProtocolHandler;
 import fr.rhodless.shared.protocol.impl.FriendListMenuPacket;
+import fr.rhodless.shared.protocol.impl.GuildMenuPacket;
 import fr.rhodless.shared.protocol.impl.IgnoreListMenuPacket;
 import fr.rhodless.shared.rank.ClientRankHandler;
 import fr.rhodless.shared.server.ClientServerHandler;
@@ -71,9 +74,11 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
+        protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
 
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
         protocolHandler.registerAdapter(IgnoreListMenuPacket.class, null);
+        protocolHandler.registerAdapter(GuildMenuPacket.class, null);
     }
 }

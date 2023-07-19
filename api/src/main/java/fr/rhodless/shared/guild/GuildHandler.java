@@ -16,4 +16,6 @@ public interface GuildHandler {
     void loadGuildFromPlayer(UUID player, Consumer<Guild> consumer);
 
     void saveGuild(Guild guild);
+
+    boolean exists(String name);
 }

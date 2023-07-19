@@ -127,6 +127,11 @@ public class ClientProfileHandler implements ProfileHandler {
     }
 
     @Override
+    public UUID getUniqueId(String name) {
+        return this.nameToUUIDCache.get(name.toLowerCase());
+    }
+
+    @Override
     public boolean hasProfile(UUID uniqueId) {
         return this.uuidToNameCache.containsKey(uniqueId);
     }
