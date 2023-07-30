@@ -5,8 +5,7 @@ import com.hazelcast.client.config.ClientConfig;
 import com.hazelcast.client.config.ClientConnectionStrategyConfig;
 import com.hazelcast.client.config.ClientNetworkConfig;
 import com.hazelcast.client.config.ConnectionRetryConfig;
-import com.hazelcast.config.SerializationConfig;
-import com.hazelcast.config.SerializerConfig;
+import com.hazelcast.config.*;
 import com.hazelcast.core.HazelcastInstance;
 import fr.rhodless.shared.ClientAPI;
 import lombok.Getter;
@@ -20,7 +19,7 @@ public class HazelcastHandler {
     public static final String GUILDS_MAP = "guilds";
     public static final String GUILDS_NAME_TO_UUID_MAP = "guildsNameToUUID";
 
-    public static final String WHITELISTED_IPS_LIST = "whitelistedIps";
+    public static final String PUNISHMENTS_MAP = "punishments";
 
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
@@ -51,6 +50,22 @@ public class HazelcastHandler {
                 .setMultiplier(2)
                 .setJitter(0.2);
 
+        this.setupNearCache(config);
+
         hzcInstance = HazelcastClient.newHazelcastClient(config);
+    }
+
+    private void setupNearCache(ClientConfig config) {
+        // value must be removed 24 hours if not accessed
+        config.addNearCacheConfig(new NearCacheConfig()
+                .setName(PROFILES_MAP)
+                .setInvalidateOnChange(true)
+                .setInMemoryFormat(InMemoryFormat.OBJECT)
+                .setTimeToLiveSeconds(86400)
+                .setEvictionConfig(new EvictionConfig()
+                        .setEvictionPolicy(EvictionPolicy.LRU)
+                        .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
+                        .setSize(10000)
+                ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
     }
 }

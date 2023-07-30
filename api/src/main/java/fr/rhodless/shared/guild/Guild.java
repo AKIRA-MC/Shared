@@ -1,6 +1,7 @@
 package fr.rhodless.shared.guild;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 public interface Guild {
@@ -9,6 +10,10 @@ public interface Guild {
     String getName();
 
     void setName(String name);
+
+    String getTag();
+
+    void setTag(String tag);
 
     int getExperience();
 
@@ -35,4 +40,6 @@ public interface Guild {
     void addInvite(UUID uniqueId);
 
     void removeInvite(UUID uniqueId);
+
+    Collection<GuildMember> getOfficers();
 }

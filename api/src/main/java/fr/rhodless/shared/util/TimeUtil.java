@@ -36,7 +36,6 @@ public class TimeUtil {
     }
 
     public static long getDuration(String input) {
-
         if (Character.isLetter(input.charAt(0))) {
             return PERMANENT;
         }
@@ -64,24 +63,16 @@ public class TimeUtil {
     }
 
     static long convert(int value, char charType) {
-        switch (charType) {
-            case 'y':
-                return value * TimeUnit.DAYS.toMillis(365L);
-            case 'M':
-                return value * TimeUnit.DAYS.toMillis(30L);
-            case 'w':
-                return value * TimeUnit.DAYS.toMillis(7L);
-            case 'd':
-                return value * TimeUnit.DAYS.toMillis(1L);
-            case 'h':
-                return value * TimeUnit.HOURS.toMillis(1L);
-            case 'm':
-                return value * TimeUnit.MINUTES.toMillis(1L);
-            case 's':
-                return value * TimeUnit.SECONDS.toMillis(1L);
-            default:
-                return -1L;
-        }
+        return switch (charType) {
+            case 'y' -> value * TimeUnit.DAYS.toMillis(365L);
+            case 'M' -> value * TimeUnit.DAYS.toMillis(30L);
+            case 'w' -> value * TimeUnit.DAYS.toMillis(7L);
+            case 'd' -> value * TimeUnit.DAYS.toMillis(1L);
+            case 'h' -> value * TimeUnit.HOURS.toMillis(1L);
+            case 'm' -> value * TimeUnit.MINUTES.toMillis(1L);
+            case 's' -> value * TimeUnit.SECONDS.toMillis(1L);
+            default -> -1L;
+        };
     }
 
     public static String niceTime(int i) {

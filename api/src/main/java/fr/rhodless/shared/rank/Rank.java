@@ -19,9 +19,9 @@ public interface Rank {
 
     void setUnlimitedHosts(boolean unlimitedHosts);
 
-    boolean isMod();
+    boolean isModerator();
 
-    void setMod(boolean mod);
+    void setModerator(boolean moderator);
 
     boolean isAdministrator();
 

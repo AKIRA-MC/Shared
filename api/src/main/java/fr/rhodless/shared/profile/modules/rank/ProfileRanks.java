@@ -16,4 +16,8 @@ public interface ProfileRanks {
     ProfileGrant getGrant(String id);
 
     boolean hasPermission(int weight);
+
+    boolean isModerator();
+
+    boolean hasUnlimitedHosts();
 }

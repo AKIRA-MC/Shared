@@ -4,8 +4,10 @@ import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
 import fr.rhodless.shared.antivpn.ClientAntiVPNHandler;
 import fr.rhodless.shared.guild.ClientGuildHandler;
-import fr.rhodless.shared.guild.protocol.GuildUpdateListener;
-import fr.rhodless.shared.guild.protocol.GuildUpdatePacket;
+import fr.rhodless.shared.guild.protocol.delete.GuildDeleteListener;
+import fr.rhodless.shared.guild.protocol.delete.GuildDeletePacket;
+import fr.rhodless.shared.guild.protocol.update.GuildUpdateListener;
+import fr.rhodless.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
 import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
@@ -15,6 +17,7 @@ import fr.rhodless.shared.protocol.ClientProtocolHandler;
 import fr.rhodless.shared.protocol.impl.FriendListMenuPacket;
 import fr.rhodless.shared.protocol.impl.GuildMenuPacket;
 import fr.rhodless.shared.protocol.impl.IgnoreListMenuPacket;
+import fr.rhodless.shared.punishment.ClientPunishmentHandler;
 import fr.rhodless.shared.rank.ClientRankHandler;
 import fr.rhodless.shared.server.ClientServerHandler;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdateListener;
@@ -45,6 +48,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
     private final ClientAntiVPNHandler antiVPNHandler;
+    private final ClientPunishmentHandler punishmentHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -58,23 +62,24 @@ public class ClientAPI implements API.Implementation {
         this.hazelcastHandler = new HazelcastHandler(this);
 
         this.profileHandler = new ClientProfileHandler(this);
-        this.protocolHandler = new ClientProtocolHandler(this, "shared-client");
+        this.protocolHandler = new ClientProtocolHandler(this);
         this.rankHandler = new ClientRankHandler(this);
         this.serverHandler = new ClientServerHandler(this);
         this.guildHandler = new ClientGuildHandler(this);
         this.antiVPNHandler = new ClientAntiVPNHandler(this);
-
+        this.punishmentHandler = new ClientPunishmentHandler(this);
 
         this.registerPackets();
     }
 
     private void registerPackets() {
         // Profile update
-        protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
+         protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
+        protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
 
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
