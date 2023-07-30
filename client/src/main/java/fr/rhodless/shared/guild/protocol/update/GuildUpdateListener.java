@@ -1,9 +1,7 @@
-package fr.rhodless.shared.guild.protocol;
+package fr.rhodless.shared.guild.protocol.update;
 
-import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.guild.ClientGuild;
 import fr.rhodless.shared.guild.ClientGuildHandler;
-import fr.rhodless.shared.guild.GuildHandler;
 import fr.rhodless.shared.protocol.IncomingPacketHandler;
 import fr.rhodless.shared.protocol.PacketListener;
 import lombok.RequiredArgsConstructor;

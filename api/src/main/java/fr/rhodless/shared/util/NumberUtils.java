@@ -11,6 +11,22 @@ public class NumberUtils {
     }
 
     public static String coolFormat(double n) {
-        return coolFormat(n, 0);
+        String toReturn = coolFormat(n, 0);
+
+        // 2 chars after the dot
+        if (toReturn.contains(".")) {
+            String afterDot = toReturn.substring(toReturn.indexOf(".") + 1);
+
+            if (afterDot.length() > 3) {
+                char lastChar = toReturn.charAt(toReturn.length() - 1);
+
+                afterDot = afterDot.substring(0, 3);
+                afterDot += lastChar;
+            }
+
+            toReturn = toReturn.substring(0, toReturn.indexOf(".") + 1) + afterDot;
+        }
+
+        return toReturn;    
     }
 }

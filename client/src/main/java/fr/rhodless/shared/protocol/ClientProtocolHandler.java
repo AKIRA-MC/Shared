@@ -25,11 +25,11 @@ public class ClientProtocolHandler implements ProtocolHandler {
     private final HashMap<Class<? extends Packet>, String> types;
     private final HashMap<String, Class<? extends Packet>> cTypes;
 
-    public ClientProtocolHandler(ClientAPI clientAPI, String topic) {
+    public ClientProtocolHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         this.client = Redisson.create();
-        this.topic = this.client.getTopic(topic);
+        this.topic = this.client.getTopic("shared-client");
 
         this.adapters = new HashMap<>();
         this.types = new HashMap<>();

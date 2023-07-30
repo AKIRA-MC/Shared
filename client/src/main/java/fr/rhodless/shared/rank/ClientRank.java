@@ -22,7 +22,7 @@ public class ClientRank implements Rank {
 
     private boolean unlimitedHosts;
 
-    private boolean mod;
+    private boolean moderator;
 
     private boolean administrator;
 

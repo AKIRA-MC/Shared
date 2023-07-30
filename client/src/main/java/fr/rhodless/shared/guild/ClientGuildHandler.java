@@ -2,7 +2,8 @@ package fr.rhodless.shared.guild;
 
 import com.hazelcast.map.IMap;
 import fr.rhodless.shared.ClientAPI;
-import fr.rhodless.shared.guild.protocol.GuildUpdatePacket;
+import fr.rhodless.shared.guild.protocol.delete.GuildDeletePacket;
+import fr.rhodless.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
 import lombok.Getter;
 
@@ -94,5 +95,15 @@ public class ClientGuildHandler implements GuildHandler {
     @Override
     public boolean exists(String name) {
         return nameToId.containsKey(name.toLowerCase());
+    }
+
+    @Override
+    public void deleteGuild(Guild guild) {
+        this.guilds.removeAsync(guild.getId());
+        this.nameToId.removeAsync(guild.getName().toLowerCase());
+        this.loadedGuildsMap.remove(guild.getId());
+
+        clientAPI.getMongoHandler().getGuildCollection().deleteGuild(guild.getId()).subscribe();
+        clientAPI.getProtocolHandler().sendPacket(new GuildDeletePacket(guild.getId()));
     }
 }

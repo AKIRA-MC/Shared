@@ -13,7 +13,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Getter
 @NoArgsConstructor
@@ -78,6 +77,28 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
     public boolean hasPermission(int weight) {
         for (ProfileGrant activeGrant : this.getActiveGrants()) {
             if (activeGrant.getRank().getWeight() >= weight) {
+                return true;
+            }
+        }
+
+        return weight == 0;
+    }
+
+    @Override
+    public boolean isModerator() {
+        for (ProfileGrant activeGrant : this.getActiveGrants()) {
+            if (activeGrant.getRank().isModerator()) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean hasUnlimitedHosts() {
+        for (ProfileGrant activeGrant : this.getActiveGrants()) {
+            if (activeGrant.getRank().isUnlimitedHosts()) {
                 return true;
             }
         }

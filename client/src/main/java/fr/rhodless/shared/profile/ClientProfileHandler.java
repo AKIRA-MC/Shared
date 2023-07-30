@@ -151,7 +151,8 @@ public class ClientProfileHandler implements ProfileHandler {
         this.loadProfileResult(consumer, uniqueId);
     }
 
-    public ClientProfile loadProfileSync(UUID uniqueId) {
+    @Override
+    public ClientProfile loadProfile(UUID uniqueId) {
         if (this.onlineProfiles.containsKey(uniqueId)) {
             return (ClientProfile) this.onlineProfiles.get(uniqueId);
         }
@@ -161,6 +162,16 @@ public class ClientProfileHandler implements ProfileHandler {
         } else {
             return this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
         }
+    }
+
+    @Override
+    public Profile loadProfile(String name) {
+        UUID uniqueId = this.nameToUUIDCache.get(name.toLowerCase());
+        if (uniqueId != null) {
+            return this.loadProfile(uniqueId);
+        }
+
+        return null;
     }
 
     private void loadProfileResult(Consumer<Profile> consumer, UUID uniqueId) {

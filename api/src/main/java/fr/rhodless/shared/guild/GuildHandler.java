@@ -20,4 +20,6 @@ public interface GuildHandler {
     void createGuild(Guild guild);
 
     boolean exists(String name);
+
+    void deleteGuild(Guild guild);
 }

@@ -30,4 +30,8 @@ public interface ProfileHandler {
     UUID getUniqueId(String name);
 
     void loadProfile(String name, Consumer<Profile> consumer);
+
+    Profile loadProfile(UUID uniqueId);
+
+    Profile loadProfile(String name);
 }

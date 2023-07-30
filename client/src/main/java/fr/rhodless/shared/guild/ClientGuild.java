@@ -27,6 +27,9 @@ public class ClientGuild implements Guild, DataSerializable {
     private String name;
 
     @Expose
+    private String tag;
+
+    @Expose
     private int experience;
 
     @Expose
@@ -38,9 +41,10 @@ public class ClientGuild implements Guild, DataSerializable {
     @Expose
     private long creationDate;
 
-    public ClientGuild(UUID holder, String name) {
+    public ClientGuild(UUID holder, String name, String tag) {
         this.id = UUID.randomUUID();
         this.name = name;
+        this.tag = tag;
         this.experience = 0;
         this.members = new ArrayList<>();
         this.invites = new ArrayList<>();
@@ -54,6 +58,19 @@ public class ClientGuild implements Guild, DataSerializable {
     @Override
     public Collection<GuildMember> getMembers() {
         return Collections.unmodifiableCollection(this.members);
+    }
+
+    @Override
+    public Collection<GuildMember> getOfficers() {
+        List<GuildMember> officers = new ArrayList<>();
+
+        for (GuildMember member : this.members) {
+            if (member.getRole() == GuildRole.OFFICER) {
+                officers.add(member);
+            }
+        }
+
+        return officers;
     }
 
     @Override
@@ -128,6 +145,7 @@ public class ClientGuild implements Guild, DataSerializable {
         output.writeLong(id.getMostSignificantBits());
         output.writeLong(id.getLeastSignificantBits());
         ObjectDataHelper.writeString(output, name);
+        ObjectDataHelper.writeString(output, tag);
         output.writeInt(experience);
         output.writeLong(creationDate);
 
@@ -147,6 +165,7 @@ public class ClientGuild implements Guild, DataSerializable {
     public void readData(ObjectDataInput input) throws IOException {
         id = new UUID(input.readLong(), input.readLong());
         name = ObjectDataHelper.readString(input);
+        tag = ObjectDataHelper.readString(input);
         experience = input.readInt();
         creationDate = input.readLong();
 

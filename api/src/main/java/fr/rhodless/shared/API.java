@@ -5,6 +5,7 @@ import fr.rhodless.shared.antivpn.AntiVPNHandler;
 import fr.rhodless.shared.guild.GuildHandler;
 import fr.rhodless.shared.profile.ProfileHandler;
 import fr.rhodless.shared.protocol.ProtocolHandler;
+import fr.rhodless.shared.punishment.PunishmentHandler;
 import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.rank.RankHandler;
 import fr.rhodless.shared.server.ServerHandler;
@@ -24,6 +25,10 @@ public class API {
 
     public static Logger getLogger() {
         return implementation.getLogger();
+    }
+
+    public static ListeningScheduledExecutorService getExecutorService() {
+        return implementation.getExecutorService();
     }
 
     public static ProfileHandler getProfileHandler() {
@@ -46,16 +51,18 @@ public class API {
         return implementation.getGuildHandler();
     }
 
-    public static ListeningScheduledExecutorService getExecutorService() {
-        return implementation.getExecutorService();
-    }
-
     public static AntiVPNHandler getAntiVPNHandler() {
         return implementation.getAntiVPNHandler();
     }
 
+    public static PunishmentHandler getPunishmentHandler() {
+        return implementation.getPunishmentHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
+
+        ListeningScheduledExecutorService getExecutorService();
 
         ProfileHandler getProfileHandler();
 
@@ -67,8 +74,8 @@ public class API {
 
         GuildHandler getGuildHandler();
 
-        ListeningScheduledExecutorService getExecutorService();
-
         AntiVPNHandler getAntiVPNHandler();
+
+        PunishmentHandler getPunishmentHandler();
     }
 }
