@@ -31,6 +31,7 @@ public class MongoHandler {
     private final GuildCollection guildCollection;
     private final WhitelistedAddressesCollection whitelistedIPsCollection;
     private final PunishmentsCollection punishmentsCollection;
+    private final StatisticCollection statisticCollection;
 
     public MongoHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -55,5 +56,6 @@ public class MongoHandler {
         this.guildCollection = new GuildCollection(this);
         this.whitelistedIPsCollection = new WhitelistedAddressesCollection(this);
         this.punishmentsCollection = new PunishmentsCollection(this);
+        this.statisticCollection = new StatisticCollection(this);
     }
 }

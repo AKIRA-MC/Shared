@@ -9,10 +9,10 @@ import fr.rhodless.shared.guild.protocol.delete.GuildDeletePacket;
 import fr.rhodless.shared.guild.protocol.update.GuildUpdateListener;
 import fr.rhodless.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.rhodless.shared.hazelcast.HazelcastHandler;
-import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
-import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
 import fr.rhodless.shared.mongo.MongoHandler;
 import fr.rhodless.shared.profile.ClientProfileHandler;
+import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
+import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
 import fr.rhodless.shared.protocol.ClientProtocolHandler;
 import fr.rhodless.shared.protocol.impl.FriendListMenuPacket;
 import fr.rhodless.shared.protocol.impl.GuildMenuPacket;
@@ -27,6 +27,8 @@ import fr.rhodless.shared.server.protocol.update.ServerDeleteListener;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdateListener;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
+import fr.rhodless.shared.statistics.ClientStatisticsHandler;
+import fr.rhodless.shared.statistics.defaults.list.ClientJJKStatisticData;
 import fr.rhodless.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;
 
@@ -49,11 +51,14 @@ public class ClientAPI implements API.Implementation {
     private final ClientGuildHandler guildHandler;
     private final ClientAntiVPNHandler antiVPNHandler;
     private final ClientPunishmentHandler punishmentHandler;
+    private final ClientStatisticsHandler statisticsHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
     public ClientAPI(Logger logger) {
         instance = this;
+
+        new ClientJJKStatisticData();
 
         this.logger = logger;
         this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
@@ -68,13 +73,14 @@ public class ClientAPI implements API.Implementation {
         this.guildHandler = new ClientGuildHandler(this);
         this.antiVPNHandler = new ClientAntiVPNHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
+        this.statisticsHandler = new ClientStatisticsHandler(this);
 
         this.registerPackets();
     }
 
     private void registerPackets() {
         // Profile update
-         protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
+        protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
