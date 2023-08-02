@@ -21,6 +21,8 @@ public class HazelcastHandler {
 
     public static final String PUNISHMENTS_MAP = "punishments";
 
+    public static final String STATISTICS_MAP = "statistics";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
@@ -61,11 +63,22 @@ public class HazelcastHandler {
                 .setName(PROFILES_MAP)
                 .setInvalidateOnChange(true)
                 .setInMemoryFormat(InMemoryFormat.OBJECT)
-                .setTimeToLiveSeconds(86400)
+                .setTimeToLiveSeconds(24 * 60 * 60)
                 .setEvictionConfig(new EvictionConfig()
                         .setEvictionPolicy(EvictionPolicy.LRU)
                         .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
                         .setSize(10000)
+                ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
+
+        config.addNearCacheConfig(new NearCacheConfig()
+                .setName(STATISTICS_MAP)
+                .setInvalidateOnChange(true)
+                .setInMemoryFormat(InMemoryFormat.OBJECT)
+                .setTimeToLiveSeconds(60 * 60)
+                .setEvictionConfig(new EvictionConfig()
+                        .setEvictionPolicy(EvictionPolicy.LRU)
+                        .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
+                        .setSize(2000)
                 ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
     }
 }

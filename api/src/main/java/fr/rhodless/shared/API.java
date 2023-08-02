@@ -9,6 +9,7 @@ import fr.rhodless.shared.punishment.PunishmentHandler;
 import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.rank.RankHandler;
 import fr.rhodless.shared.server.ServerHandler;
+import fr.rhodless.shared.statistics.StatisticsHandler;
 
 import java.util.logging.Logger;
 
@@ -59,6 +60,10 @@ public class API {
         return implementation.getPunishmentHandler();
     }
 
+    public static StatisticsHandler getStatisticsHandler() {
+        return implementation.getStatisticsHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
@@ -77,5 +82,7 @@ public class API {
         AntiVPNHandler getAntiVPNHandler();
 
         PunishmentHandler getPunishmentHandler();
+
+        StatisticsHandler getStatisticsHandler();
     }
 }
