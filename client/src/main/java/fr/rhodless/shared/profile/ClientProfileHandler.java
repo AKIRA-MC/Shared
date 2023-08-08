@@ -123,6 +123,10 @@ public class ClientProfileHandler implements ProfileHandler {
             return "Console";
         }
 
+        if (this.onlineProfiles.containsKey(uuid)) {
+            return this.onlineProfiles.get(uuid).getName();
+        }
+
         return this.uuidToNameCache.get(uuid);
     }
 

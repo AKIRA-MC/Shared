@@ -1,0 +1,63 @@
+package fr.rhodless.shared.server.bukkit.uhc;
+
+import com.google.gson.annotations.Expose;
+import fr.rhodless.shared.server.ServerType;
+import fr.rhodless.shared.server.bukkit.BukkitServerType;
+import fr.rhodless.shared.server.bukkit.ClientBukkitServerData;
+import lombok.Getter;
+
+import java.util.UUID;
+
+@Getter
+public class ClientUHCServerData extends ClientBukkitServerData implements UHCServerData {
+    @Expose
+    private final String customName;
+
+    @Expose
+    private final UHCGameMode gameMode;
+
+    @Expose
+    private final UHCStatus status;
+
+    @Expose
+    private final String hostName;
+
+    @Expose
+    private final UUID hostUniqueId;
+
+    @Expose
+    private final boolean spectator;
+
+    @Expose
+    private final int gameDuration;
+
+    @Expose
+    private final int timeUntilPvP;
+
+    @Expose
+    private final int timeUntilBorder;
+
+    @Expose
+    private final int borderSize;
+
+    @Expose
+    private final boolean whitelisted;
+
+    public ClientUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
+                               BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
+                               boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted) {
+        super(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
+
+        this.customName = customName;
+        this.gameMode = gameMode;
+        this.status = status;
+        this.hostName = hostName;
+        this.hostUniqueId = hostUniqueId;
+        this.spectator = spectator;
+        this.gameDuration = gameDuration;
+        this.timeUntilPvP = timeUntilPvP;
+        this.timeUntilBorder = timeUntilBorder;
+        this.borderSize = borderSize;
+        this.whitelisted = whitelisted;
+    }
+}

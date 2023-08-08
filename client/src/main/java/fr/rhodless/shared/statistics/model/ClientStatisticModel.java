@@ -23,7 +23,9 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     private ClientJJKStatisticData roleJJKData;
 
     public ClientStatisticModel(UUID playerId) {
-        roleJJKData = new ClientJJKStatisticData(playerId);
+        this.playerId = playerId;
+
+        roleJJKData = new ClientJJKStatisticData();
     }
 
     @Override

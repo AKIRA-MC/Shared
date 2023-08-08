@@ -40,10 +40,10 @@ public abstract class ClientStatisticData implements StatisticData {
     private int highestKills = 0;
 
     @Expose
-    private int fastestMatch = 0;
+    private long fastestMatch = -1L;
 
     @Expose
-    private int longestMatch = 0;
+    private long longestMatch = -1L;
 
     @Expose
     private long playTime = 0L;
@@ -74,8 +74,8 @@ public abstract class ClientStatisticData implements StatisticData {
         output.writeInt(killStreak);
         output.writeInt(highestKillStreak);
         output.writeInt(highestKills);
-        output.writeInt(fastestMatch);
-        output.writeInt(longestMatch);
+        output.writeLong(fastestMatch);
+        output.writeLong(longestMatch);
         output.writeLong(playTime);
 
         output.writeInt(playerDeaths.size());
@@ -98,8 +98,8 @@ public abstract class ClientStatisticData implements StatisticData {
         killStreak = input.readInt();
         highestKillStreak = input.readInt();
         highestKills = input.readInt();
-        fastestMatch = input.readInt();
-        longestMatch = input.readInt();
+        fastestMatch = input.readLong();
+        longestMatch = input.readLong();
         playTime = input.readLong();
 
         int playerDeathsSize = input.readInt();
@@ -113,5 +113,15 @@ public abstract class ClientStatisticData implements StatisticData {
         }
 
         this.readStatisticData(input);
+    }
+
+    @Override
+    public void addPlayerDeath(String playerDeath) {
+        playerDeaths.add(playerDeath);
+    }
+
+    @Override
+    public void addPlayerKill(String playerKill) {
+        playerKills.add(playerKill);
     }
 }

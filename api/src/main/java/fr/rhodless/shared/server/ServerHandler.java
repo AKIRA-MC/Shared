@@ -2,10 +2,15 @@ package fr.rhodless.shared.server;
 
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
 import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
+import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.uhc.UHCServerData;
+import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
 
 import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 public interface ServerHandler {
     Collection<ServerData> getServers();
@@ -38,5 +43,14 @@ public interface ServerHandler {
 
     void setServerUpdater(ServerUpdater serverUpdater);
 
-    LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank);
+    void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer);
+
+    LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
+                                          BukkitServerType bukkitServerType, Map<UUID, String> playersRank);
+
+    UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
+                                      BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
+                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted);
+
+    void deleteServer(String serverName);
 }

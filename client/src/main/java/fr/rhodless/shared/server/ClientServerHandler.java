@@ -1,23 +1,35 @@
 package fr.rhodless.shared.server;
 
+import com.github.retrooper.packetevents.manager.player.PlayerManager;
 import com.google.common.collect.Sets;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
+import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
+import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
+import eu.cloudnetservice.driver.service.ServiceTask;
+import eu.cloudnetservice.modules.bridge.BridgeManagement;
+import eu.cloudnetservice.modules.bridge.platform.PlatformBridgeManagement;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
 import fr.rhodless.shared.server.bukkit.lobby.ClientLobbyServerData;
 import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
+import fr.rhodless.shared.server.bukkit.uhc.ClientUHCServerData;
+import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.uhc.UHCServerData;
+import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
+import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiConsumer;
 
 @Getter
 public class ClientServerHandler implements ServerHandler {
@@ -70,8 +82,56 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank) {
+    public void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer) {
+        if (!cloudNet) {
+            throw new UnsupportedOperationException("CloudNet module not found, cannot create server.");
+        }
+
+        ServiceTaskProvider serviceTaskProvider = InjectionLayer.ext().instance(ServiceTaskProvider.class);
+        ServiceTask serviceTask = serviceTaskProvider.serviceTask(templateName);
+        if (serviceTask == null) {
+            throw new IllegalArgumentException("ServiceTask " + templateName + " not found.");
+        }
+
+        ServiceConfiguration.builder(serviceTask).build().createNewServiceAsync().whenComplete((serviceCreateResult, throwable) -> {
+            serviceCreateResult.serviceInfo().provider().startAsync();
+
+            ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
+            int port = serviceInfo.address().port();
+            String serverName = serviceInfo.name();
+
+            portAndNameConsumer.accept(port, serverName);
+        });
+    }
+
+    @Override
+    public void deleteServer(String serverName) {
+        if (!cloudNet) {
+            throw new UnsupportedOperationException("CloudNet module not found, cannot delete server.");
+        }
+
+        ServiceInfoSnapshot serviceInfo = InjectionLayer.ext().instance(CloudServiceProvider.class).serviceByName(serverName);
+        if (serviceInfo == null) {
+            throw new IllegalArgumentException("Service " + serverName + " not found.");
+        }
+
+        serviceInfo.provider().stopAsync();
+        serviceInfo.provider().deleteAsync();
+    }
+
+    @Override
+    public LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                                 long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank) {
         return new ClientLobbyServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, playersRank);
+    }
+
+    @Override
+    public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                             long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
+                                             String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
+                                             int borderSize, boolean whitelisted) {
+        return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
+                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted);
     }
 
     @Override

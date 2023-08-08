@@ -2,5 +2,28 @@ package fr.rhodless.shared.server.bukkit.uhc;
 
 import fr.rhodless.shared.server.bukkit.BukkitServerData;
 
+import java.util.UUID;
+
 public interface UHCServerData extends BukkitServerData {
+    String getCustomName();
+
+    UHCGameMode getGameMode();
+
+    UHCStatus getStatus();
+
+    String getHostName();
+
+    UUID getHostUniqueId();
+
+    boolean isSpectator();
+
+    int getGameDuration();
+
+    int getTimeUntilPvP();
+
+    int getTimeUntilBorder();
+
+    int getBorderSize();
+
+    boolean isWhitelisted();
 }

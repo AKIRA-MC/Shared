@@ -21,9 +21,9 @@ public class ClientProtocolHandler implements ProtocolHandler {
     private final RTopic topic;
 
     private final Gson gson = new Gson();
-    private final HashMap<Class<? extends Packet>, PacketListener> adapters;
-    private final HashMap<Class<? extends Packet>, String> types;
-    private final HashMap<String, Class<? extends Packet>> cTypes;
+    private final HashMap<Class<? extends Packet>, PacketListener> adapters = new HashMap<>();
+    private final HashMap<Class<? extends Packet>, String> types = new HashMap<>();
+    private final HashMap<String, Class<? extends Packet>> cTypes = new HashMap<>();
 
     public ClientProtocolHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -31,9 +31,6 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.client = Redisson.create();
         this.topic = this.client.getTopic("shared-client");
 
-        this.adapters = new HashMap<>();
-        this.types = new HashMap<>();
-        this.cTypes = new HashMap<>();
         this.topic.addListener(String.class, new MessagingListener());
     }
 
@@ -58,14 +55,27 @@ public class ClientProtocolHandler implements ProtocolHandler {
                         return;
                     }
 
-                    String id = s.split(";")[0];
-                    Packet packet = gson.fromJson(s.split(";")[1], cTypes.get(id));
+                    String[] split = s.split(";");
+                    String id = split[0];
+                    if (id == null || split.length < 2) {
+                        return;
+                    }
+
+                    String data = split[1];
+                    Class<? extends Packet> packetClazz = cTypes.get(id);
+                    if (data == null || packetClazz == null) {
+                        return;
+                    }
+
+                    Packet packet = gson.fromJson(data, packetClazz);
 
                     Class<? extends Packet> clazz = null;
                     for (Map.Entry<Class<? extends Packet>, String> entry : types.entrySet()) {
                         Class<? extends Packet> aClass = entry.getKey();
                         String s1 = entry.getValue();
-                        if (s1.equalsIgnoreCase(id)) clazz = aClass;
+                        if (s1.equalsIgnoreCase(id)) {
+                            clazz = aClass;
+                        }
                     }
 
                     PacketListener listener = adapters.get(clazz);
