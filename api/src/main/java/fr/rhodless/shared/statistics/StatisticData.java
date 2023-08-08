@@ -4,9 +4,9 @@ import java.util.Collection;
 import java.util.UUID;
 
 public interface StatisticData {
-    int getKills();
+    String getName();
 
-    void setKills(int kills);
+    int getKills();
 
     int getDeaths();
 
@@ -22,8 +22,6 @@ public interface StatisticData {
 
     int getLosses();
 
-    void setLosses(int losses);
-
     int getKillStreak();
 
     void setKillStreak(int killStreak);
@@ -32,13 +30,13 @@ public interface StatisticData {
 
     void setHighestKills(int highestKills);
 
-    int getFastestMatch();
+    long getFastestMatch();
 
-    void setFastestMatch(int fastestMatch);
+    void setFastestMatch(long fastestMatch);
 
-    int getLongestMatch();
+    long getLongestMatch();
 
-    void setLongestMatch(int longestMatch);
+    void setLongestMatch(long longestMatch);
 
     long getPlayTime();
 

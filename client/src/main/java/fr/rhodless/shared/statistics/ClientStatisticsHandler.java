@@ -22,17 +22,20 @@ public class ClientStatisticsHandler implements StatisticsHandler {
 
 
     @Override
-    public void getModel(UUID playerId, Consumer<StatisticModel> consumer) {
+    public void loadModel(UUID playerId, Consumer<StatisticModel> consumer) {
         if (!statisticsMap.containsKey(playerId)) {
-            clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).subscribe(model -> {
+            clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).toFuture().thenAccept(model -> {
+                System.out.println("Loading statistic for " + playerId);
                 if (model == null) {
-                   model = new ClientStatisticModel(playerId);
+                    System.out.println("Creating statistic for " + playerId);
+                    model = new ClientStatisticModel(playerId);
+
+                    clientAPI.getMongoHandler().getStatisticCollection().updateStatistic(model).subscribe();
                 }
 
+                System.out.println("Putting statistic for " + playerId);
                 statisticsMap.putAsync(playerId, model);
                 consumer.accept(model);
-
-                clientAPI.getMongoHandler().getStatisticCollection().updateStatistic(model).subscribe();
             });
         }
 

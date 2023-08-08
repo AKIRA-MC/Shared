@@ -13,12 +13,6 @@ public class ServerUpdaterThread extends Thread {
     // start the thread 3 seconds later
     @Override
     public void run() {
-        try {
-            Thread.sleep(3 * 1000L);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-
         while (true) {
             if (serverHandler.getServerUpdater() != null) {
                 for (ServerData server : serverHandler.getServers()) {

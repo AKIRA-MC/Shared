@@ -42,4 +42,9 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
         extensionsGiven = input.readInt();
         corpsesReported = input.readInt();
     }
+
+    @Override
+    public String getName() {
+        return "JJK UHC";
+    }
 }
