@@ -2,6 +2,7 @@ package fr.rhodless.shared.server.bukkit.impl.uhc;
 
 import fr.rhodless.shared.server.bukkit.BukkitServerData;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface UHCServerData extends BukkitServerData {
@@ -26,4 +27,6 @@ public interface UHCServerData extends BukkitServerData {
     int getBorderSize();
 
     boolean isWhitelisted();
+
+    List<String> getWhitelist();
 }

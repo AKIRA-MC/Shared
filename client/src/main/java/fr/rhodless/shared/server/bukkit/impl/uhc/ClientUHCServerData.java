@@ -6,6 +6,7 @@ import fr.rhodless.shared.server.bukkit.BukkitServerType;
 import fr.rhodless.shared.server.bukkit.ClientBukkitServerData;
 import lombok.Getter;
 
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -43,9 +44,12 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     @Expose
     private final boolean whitelisted;
 
+    @Expose
+    private final List<String> whitelist;
+
     public ClientUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
-                               boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted) {
+                               boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist) {
         super(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
 
         this.customName = customName;
@@ -59,5 +63,6 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
         this.timeUntilBorder = timeUntilBorder;
         this.borderSize = borderSize;
         this.whitelisted = whitelisted;
+        this.whitelist = whitelist;
     }
 }
