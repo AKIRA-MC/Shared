@@ -1,6 +1,5 @@
 package fr.rhodless.shared.server;
 
-import com.github.retrooper.packetevents.manager.player.PlayerManager;
 import com.google.common.collect.Sets;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
@@ -8,21 +7,22 @@ import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
 import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
 import eu.cloudnetservice.driver.service.ServiceTask;
-import eu.cloudnetservice.modules.bridge.BridgeManagement;
-import eu.cloudnetservice.modules.bridge.platform.PlatformBridgeManagement;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
-import fr.rhodless.shared.server.bukkit.lobby.ClientLobbyServerData;
-import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
-import fr.rhodless.shared.server.bukkit.uhc.ClientUHCServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
-import fr.rhodless.shared.server.bukkit.uhc.UHCServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
+import fr.rhodless.shared.server.bukkit.impl.game.ClientGameServerData;
+import fr.rhodless.shared.server.bukkit.impl.game.GameServerData;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameMode;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.rhodless.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
+import fr.rhodless.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.ClientUHCServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
-import org.jetbrains.annotations.UnknownNullability;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -132,6 +132,12 @@ public class ClientServerHandler implements ServerHandler {
                                              int borderSize, boolean whitelisted) {
         return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
                 status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted);
+    }
+
+    @Override
+    public GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                               long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState) {
+        return new ClientGameServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, gameMode, gameState);
     }
 
     @Override

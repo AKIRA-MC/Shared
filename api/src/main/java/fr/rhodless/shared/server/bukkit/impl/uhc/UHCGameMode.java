@@ -1,4 +1,4 @@
-package fr.rhodless.shared.server.bukkit.uhc;
+package fr.rhodless.shared.server.bukkit.impl.uhc;
 
 public enum UHCGameMode {
     JJK("Jujutsu Kaisen UHC", "JJK");
