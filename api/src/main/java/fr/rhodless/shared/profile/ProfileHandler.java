@@ -13,6 +13,8 @@ public interface ProfileHandler {
 
     Profile getProfile(String name);
 
+    Profile loadProfileFromDiscordId(String discordId);
+
     void saveProfile(Profile profile);
 
     void loadProfile(UUID uniqueId, Consumer<Profile> consumer);

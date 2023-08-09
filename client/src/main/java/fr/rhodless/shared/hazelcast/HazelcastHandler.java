@@ -15,6 +15,8 @@ public class HazelcastHandler {
     public static final String PROFILES_MAP = "profiles";
     public static final String NAME_TO_UUID_MAP = "nameToUUID";
     public static final String UUID_TO_NAME_MAP = "uuidToName";
+    public static final String DISCORD_TO_UUID_MAP = "discordToUUID";
+    public static final String DISCORD_CACHE_TO_UUID_MAP = "uuidToDiscordCode";
 
     public static final String GUILDS_MAP = "guilds";
     public static final String GUILDS_NAME_TO_UUID_MAP = "guildsNameToUUID";

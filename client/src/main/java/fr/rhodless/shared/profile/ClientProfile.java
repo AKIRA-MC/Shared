@@ -61,6 +61,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private UUID guildId;
+    
+    @Expose
+    private String discordId = null;
 
     @Override
     public UUID getUniqueId() {
@@ -99,6 +102,8 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeInt(coins);
         output.writeInt(hosts);
 
+        ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
+
         output.writeLong(guildId == null ? 0 : guildId.getMostSignificantBits());
         output.writeLong(guildId == null ? 0 : guildId.getLeastSignificantBits());
     }
@@ -119,6 +124,13 @@ public class ClientProfile implements Profile, DataSerializable {
         playTime = input.readLong();
         coins = input.readInt();
         hosts = input.readInt();
+
+        String discordId = ObjectDataHelper.readString(input);
+        if (discordId.equals("$undefined")) {
+            this.discordId = null;
+        } else {
+            this.discordId = discordId;
+        }
 
         UUID guildId = new UUID(input.readLong(), input.readLong());
         if (guildId.equals(new UUID(0, 0))) {
