@@ -20,5 +20,15 @@ public enum MiniGameGameMode {
     public String getServiceName() {
         return serviceName;
     }
+
+    public static MiniGameGameMode getGameMode(String serviceName) {
+        for (MiniGameGameMode gameMode : values()) {
+            if (gameMode.getServiceName().equalsIgnoreCase(serviceName)) {
+                return gameMode;
+            }
+        }
+
+        return UNKNOWN;
+    }
 }
 
