@@ -1,6 +1,7 @@
 package fr.rhodless.shared.server;
 
 import com.google.common.collect.Sets;
+import dev.derklaro.aerogel.Injector;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
 import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
@@ -24,10 +25,7 @@ import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 
@@ -129,9 +127,9 @@ public class ClientServerHandler implements ServerHandler {
     public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
                                              long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
                                              String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
-                                             int borderSize, boolean whitelisted) {
+                                             int borderSize, boolean whitelisted, List<String> whitelist) {
         return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
-                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted);
+                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist);
     }
 
     @Override

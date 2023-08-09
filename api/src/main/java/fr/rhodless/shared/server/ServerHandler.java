@@ -10,6 +10,7 @@ import fr.rhodless.shared.server.bukkit.impl.uhc.UHCServerData;
 import fr.rhodless.shared.server.bukkit.impl.uhc.UHCStatus;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
@@ -52,7 +53,7 @@ public interface ServerHandler {
 
     UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                       BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
-                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted);
+                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist);
 
     GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                         BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState);
