@@ -1,4 +1,4 @@
-package fr.rhodless.shared.server.bukkit.uhc;
+package fr.rhodless.shared.server.bukkit.impl.uhc;
 
 import com.google.gson.annotations.Expose;
 import fr.rhodless.shared.server.ServerType;
