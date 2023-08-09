@@ -48,4 +48,8 @@ public interface Profile {
     void setGuildId(UUID guildId);
 
     Guild getGuild();
+
+    String getDiscordId();
+
+    void setDiscordId(String discordId);
 }

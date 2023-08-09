@@ -20,12 +20,18 @@ public class ClientProfileHandler implements ProfileHandler {
     private final IMap<String, UUID> nameToUUIDCache;
     private final IMap<UUID, String> uuidToNameCache;
 
+    // Discord
+    private final IMap<String, UUID> discordToUUIDCache;
+    private final IMap<Integer, UUID> discordCodeToUUIDCache;
+
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         this.playersCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.PROFILES_MAP);
         this.nameToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.NAME_TO_UUID_MAP);
         this.uuidToNameCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.UUID_TO_NAME_MAP);
+        this.discordToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
+        this.discordCodeToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
     }
 
     @Override
@@ -41,6 +47,10 @@ public class ClientProfileHandler implements ProfileHandler {
         return this.onlineProfiles.get(uuid);
     }
 
+    public boolean hasCode(UUID uuid) {
+        return this.discordCodeToUUIDCache.containsValue(uuid);
+    }
+
     @Override
     public Profile getProfile(String name) {
         for (Profile value : onlineProfiles.values()) {
@@ -50,6 +60,17 @@ public class ClientProfileHandler implements ProfileHandler {
         }
 
         return null;
+    }
+
+    @Override
+    public Profile loadProfileFromDiscordId(String discordId) {
+        if (!discordToUUIDCache.containsKey(discordId)) {
+            return null;
+        }
+
+        UUID uuid = discordToUUIDCache.get(discordId);
+
+        return loadProfile(uuid);
     }
 
     @Override
@@ -84,7 +105,6 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void loadProfile(String name, Consumer<Profile> consumer) {
-
         for (Map.Entry<UUID, Profile> entry : onlineProfiles.entrySet()) {
             Profile profile = entry.getValue();
 
