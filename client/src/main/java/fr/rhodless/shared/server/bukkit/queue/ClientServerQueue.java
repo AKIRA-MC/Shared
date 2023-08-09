@@ -45,8 +45,10 @@ public abstract class ClientServerQueue implements ServerQueue {
 
     @Override
     public int getPosition(UUID player) {
-        for (int i = 0; i <= this.players.size(); i++) {
-            QueuePlayer queuePlayer = players.poll();
+        PriorityQueue<QueuePlayer> queue = new PriorityQueue<>(players);
+
+        for (int i = 0; i <= queue.size(); i++) {
+            QueuePlayer queuePlayer = queue.poll();
 
             if (queuePlayer != null && queuePlayer.getUuid().equals(player)) {
                 return i + 1;
