@@ -1,4 +1,4 @@
-package fr.rhodless.shared.server.bukkit.uhc;
+package fr.rhodless.shared.server.bukkit.impl.uhc;
 
 import fr.rhodless.shared.server.bukkit.BukkitServerData;
 

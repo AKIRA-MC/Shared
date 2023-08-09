@@ -1,4 +1,4 @@
-package fr.rhodless.shared.server.bukkit.lobby;
+package fr.rhodless.shared.server.bukkit.impl.lobby;
 
 import fr.rhodless.shared.rank.Rank;
 import fr.rhodless.shared.server.bukkit.BukkitServerData;
