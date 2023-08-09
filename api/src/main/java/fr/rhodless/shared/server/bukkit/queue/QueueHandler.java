@@ -26,4 +26,5 @@ public interface QueueHandler {
 
     List<ServerQueue> getQueues(UUID player);
 
+    void addQueue(ServerQueue queue);
 }

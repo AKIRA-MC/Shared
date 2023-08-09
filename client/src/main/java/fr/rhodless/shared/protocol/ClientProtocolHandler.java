@@ -85,6 +85,10 @@ public class ClientProtocolHandler implements ProtocolHandler {
 
                     for (Method m : listener.getClass().getDeclaredMethods()) {
                         if (m.getDeclaredAnnotation(IncomingPacketHandler.class) != null) {
+                            if (!m.getParameterTypes()[0].isAssignableFrom(packet.getClass())) {
+                                continue;
+                            }
+
                             try {
                                 m.invoke(listener, packet);
                             } catch (IllegalAccessException | InvocationTargetException e) {

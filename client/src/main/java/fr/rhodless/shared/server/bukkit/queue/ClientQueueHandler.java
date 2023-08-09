@@ -5,26 +5,29 @@ import fr.rhodless.shared.server.bukkit.queue.impl.GameServerQueue;
 import fr.rhodless.shared.server.bukkit.queue.impl.UHCServerQueue;
 import lombok.Getter;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 public class ClientQueueHandler implements QueueHandler {
 
     private final ClientAPI api;
 
-    private final List<ServerQueue> queues = new ArrayList<>();
+    private final Map<String, ServerQueue> queueMap = new HashMap<>();
 
     public ClientQueueHandler(ClientAPI clientAPI) {
         this.api = clientAPI;
     }
 
     @Override
+    public List<ServerQueue> getQueues() {
+        return this.queueMap.values().stream().toList();
+    }
+
+    @Override
     public List<GameServerQueue> getGameQueues() {
         List<GameServerQueue> gameQueues = new ArrayList<>();
 
-        for (ServerQueue queue : this.queues) {
+        for (ServerQueue queue : getQueues()) {
             if (queue instanceof GameServerQueue) {
                 gameQueues.add((GameServerQueue) queue);
             }
@@ -37,7 +40,7 @@ public class ClientQueueHandler implements QueueHandler {
     public List<UHCServerQueue> getUHCQueues() {
         List<UHCServerQueue> uhcQueues = new ArrayList<>();
 
-        for (ServerQueue queue : this.queues) {
+        for (ServerQueue queue : getQueues()) {
             if (queue instanceof UHCServerQueue) {
                 uhcQueues.add((UHCServerQueue) queue);
             }
@@ -48,13 +51,7 @@ public class ClientQueueHandler implements QueueHandler {
 
     @Override
     public ServerQueue getQueue(String id) {
-        for (ServerQueue queue : this.queues) {
-            if (queue.getId().equals(id)) {
-                return queue;
-            }
-        }
-
-        return null;
+        return queueMap.get(id);
     }
 
     @Override
@@ -102,5 +99,10 @@ public class ClientQueueHandler implements QueueHandler {
         }
 
         return playerQueues;
+    }
+
+    @Override
+    public void addQueue(ServerQueue queue) {
+        this.queueMap.put(queue.getId(), queue);
     }
 }
