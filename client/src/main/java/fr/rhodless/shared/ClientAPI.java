@@ -26,6 +26,7 @@ import fr.rhodless.shared.server.protocol.network.NetworkUpdateListener;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.rhodless.shared.server.protocol.queue.AddPlayerGameQueuePacket;
 import fr.rhodless.shared.server.protocol.queue.AddPlayerUHCQueuePacket;
+import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
 import fr.rhodless.shared.server.protocol.queue.QueueUpdatePacket;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeleteListener;
@@ -101,5 +102,6 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(AddPlayerGameQueuePacket.class, null);
         protocolHandler.registerAdapter(AddPlayerUHCQueuePacket.class, null);
         protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
+        protocolHandler.registerAdapter(QueueCreatePacket.class, null);
     }
 }
