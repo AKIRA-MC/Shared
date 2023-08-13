@@ -10,6 +10,8 @@ public interface QueueHandler {
 
     List<ServerQueue> getQueues();
 
+    void removeQueue(String id);
+
     List<GameServerQueue> getGameQueues();
 
     List<UHCServerQueue> getUHCQueues();

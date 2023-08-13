@@ -7,7 +7,6 @@ import lombok.Getter;
 
 @Getter
 public class ClientUHCServerQueue extends ClientServerQueue implements UHCServerQueue {
-
     private final String id;
 
     public ClientUHCServerQueue(String id) {

@@ -61,6 +61,19 @@ public class ClientGuildHandler implements GuildHandler {
         }
     }
 
+    public Guild loadGuildSync(UUID id) {
+        if (this.loadedGuildsMap.containsKey(id)) {
+            return this.loadedGuildsMap.get(id);
+        } else {
+            Guild guild = this.guilds.get(id);
+            if (guild != null) {
+                this.loadedGuildsMap.put(guild.getId(), guild);
+            }
+
+            return guild;
+        }
+    }
+
     @Override
     public void loadGuildFromPlayer(UUID player, Consumer<Guild> consumer) {
         clientAPI.getProfileHandler().loadProfile(player, profile -> {
