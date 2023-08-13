@@ -68,6 +68,9 @@ public class ClientProtocolHandler implements ProtocolHandler {
                     }
 
                     Packet packet = gson.fromJson(data, packetClazz);
+                    if (packet == null) {
+                        return;
+                    }
 
                     Class<? extends Packet> clazz = null;
                     for (Map.Entry<Class<? extends Packet>, String> entry : types.entrySet()) {
@@ -85,9 +88,18 @@ public class ClientProtocolHandler implements ProtocolHandler {
 
                     for (Method m : listener.getClass().getDeclaredMethods()) {
                         if (m.getDeclaredAnnotation(IncomingPacketHandler.class) != null) {
+                            if (!m.getParameterTypes()[0].isAssignableFrom(packet.getClass())) {
+                                continue;
+                            }
+
                             try {
                                 m.invoke(listener, packet);
                             } catch (IllegalAccessException | InvocationTargetException e) {
+                                System.out.println("Debug listener class name is " + listener.getClass().getName());
+                                System.out.println("Packet name is " + packet.getClass().getName());
+                                System.out.println("Method name is " + m.getName());
+                                System.out.println("Parameters size is " + m.getParameterTypes().length);
+
                                 e.printStackTrace();
                             }
                         }

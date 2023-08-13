@@ -1,6 +1,5 @@
 package fr.rhodless.shared.server;
 
-import com.github.retrooper.packetevents.manager.player.PlayerManager;
 import com.google.common.collect.Sets;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
@@ -8,26 +7,24 @@ import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
 import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
 import eu.cloudnetservice.driver.service.ServiceTask;
-import eu.cloudnetservice.modules.bridge.BridgeManagement;
-import eu.cloudnetservice.modules.bridge.platform.PlatformBridgeManagement;
 import fr.rhodless.shared.ClientAPI;
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
-import fr.rhodless.shared.server.bukkit.lobby.ClientLobbyServerData;
-import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
-import fr.rhodless.shared.server.bukkit.uhc.ClientUHCServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
-import fr.rhodless.shared.server.bukkit.uhc.UHCServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
+import fr.rhodless.shared.server.bukkit.impl.game.ClientGameServerData;
+import fr.rhodless.shared.server.bukkit.impl.game.GameServerData;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameMode;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.rhodless.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
+import fr.rhodless.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.ClientUHCServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
-import org.jetbrains.annotations.UnknownNullability;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 
@@ -129,9 +126,15 @@ public class ClientServerHandler implements ServerHandler {
     public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
                                              long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
                                              String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
-                                             int borderSize, boolean whitelisted) {
+                                             int borderSize, boolean whitelisted, List<String> whitelist) {
         return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
-                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted);
+                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist);
+    }
+
+    @Override
+    public GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                               long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState) {
+        return new ClientGameServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, gameMode, gameState);
     }
 
     @Override
@@ -153,6 +156,16 @@ public class ClientServerHandler implements ServerHandler {
     public void removeServer(String id) {
         this.serversData.remove(id);
         clientAPI.getProtocolHandler().sendPacket(new ServerDeletePacket(id));
+    }
+
+    @Override
+    public void removeServer(int port) {
+        for (ClientServerData value : this.serversData.values()) {
+            if (value.getPort() == port) {
+                this.removeServer(value.getId());
+                break;
+            }
+        }
     }
 
     @Override
