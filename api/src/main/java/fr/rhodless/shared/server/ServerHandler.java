@@ -1,16 +1,19 @@
 package fr.rhodless.shared.server;
 
 import fr.rhodless.shared.server.bukkit.BukkitServerType;
-import fr.rhodless.shared.server.bukkit.lobby.LobbyServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCGameMode;
-import fr.rhodless.shared.server.bukkit.uhc.UHCServerData;
-import fr.rhodless.shared.server.bukkit.uhc.UHCStatus;
+import fr.rhodless.shared.server.bukkit.impl.game.GameServerData;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameMode;
+import fr.rhodless.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.rhodless.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCGameMode;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCServerData;
+import fr.rhodless.shared.server.bukkit.impl.uhc.UHCStatus;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 public interface ServerHandler {
     Collection<ServerData> getServers();
@@ -31,6 +34,8 @@ public interface ServerHandler {
 
     void removeServer(String id);
 
+    void removeServer(int port);
+
     void removeServer(ServerData serverData);
 
     void updateServer(ServerData serverData);
@@ -50,7 +55,10 @@ public interface ServerHandler {
 
     UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                       BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
-                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted);
+                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist);
+
+    GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
+                                        BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState);
 
     void deleteServer(String serverName);
 }

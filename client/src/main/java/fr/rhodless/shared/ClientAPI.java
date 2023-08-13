@@ -20,8 +20,14 @@ import fr.rhodless.shared.protocol.impl.IgnoreListMenuPacket;
 import fr.rhodless.shared.punishment.ClientPunishmentHandler;
 import fr.rhodless.shared.rank.ClientRankHandler;
 import fr.rhodless.shared.server.ClientServerHandler;
+import fr.rhodless.shared.server.bukkit.queue.ClientQueueHandler;
+import fr.rhodless.shared.server.bukkit.queue.QueueHandler;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdateListener;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdatePacket;
+import fr.rhodless.shared.server.protocol.queue.AddPlayerGameQueuePacket;
+import fr.rhodless.shared.server.protocol.queue.AddPlayerUHCQueuePacket;
+import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
+import fr.rhodless.shared.server.protocol.queue.QueueUpdatePacket;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeleteListener;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
@@ -52,6 +58,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientAntiVPNHandler antiVPNHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
+    private final ClientQueueHandler queueHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -74,6 +81,7 @@ public class ClientAPI implements API.Implementation {
         this.antiVPNHandler = new ClientAntiVPNHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
+        this.queueHandler = new ClientQueueHandler(this);
 
         this.registerPackets();
     }
@@ -91,5 +99,9 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
         protocolHandler.registerAdapter(IgnoreListMenuPacket.class, null);
         protocolHandler.registerAdapter(GuildMenuPacket.class, null);
+        protocolHandler.registerAdapter(AddPlayerGameQueuePacket.class, null);
+        protocolHandler.registerAdapter(AddPlayerUHCQueuePacket.class, null);
+        protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
+        protocolHandler.registerAdapter(QueueCreatePacket.class, null);
     }
 }
