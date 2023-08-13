@@ -13,9 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Getter
+@Setter
 public class ClientGameServerQueue extends ClientServerQueue implements GameServerQueue {
-
-    @Setter
     private boolean serverInCreation = false;
     private final String id;
 

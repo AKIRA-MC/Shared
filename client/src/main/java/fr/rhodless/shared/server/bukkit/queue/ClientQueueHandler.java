@@ -24,6 +24,11 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
+    public void removeQueue(String id) {
+        this.queueMap.remove(id);
+    }
+
+    @Override
     public List<GameServerQueue> getGameQueues() {
         List<GameServerQueue> gameQueues = new ArrayList<>();
 

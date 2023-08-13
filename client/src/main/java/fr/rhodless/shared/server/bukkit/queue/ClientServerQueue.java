@@ -9,7 +9,6 @@ import java.util.UUID;
 @Getter
 @Setter
 public abstract class ClientServerQueue implements ServerQueue {
-
     private long lastUpdate;
     private final PriorityQueue<QueuePlayer> players = new PriorityQueue<>(QueuePlayer::compareTo);
 

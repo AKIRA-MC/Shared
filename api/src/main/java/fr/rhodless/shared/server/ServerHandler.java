@@ -34,6 +34,8 @@ public interface ServerHandler {
 
     void removeServer(String id);
 
+    void removeServer(int port);
+
     void removeServer(ServerData serverData);
 
     void updateServer(ServerData serverData);

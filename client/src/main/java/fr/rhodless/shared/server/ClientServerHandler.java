@@ -1,7 +1,6 @@
 package fr.rhodless.shared.server;
 
 import com.google.common.collect.Sets;
-import dev.derklaro.aerogel.Injector;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
 import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
@@ -157,6 +156,16 @@ public class ClientServerHandler implements ServerHandler {
     public void removeServer(String id) {
         this.serversData.remove(id);
         clientAPI.getProtocolHandler().sendPacket(new ServerDeletePacket(id));
+    }
+
+    @Override
+    public void removeServer(int port) {
+        for (ClientServerData value : this.serversData.values()) {
+            if (value.getPort() == port) {
+                this.removeServer(value.getId());
+                break;
+            }
+        }
     }
 
     @Override
