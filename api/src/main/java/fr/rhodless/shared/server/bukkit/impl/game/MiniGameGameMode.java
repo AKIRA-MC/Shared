@@ -1,7 +1,7 @@
 package fr.rhodless.shared.server.bukkit.impl.game;
 
 public enum MiniGameGameMode {
-
+    CTF("Capture the Flag", "CTF"),
     GLADIATOR("Gladiator", "Gladiator"),
     UNKNOWN("Unknown", "Unknown");
 
