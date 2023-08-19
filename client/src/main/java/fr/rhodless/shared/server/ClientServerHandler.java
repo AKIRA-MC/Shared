@@ -23,12 +23,14 @@ import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
 import fr.rhodless.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
+import lombok.Setter;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 
 @Getter
+@Setter
 public class ClientServerHandler implements ServerHandler {
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
@@ -36,6 +38,7 @@ public class ClientServerHandler implements ServerHandler {
     private final ServerUpdaterThread thread;
     private ServerUpdater serverUpdater;
     private boolean cloudNet;
+    private boolean stopped;
 
     private final ClientAPI clientAPI;
 
@@ -102,7 +105,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void deleteServer(String serverName) {
+    public void deleteServer(String serverName) throws IllegalArgumentException {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot delete server.");
         }

@@ -17,6 +17,8 @@ public interface ServerQueue {
 
     PriorityQueue<QueuePlayer> getPlayers();
 
+    QueuePlayer pollPlayer();
+
     int getSize();
 
     boolean isQueued(UUID player);

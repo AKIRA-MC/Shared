@@ -26,6 +26,10 @@ public class ServerUpdaterThread extends Thread {
                 serverHandler.updateServer(serverHandler.getServerUpdater().updateServer());
             }
 
+            if (serverHandler.isStopped()) {
+                break;
+            }
+
             try {
                 Thread.sleep(1000L);
             } catch (InterruptedException e) {
