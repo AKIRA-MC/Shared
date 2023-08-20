@@ -24,10 +24,7 @@ import fr.rhodless.shared.server.bukkit.queue.ClientQueueHandler;
 import fr.rhodless.shared.server.bukkit.queue.QueueHandler;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdateListener;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdatePacket;
-import fr.rhodless.shared.server.protocol.queue.AddPlayerGameQueuePacket;
-import fr.rhodless.shared.server.protocol.queue.AddPlayerUHCQueuePacket;
-import fr.rhodless.shared.server.protocol.queue.QueueCreatePacket;
-import fr.rhodless.shared.server.protocol.queue.QueueUpdatePacket;
+import fr.rhodless.shared.server.protocol.queue.*;
 import fr.rhodless.shared.server.protocol.send.SendPlayerPacket;
 import fr.rhodless.shared.server.protocol.update.ServerDeleteListener;
 import fr.rhodless.shared.server.protocol.update.ServerDeletePacket;
@@ -103,5 +100,6 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(AddPlayerUHCQueuePacket.class, null);
         protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
         protocolHandler.registerAdapter(QueueCreatePacket.class, null);
+        protocolHandler.registerAdapter(RemovePlayerQueuePacket.class, null);
     }
 }

@@ -10,7 +10,7 @@ import java.util.UUID;
 @Setter
 public abstract class ClientServerQueue implements ServerQueue {
     private long lastUpdate;
-    private final PriorityQueue<QueuePlayer> players = new PriorityQueue<>(QueuePlayer::compareTo);
+    private final PriorityQueue<ClientQueuePlayer> players = new PriorityQueue<>(ClientQueuePlayer::compareTo);
 
     public ClientServerQueue() {
         this.lastUpdate = System.currentTimeMillis();
@@ -19,6 +19,16 @@ public abstract class ClientServerQueue implements ServerQueue {
     @Override
     public void addPlayer(UUID player) {
         this.players.add(new ClientQueuePlayer(player));
+    }
+
+    @Override
+    public PriorityQueue<QueuePlayer> getPlayers() {
+        return new PriorityQueue<>(players);
+    }
+
+    @Override
+    public QueuePlayer pollPlayer() {
+        return this.players.poll();
     }
 
     @Override
@@ -45,8 +55,8 @@ public abstract class ClientServerQueue implements ServerQueue {
     @Override
     public int getPosition(UUID player) {
         PriorityQueue<QueuePlayer> queue = new PriorityQueue<>(players);
-
-        for (int i = 0; i <= queue.size(); i++) {
+        
+        for (int i = 0; i < players.size(); i++) {
             QueuePlayer queuePlayer = queue.poll();
 
             if (queuePlayer != null && queuePlayer.getUuid().equals(player)) {
@@ -54,6 +64,6 @@ public abstract class ClientServerQueue implements ServerQueue {
             }
         }
 
-        return 0;
+        return -1;
     }
 }
