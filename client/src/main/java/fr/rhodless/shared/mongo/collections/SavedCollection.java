@@ -15,7 +15,7 @@ public class SavedCollection extends MongoCollection {
     }
 
 
-    public Mono<InsertOneResult> saveConfiguration(String id, Object obj) {
+    public Mono<InsertOneResult> saveConfiguration(Object obj) {
         return this.insert(obj);
     }
 
