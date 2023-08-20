@@ -32,6 +32,7 @@ public class MongoHandler {
     private final WhitelistedAddressesCollection whitelistedIPsCollection;
     private final PunishmentsCollection punishmentsCollection;
     private final StatisticCollection statisticCollection;
+    private final SavedCollection savedCollection;
 
     public MongoHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -57,5 +58,6 @@ public class MongoHandler {
         this.whitelistedIPsCollection = new WhitelistedAddressesCollection(this);
         this.punishmentsCollection = new PunishmentsCollection(this);
         this.statisticCollection = new StatisticCollection(this);
+        this.savedCollection = new SavedCollection(this);
     }
 }
