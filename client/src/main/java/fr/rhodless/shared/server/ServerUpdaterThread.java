@@ -22,12 +22,12 @@ public class ServerUpdaterThread extends Thread {
                 }
             }
 
-            if (serverHandler.getServerUpdater() != null) {
-                serverHandler.updateServer(serverHandler.getServerUpdater().updateServer());
-            }
-
             if (serverHandler.isStopped()) {
                 break;
+            }
+
+            if (serverHandler.getServerUpdater() != null) {
+                serverHandler.updateServer(serverHandler.getServerUpdater().updateServer());
             }
 
             try {
