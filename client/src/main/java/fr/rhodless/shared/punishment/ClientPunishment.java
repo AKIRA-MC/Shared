@@ -5,13 +5,20 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.rhodless.shared.API;
+import fr.rhodless.shared.protocol.discord.Channel;
+import fr.rhodless.shared.protocol.discord.DiscordMessagePacket;
+import fr.rhodless.shared.protocol.discord.Field;
 import fr.rhodless.shared.util.ObjectDataHelper;
+import fr.rhodless.shared.util.TimeUtil;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.awt.*;
 import java.io.IOException;
 import java.util.*;
+import java.util.List;
 
 @Getter
 @Setter
@@ -74,6 +81,34 @@ public class ClientPunishment implements Punishment, DataSerializable {
         modifications.add((ClientPunishmentModification) punishmentModification);
 
         duration = punishmentModification.getNewDuration();
+
+        long oldDuration = punishmentModification.getLastDuration();
+        long newDuration = punishmentModification.getNewDuration();
+        String oldDurationString = oldDuration == -1L ? "∞" : TimeUtil.compactedDuration(oldDuration);
+        String newDurationString = newDuration == -1L ? "∞" : TimeUtil.compactedDuration(newDuration);
+
+        String reason = punishmentModification.getReason();
+
+        String playerName = API.getProfileHandler().getUsername(player);
+        String issuerName = API.getProfileHandler().getUsername(punishmentModification.getModifier());
+
+        // discord embed
+        DiscordMessagePacket packet = new DiscordMessagePacket(
+                Channel.PUNISHMENTS,
+                "Modification d'une sanction",
+                "Une sanction vient d'être modifiée. Voici toutes les informations à ce sujet.",
+                "",
+                Arrays.asList(
+                        new Field("Joueur", playerName, true),
+                        new Field("Sanctionneur", issuerName, true),
+                        new Field("Date", TimeUtil.formatDate(System.currentTimeMillis()), true),
+                        new Field("Type", type.getName(), true),
+                        new Field("Raison", reason, true),
+                        new Field("Durée", oldDurationString + " > " + newDurationString, true)
+                ),
+                Color.MAGENTA
+        );
+        API.getProtocolHandler().sendPacket(packet);
     }
 
     @Override

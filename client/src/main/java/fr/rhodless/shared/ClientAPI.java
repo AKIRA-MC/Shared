@@ -14,6 +14,7 @@ import fr.rhodless.shared.profile.ClientProfileHandler;
 import fr.rhodless.shared.profile.protocol.ProfileUpdateListener;
 import fr.rhodless.shared.profile.protocol.ProfileUpdatePacket;
 import fr.rhodless.shared.protocol.ClientProtocolHandler;
+import fr.rhodless.shared.protocol.discord.DiscordMessagePacket;
 import fr.rhodless.shared.protocol.impl.FriendListMenuPacket;
 import fr.rhodless.shared.protocol.impl.GuildMenuPacket;
 import fr.rhodless.shared.protocol.impl.IgnoreListMenuPacket;
@@ -21,7 +22,6 @@ import fr.rhodless.shared.punishment.ClientPunishmentHandler;
 import fr.rhodless.shared.rank.ClientRankHandler;
 import fr.rhodless.shared.server.ClientServerHandler;
 import fr.rhodless.shared.server.bukkit.queue.ClientQueueHandler;
-import fr.rhodless.shared.server.bukkit.queue.QueueHandler;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdateListener;
 import fr.rhodless.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.rhodless.shared.server.protocol.queue.*;
@@ -101,5 +101,6 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
         protocolHandler.registerAdapter(QueueCreatePacket.class, null);
         protocolHandler.registerAdapter(RemovePlayerQueuePacket.class, null);
+        protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
     }
 }
