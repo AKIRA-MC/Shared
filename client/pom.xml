@@ -17,6 +17,20 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
+    <repositories>
+        <repository>
+            <id>akira-repos-releases</id>
+            <url>https://repo.akiramc.fr/repository/akira-releases/</url>
+        </repository>
+    </repositories>
+
+    <distributionManagement>
+        <repository>
+            <id>akira-repos-releases</id>
+            <url>https://repo.akiramc.fr/repository/akira-releases/</url>
+        </repository>
+    </distributionManagement>
+
     <dependencies>
         <dependency>
             <groupId>fr.akiramc</groupId>
