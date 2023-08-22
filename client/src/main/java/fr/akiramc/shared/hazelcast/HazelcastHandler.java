@@ -1,0 +1,86 @@
+package fr.akiramc.shared.hazelcast;
+
+import com.hazelcast.client.HazelcastClient;
+import com.hazelcast.client.config.ClientConfig;
+import com.hazelcast.client.config.ClientConnectionStrategyConfig;
+import com.hazelcast.client.config.ClientNetworkConfig;
+import com.hazelcast.client.config.ConnectionRetryConfig;
+import com.hazelcast.config.*;
+import com.hazelcast.core.HazelcastInstance;
+import fr.akiramc.shared.ClientAPI;
+import lombok.Getter;
+
+@Getter
+public class HazelcastHandler {
+    public static final String PROFILES_MAP = "profiles";
+    public static final String NAME_TO_UUID_MAP = "nameToUUID";
+    public static final String UUID_TO_NAME_MAP = "uuidToName";
+    public static final String DISCORD_TO_UUID_MAP = "discordToUUID";
+    public static final String DISCORD_CACHE_TO_UUID_MAP = "uuidToDiscordCode";
+
+    public static final String GUILDS_MAP = "guilds";
+    public static final String GUILDS_NAME_TO_UUID_MAP = "guildsNameToUUID";
+
+    public static final String PUNISHMENTS_MAP = "punishments";
+
+    public static final String STATISTICS_MAP = "statistics";
+
+    private final ClientAPI clientAPI;
+    private final HazelcastInstance hzcInstance;
+
+    public HazelcastHandler(ClientAPI clientAPI) {
+        this.clientAPI = clientAPI;
+
+        ClientConfig config = new ClientConfig();
+
+        // Properties
+        config.setProperty("hazelcast.client.statistics.enabled", "true");
+        config.setProperty("pool.size", "10");
+
+        // Client network config
+        ClientNetworkConfig networkConfig = config.getNetworkConfig();
+        networkConfig.getAutoDetectionConfig().setEnabled(false);
+
+        // Client connection strategy config
+        ClientConnectionStrategyConfig connectionStrategyConfig = config.getConnectionStrategyConfig();
+        connectionStrategyConfig.setAsyncStart(false);
+        connectionStrategyConfig.setReconnectMode(ClientConnectionStrategyConfig.ReconnectMode.ASYNC);
+
+        // On connection lost/fail
+        ConnectionRetryConfig connectionRetryConfig = connectionStrategyConfig.getConnectionRetryConfig();
+        connectionRetryConfig
+                .setInitialBackoffMillis(1000)
+                .setMaxBackoffMillis(30000)
+                .setMultiplier(2)
+                .setJitter(0.2);
+
+        this.setupNearCache(config);
+
+        hzcInstance = HazelcastClient.newHazelcastClient(config);
+    }
+
+    private void setupNearCache(ClientConfig config) {
+        // value must be removed 24 hours if not accessed
+        config.addNearCacheConfig(new NearCacheConfig()
+                .setName(PROFILES_MAP)
+                .setInvalidateOnChange(true)
+                .setInMemoryFormat(InMemoryFormat.OBJECT)
+                .setTimeToLiveSeconds(24 * 60 * 60)
+                .setEvictionConfig(new EvictionConfig()
+                        .setEvictionPolicy(EvictionPolicy.LRU)
+                        .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
+                        .setSize(10000)
+                ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
+
+        config.addNearCacheConfig(new NearCacheConfig()
+                .setName(STATISTICS_MAP)
+                .setInvalidateOnChange(true)
+                .setInMemoryFormat(InMemoryFormat.OBJECT)
+                .setTimeToLiveSeconds(60 * 60)
+                .setEvictionConfig(new EvictionConfig()
+                        .setEvictionPolicy(EvictionPolicy.LRU)
+                        .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
+                        .setSize(2000)
+                ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
+    }
+}

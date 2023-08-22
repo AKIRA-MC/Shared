@@ -1,0 +1,106 @@
+package fr.akiramc.shared;
+
+import com.google.common.util.concurrent.ListeningScheduledExecutorService;
+import com.google.common.util.concurrent.MoreExecutors;
+import fr.akiramc.shared.antivpn.ClientAntiVPNHandler;
+import fr.akiramc.shared.guild.ClientGuildHandler;
+import fr.akiramc.shared.guild.protocol.delete.GuildDeleteListener;
+import fr.akiramc.shared.guild.protocol.delete.GuildDeletePacket;
+import fr.akiramc.shared.guild.protocol.update.GuildUpdateListener;
+import fr.akiramc.shared.guild.protocol.update.GuildUpdatePacket;
+import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.mongo.MongoHandler;
+import fr.akiramc.shared.profile.ClientProfileHandler;
+import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
+import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
+import fr.akiramc.shared.protocol.ClientProtocolHandler;
+import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
+import fr.akiramc.shared.protocol.impl.FriendListMenuPacket;
+import fr.akiramc.shared.protocol.impl.GuildMenuPacket;
+import fr.akiramc.shared.protocol.impl.IgnoreListMenuPacket;
+import fr.akiramc.shared.punishment.ClientPunishmentHandler;
+import fr.akiramc.shared.rank.ClientRankHandler;
+import fr.akiramc.shared.server.ClientServerHandler;
+import fr.akiramc.shared.server.bukkit.queue.ClientQueueHandler;
+import fr.akiramc.shared.server.protocol.network.NetworkUpdateListener;
+import fr.akiramc.shared.server.protocol.network.NetworkUpdatePacket;
+import fr.akiramc.shared.server.protocol.queue.*;
+import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
+import fr.akiramc.shared.server.protocol.update.ServerDeleteListener;
+import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
+import fr.akiramc.shared.server.protocol.update.ServerUpdateListener;
+import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
+import fr.akiramc.shared.statistics.ClientStatisticsHandler;
+import fr.akiramc.shared.statistics.defaults.list.ClientJJKStatisticData;
+import fr.akiramc.shared.util.concurrent.CombinedExecutor;
+import lombok.Getter;
+
+import java.util.logging.Logger;
+
+@Getter
+public class ClientAPI implements API.Implementation {
+    @Getter
+    private static ClientAPI instance;
+
+    private final Logger logger;
+
+    private final MongoHandler mongoHandler;
+    private final HazelcastHandler hazelcastHandler;
+
+    private final ClientProfileHandler profileHandler;
+    private final ClientProtocolHandler protocolHandler;
+    private final ClientRankHandler rankHandler;
+    private final ClientServerHandler serverHandler;
+    private final ClientGuildHandler guildHandler;
+    private final ClientAntiVPNHandler antiVPNHandler;
+    private final ClientPunishmentHandler punishmentHandler;
+    private final ClientStatisticsHandler statisticsHandler;
+    private final ClientQueueHandler queueHandler;
+
+    private final ListeningScheduledExecutorService executorService;
+
+    public ClientAPI(Logger logger) {
+        instance = this;
+
+        new ClientJJKStatisticData();
+
+        this.logger = logger;
+        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
+
+        this.mongoHandler = new MongoHandler(this);
+        this.hazelcastHandler = new HazelcastHandler(this);
+
+        this.profileHandler = new ClientProfileHandler(this);
+        this.protocolHandler = new ClientProtocolHandler(this);
+        this.rankHandler = new ClientRankHandler(this);
+        this.serverHandler = new ClientServerHandler(this);
+        this.guildHandler = new ClientGuildHandler(this);
+        this.antiVPNHandler = new ClientAntiVPNHandler(this);
+        this.punishmentHandler = new ClientPunishmentHandler(this);
+        this.statisticsHandler = new ClientStatisticsHandler(this);
+        this.queueHandler = new ClientQueueHandler(this);
+
+        this.registerPackets();
+    }
+
+    private void registerPackets() {
+        // Profile update
+        protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
+        protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
+        protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
+        protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
+        protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
+        protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
+
+        protocolHandler.registerAdapter(SendPlayerPacket.class, null);
+        protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
+        protocolHandler.registerAdapter(IgnoreListMenuPacket.class, null);
+        protocolHandler.registerAdapter(GuildMenuPacket.class, null);
+        protocolHandler.registerAdapter(AddPlayerGameQueuePacket.class, null);
+        protocolHandler.registerAdapter(AddPlayerUHCQueuePacket.class, null);
+        protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
+        protocolHandler.registerAdapter(QueueCreatePacket.class, null);
+        protocolHandler.registerAdapter(RemovePlayerQueuePacket.class, null);
+        protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
+    }
+}
