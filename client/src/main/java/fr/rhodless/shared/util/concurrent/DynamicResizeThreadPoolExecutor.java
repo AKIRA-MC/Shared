@@ -6,14 +6,6 @@ import fr.rhodless.shared.API;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
 
-/*
- * This file is part of Akira.
- *
- * Copyright © 2019, Rhodless <contact@rhodless.fr>. All rights reserved.
- *
- * Unauthorized using, copying, modifying and/or distributing of this file,
- * via any medium is strictly prohibited. This code is confidential.
- */
 public class DynamicResizeThreadPoolExecutor extends ThreadPoolExecutor {
 
     private static final short MAX_THREAD_POOL_SIZE = 512;
