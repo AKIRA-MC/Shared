@@ -37,31 +37,30 @@ public class ServerUpdaterThread extends Thread {
                 break;
             }
 
-            ServerData serverData = serverHandler.getServerUpdater().updateServer();
             if (serverHandler.getServerUpdater() != null) {
+                ServerData serverData = serverHandler.getServerUpdater().updateServer();
                 serverHandler.updateServer(serverData);
+
+                if (first) {
+                    first = false;
+
+                    List<Field> fields = new ArrayList<>();
+                    fields.add(new Field("ID", serverData.getId(), true));
+                    fields.add(new Field("Date", TimeUtil.formatDate(serverData.getFirstUpdate()), true));
+                    fields.add(new Field("Type", serverData.getServerType().getName(), true));
+                    fields.add(new Field("Nom", serverData.getName(), true));
+
+                    DiscordMessagePacket packet = new DiscordMessagePacket(
+                            Channel.SERVERS,
+                            "Nouveau Serveur",
+                            "Un nouveau serveur vient de se lancer. Voici les informations sur le serveur.",
+                            "",
+                            fields,
+                            Color.GREEN
+                    );
+                    API.getProtocolHandler().sendPacket(packet);
+                }
             }
-
-            if (first) {
-                first = false;
-
-                List<Field> fields = new ArrayList<>();
-                fields.add(new Field("ID", serverData.getId(), true));
-                fields.add(new Field("Date", TimeUtil.formatDate(serverData.getFirstUpdate()), true));
-                fields.add(new Field("Type", serverData.getServerType().getName(), true));
-                fields.add(new Field("Nom", serverData.getName(), true));
-
-                DiscordMessagePacket packet = new DiscordMessagePacket(
-                        Channel.SERVERS,
-                        "Nouveau Serveur",
-                        "Un nouveau serveur vient de se lancer. Voici les informations sur le serveur.",
-                        "",
-                        fields,
-                        Color.GREEN
-                );
-                API.getProtocolHandler().sendPacket(packet);
-            }
-
             try {
                 Thread.sleep(1000L);
             } catch (InterruptedException e) {
