@@ -12,7 +12,7 @@ public class DiscordMessagePacket implements Packet {
     private final String description;
     private final String thumbnail;
     private final List<Field> fields;
-    private final Color color;
+    private final int color;
 
     public DiscordMessagePacket(Channel channel, String title, String description, String thumbnail, List<Field> fields, Color color) {
         this.channel = channel;
@@ -20,7 +20,7 @@ public class DiscordMessagePacket implements Packet {
         this.description = description;
         this.thumbnail = thumbnail;
         this.fields = fields;
-        this.color = color;
+        this.color = color.getRGB();
     }
 
     public Channel getChannel() {
@@ -43,7 +43,7 @@ public class DiscordMessagePacket implements Packet {
         return fields;
     }
 
-    public Color getColor() {
+    public int getColor() {
         return color;
     }
 }
