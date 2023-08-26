@@ -11,6 +11,7 @@ import okhttp3.Response;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 @Getter
@@ -22,6 +23,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     private final OkHttpClient httpclient;
 
     private final List<String> whitelistedIps = new ArrayList<>();
+    private final List<UUID> whitelistedPlayers = new ArrayList<>();
 
     public ClientAntiVPNHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -62,6 +64,11 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     }
 
     @Override
+    public boolean isWhitelistedPlayer(UUID player) {
+        return this.whitelistedPlayers.contains(player);
+    }
+
+    @Override
     public void addWhitelist(String ip) {
         this.whitelistedIps.add(ip);
 
@@ -73,5 +80,19 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
         this.whitelistedIps.remove(ip);
 
         clientAPI.getMongoHandler().getWhitelistedIPsCollection().removeAddress(ip).subscribe();
+    }
+
+    @Override
+    public void addWhitelistPlayer(UUID player) {
+        this.whitelistedPlayers.add(player);
+
+        clientAPI.getMongoHandler().getWhitelistedPlayersCollection().savePlayer(player).subscribe();
+    }
+
+    @Override
+    public void removeWhitelistPlayer(UUID player) {
+        this.whitelistedPlayers.remove(player);
+
+        clientAPI.getMongoHandler().getWhitelistedPlayersCollection().removePlayer(player).subscribe();
     }
 }

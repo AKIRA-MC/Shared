@@ -1,0 +1,71 @@
+package fr.akiramc.shared.profile.modules.alts;
+
+import com.hazelcast.nio.ObjectDataInput;
+import com.hazelcast.nio.ObjectDataOutput;
+import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.util.ObjectDataHelper;
+import lombok.Getter;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+import java.util.UUID;
+
+@Getter
+public class ClientProfileAlts implements ProfileAlts, DataSerializable {
+
+    private final List<Alt> alts = new ArrayList<>();
+
+    @Override
+    public boolean isAlt(UUID alt) {
+        for (Alt it : alts) {
+            if (it.getUniqueId() == alt) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    @Override
+    public void addAlt(Alt alt) {
+        alts.add(alt);
+    }
+
+    @Override
+    public void removeAlt(UUID alt) {
+        alts.removeIf(it -> it.getUniqueId() == alt);
+    }
+
+    @Override
+    public Collection<Alt> getMatchingAlts(String ip) {
+        List<Alt> matchingAlts = new ArrayList<>();
+
+        for (Alt it : alts) {
+            if (it.getMatchedIp().equals(ip)) {
+                matchingAlts.add(it);
+            }
+        }
+
+        return matchingAlts;
+    }
+
+    @Override
+    public void writeData(ObjectDataOutput output) throws IOException {
+        output.writeInt(alts.size());
+        for (Alt alt : alts) {
+            output.writeLong(alt.getUniqueId().getMostSignificantBits());
+            output.writeLong(alt.getUniqueId().getLeastSignificantBits());
+            ObjectDataHelper.writeString(output, alt.getMatchedIp());
+        }
+    }
+
+    @Override
+    public void readData(ObjectDataInput input) throws IOException {
+        int size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            alts.add(new ClientAlt(new UUID(input.readLong(), input.readLong()), ObjectDataHelper.readString(input)));
+        }
+    }
+}

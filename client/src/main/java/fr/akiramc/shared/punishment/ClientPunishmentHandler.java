@@ -4,6 +4,8 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.profile.modules.alts.Alt;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
@@ -28,12 +30,17 @@ public class ClientPunishmentHandler implements PunishmentHandler {
 
     @Override
     public Collection<Punishment> getPunishments(UUID uuid) {
-        List<ClientPunishment> punishments = this.punishments.get(uuid);
-        if (punishments != null) {
-            return Collections.unmodifiableCollection(punishments);
+        List<Punishment> playerPunishments = new ArrayList<>(punishments.get(uuid));
+
+        Profile profile = clientAPI.getProfileHandler().getProfile(uuid);
+
+        if (profile != null) {
+            for (Alt alt : profile.getAlts().getAlts()) {
+                playerPunishments.addAll(punishments.get(alt.getUniqueId()));
+            }
         }
 
-        return Collections.emptyList();
+        return playerPunishments;
     }
 
     @Override
@@ -99,9 +106,14 @@ public class ClientPunishmentHandler implements PunishmentHandler {
 
     @Override
     public Punishment getActivePunishment(UUID uuid, PunishmentType type) {
-        List<ClientPunishment> playerPunishments = punishments.get(uuid);
-        if (playerPunishments == null) {
-            return null;
+        List<ClientPunishment> playerPunishments = new ArrayList<>(punishments.get(uuid));
+
+        Profile profile = clientAPI.getProfileHandler().getProfile(uuid);
+
+        if (profile != null) {
+            for (Alt alt : profile.getAlts().getAlts()) {
+                playerPunishments.addAll(punishments.get(alt.getUniqueId()));
+            }
         }
 
         return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid()).findFirst().orElse(null);
