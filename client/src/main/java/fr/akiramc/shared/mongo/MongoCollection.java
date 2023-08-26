@@ -8,6 +8,7 @@ import com.mongodb.client.model.UpdateOptions;
 import com.mongodb.client.result.InsertOneResult;
 import com.mongodb.client.result.UpdateResult;
 import com.mongodb.reactivestreams.client.FindPublisher;
+import fr.akiramc.shared.util.json.PostProcessAdapterFactory;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import org.bson.json.JsonWriterSettings;
@@ -25,6 +26,7 @@ public abstract class MongoCollection {
             .build();
 
     public static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapterFactory(new PostProcessAdapterFactory())
             .setLongSerializationPolicy(LongSerializationPolicy.STRING)
             .setPrettyPrinting()
             .create();

@@ -204,4 +204,10 @@ public class ClientProfile implements Profile, DataSerializable {
             this.guildId = guildId;
         }
     }
+
+    public void postProcess() {
+        if (alts == null) {
+            alts = new ClientProfileAlts();
+        }
+    }
 }

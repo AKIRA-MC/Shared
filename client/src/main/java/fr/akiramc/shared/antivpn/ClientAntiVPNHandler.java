@@ -35,8 +35,13 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     }
 
     @Override
-    public void checkIp(String ip, Consumer<VPNResult> consumer) {
+    public void checkIp(UUID player, String ip, Consumer<VPNResult> consumer) {
         if (this.whitelistedIps.contains(ip)) {
+            consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
+            return;
+        }
+
+        if (this.whitelistedPlayers.contains(player)) {
             consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
             return;
         }
