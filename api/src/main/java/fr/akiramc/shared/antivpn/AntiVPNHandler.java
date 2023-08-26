@@ -4,7 +4,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public interface AntiVPNHandler {
-    void checkIp(String ip, Consumer<VPNResult> consumer);
+    void checkIp(UUID player, String ip, Consumer<VPNResult> consumer);
 
     boolean isWhitelisted(String ip);
 

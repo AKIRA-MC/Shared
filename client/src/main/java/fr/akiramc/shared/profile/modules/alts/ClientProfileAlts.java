@@ -7,15 +7,12 @@ import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 public class ClientProfileAlts implements ProfileAlts, DataSerializable {
 
-    private final List<Alt> alts = new ArrayList<>();
+    private final List<ClientAlt> alts = new ArrayList<>();
 
     @Override
     public boolean isAlt(UUID alt) {
@@ -30,7 +27,7 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
 
     @Override
     public void addAlt(Alt alt) {
-        alts.add(alt);
+        alts.add((ClientAlt) alt);
     }
 
     @Override
@@ -67,5 +64,10 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
         for (int i = 0; i < size; i++) {
             alts.add(new ClientAlt(new UUID(input.readLong(), input.readLong()), ObjectDataHelper.readString(input)));
         }
+    }
+
+    @Override
+    public Collection<Alt> getAlts() {
+        return Collections.unmodifiableCollection(alts);
     }
 }
