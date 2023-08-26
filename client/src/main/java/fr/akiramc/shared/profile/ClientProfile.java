@@ -5,12 +5,17 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import com.mongodb.client.model.Filters;
+import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.modules.alts.ClientAlt;
+import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
+import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -18,6 +23,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -33,6 +40,12 @@ public class ClientProfile implements Profile, DataSerializable {
     private String name;
 
     @Expose
+    private String currentIp = "";
+
+    @Expose
+    private List<String> ips = new ArrayList<>();
+
+    @Expose
     private ClientProfileSettings settings = new ClientProfileSettings();
 
     @Expose
@@ -43,6 +56,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private ClientProfileBlocks blocks = new ClientProfileBlocks();
+
+    @Expose
+    private ClientProfileAlts alts = new ClientProfileAlts();
 
     @Expose
     private long lastSeen = -1L;
@@ -85,16 +101,58 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     @Override
+    public void setCurrentIP(String ip) {
+        this.currentIp = ip.equals("$undefined") ? "" : HashUtils.hash(ip);
+    }
+
+    @Override
+    public void setNewIp(String ip) {
+        String hash = HashUtils.hash(ip);
+
+        if (!currentIp.equals(hash)) {
+            currentIp = hash;
+            ips.add(hash);
+            this.updateAlts();
+        }
+    }
+
+    private void updateAlts() {
+        ClientAPI clientAPI = ClientAPI.getInstance();
+
+        clientAPI.getMongoHandler().getProfileCollection().find(ClientProfile.class, Filters.eq("currentIp", this.currentIp)).subscribe(profile -> {
+            if (profile.getUniqueId().equals(uniqueId)) {
+                return;
+            }
+
+            if (profile.getAlts().isAlt(uniqueId)) {
+                return;
+            }
+
+            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp));
+            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp));
+
+            clientAPI.getProfileHandler().saveProfile(profile);
+        });
+    }
+
+    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, name);
 
+        ObjectDataHelper.writeString(output, currentIp);
+        output.writeInt(ips.size());
+        for (String ip : ips) {
+            ObjectDataHelper.writeString(output, ip);
+        }
+
         settings.writeData(output);
         ranks.writeData(output);
         friends.writeData(output);
         blocks.writeData(output);
+        alts.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -114,10 +172,17 @@ public class ClientProfile implements Profile, DataSerializable {
 
         name = ObjectDataHelper.readString(input);
 
+        currentIp = ObjectDataHelper.readString(input);
+        int ipsSize = input.readInt();
+        for (int i = 0; i < ipsSize; i++) {
+            ips.add(ObjectDataHelper.readString(input));
+        }
+
         settings.readData(input);
         ranks.readData(input);
         friends.readData(input);
         blocks.readData(input);
+        alts.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();

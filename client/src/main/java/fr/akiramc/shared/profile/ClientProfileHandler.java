@@ -4,6 +4,7 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
+import fr.akiramc.shared.util.HashUtils;
 import lombok.Getter;
 
 import java.util.*;
@@ -74,11 +75,12 @@ public class ClientProfileHandler implements ProfileHandler {
     }
 
     @Override
-    public Profile createProfile(UUID uniqueId, String name, boolean online) {
+    public Profile createProfile(UUID uniqueId, String name, boolean online, String ip) {
         ClientProfile newProfile = new ClientProfile(uniqueId, name);
         newProfile.setFirstSeen(System.currentTimeMillis());
         newProfile.setPlayTime(0);
         newProfile.setLastSeen(System.currentTimeMillis());
+        newProfile.setNewIp(ip);
 
         this.playersCache.putAsync(uniqueId, newProfile);
         this.nameToUUIDCache.putAsync(name.toLowerCase(), uniqueId);

@@ -1,5 +1,6 @@
 package fr.akiramc.shared.antivpn;
 
+import java.util.UUID;
 import java.util.function.Consumer;
 
 public interface AntiVPNHandler {
@@ -10,4 +11,10 @@ public interface AntiVPNHandler {
     void addWhitelist(String ip);
 
     void removeWhitelist(String ip);
+
+    boolean isWhitelistedPlayer(UUID player);
+
+    void addWhitelistPlayer(UUID player);
+
+    void removeWhitelistPlayer(UUID player);
 }

@@ -1,11 +1,13 @@
 package fr.akiramc.shared.profile;
 
+import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.guild.Guild;
 
+import java.util.Collection;
 import java.util.UUID;
 
 public interface Profile {
@@ -15,6 +17,10 @@ public interface Profile {
 
     void setName(String name);
 
+    String getCurrentIp();
+
+    Collection<String> getIps();
+
     ProfileSettings getSettings();
 
     ProfileRanks getRanks();
@@ -22,6 +28,8 @@ public interface Profile {
     ProfileFriends getFriends();
 
     ProfileBlocks getBlocks();
+
+    ProfileAlts getAlts();
 
     long getLastSeen();
 
@@ -52,4 +60,8 @@ public interface Profile {
     String getDiscordId();
 
     void setDiscordId(String discordId);
+
+    void setCurrentIP(String ip);
+
+    void setNewIp(String ip);
 }

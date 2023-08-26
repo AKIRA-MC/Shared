@@ -31,6 +31,7 @@ public class MongoHandler {
     private final RankCollection rankCollection;
     private final GuildCollection guildCollection;
     private final WhitelistedAddressesCollection whitelistedIPsCollection;
+    private final WhitelistedPlayersCollection whitelistedPlayersCollection;
     private final PunishmentsCollection punishmentsCollection;
     private final StatisticCollection statisticCollection;
 
@@ -56,6 +57,7 @@ public class MongoHandler {
         this.rankCollection = new RankCollection(this);
         this.guildCollection = new GuildCollection(this);
         this.whitelistedIPsCollection = new WhitelistedAddressesCollection(this);
+        this.whitelistedPlayersCollection = new WhitelistedPlayersCollection(this);
         this.punishmentsCollection = new PunishmentsCollection(this);
         this.statisticCollection = new StatisticCollection(this);
     }

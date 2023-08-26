@@ -19,7 +19,7 @@ public interface ProfileHandler {
 
     void loadProfile(UUID uniqueId, Consumer<Profile> consumer);
 
-    Profile createProfile(UUID uniqueId, String name, boolean online);
+    Profile createProfile(UUID uniqueId, String name, boolean online, String ip);
 
     boolean hasProfile(UUID uniqueId);
 
