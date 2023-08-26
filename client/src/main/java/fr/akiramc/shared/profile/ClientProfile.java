@@ -119,20 +119,29 @@ public class ClientProfile implements Profile, DataSerializable {
     private void updateAlts() {
         ClientAPI clientAPI = ClientAPI.getInstance();
 
-        clientAPI.getMongoHandler().getProfileCollection().find(ClientProfile.class, Filters.eq("currentIp", this.currentIp)).subscribe(profile -> {
+        List<ClientProfile> profiles = clientAPI.getMongoHandler().getProfileCollection()
+                .find(ClientProfile.class, Filters.eq("currentIp", this.currentIp))
+                .collectList()
+                .block();
+
+        if (profiles == null) {
+            return;
+        }
+
+        for (ClientProfile profile : profiles) {
             if (profile.getUniqueId().equals(uniqueId)) {
-                return;
+                continue;
             }
 
             if (profile.getAlts().isAlt(uniqueId)) {
-                return;
+                continue;
             }
 
             profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp));
             this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp));
 
             clientAPI.getProfileHandler().saveProfile(profile);
-        });
+        }
     }
 
     @Override
