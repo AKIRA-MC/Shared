@@ -9,9 +9,7 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Consumer;
 
 @Getter
@@ -25,6 +23,8 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     private final List<String> whitelistedIps = new ArrayList<>();
     private final List<UUID> whitelistedPlayers = new ArrayList<>();
 
+    private final Map<String, ClientVPNResult> cache = new HashMap<>();
+
     public ClientAntiVPNHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
@@ -32,6 +32,12 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
                 .connectTimeout(Duration.ofSeconds(5))
                 .readTimeout(Duration.ofSeconds(5))
                 .build();
+
+        clientAPI.getMongoHandler().getIpInfoCollection().findAll(ClientVPNResult.class).collectList().subscribe(results -> {
+            for (ClientVPNResult result : results) {
+                this.cache.put(result.getIp(), result);
+            }
+        });
     }
 
     @Override
@@ -46,6 +52,11 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
             return;
         }
 
+        if (this.cache.containsKey(ip)) {
+            consumer.accept(this.cache.get(ip));
+            return;
+        }
+
         Request.Builder request = new Request.Builder()
                 .url("https://beta.iprisk.info/v1/" + ip)
                 .addHeader("User-Agent", "Akira - Anti VPN");
@@ -56,7 +67,12 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
                 return;
             }
 
-            consumer.accept(new ClientVPNResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class)));
+            ClientVPNResult result = new ClientVPNResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
+
+            this.cache.put(ip, result);
+            clientAPI.getMongoHandler().getIpInfoCollection().saveIpInfo(result).subscribe();
+
+            consumer.accept(result);
         } catch (Exception e) {
             e.printStackTrace();
             consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
