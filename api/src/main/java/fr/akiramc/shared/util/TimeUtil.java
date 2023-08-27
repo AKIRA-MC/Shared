@@ -223,8 +223,12 @@ public class TimeUtil {
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        long months = days / 30;
-        return (months > 0 ? (months + "m ") : "") + (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+        String toReturn = (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+
+        // Remove last space
+        if (toReturn.length() > 0) toReturn = toReturn.substring(0, toReturn.length() - 1);
+
+        return toReturn;
     }
 
     public static String millisToSmallRoundedTime(long millis) {

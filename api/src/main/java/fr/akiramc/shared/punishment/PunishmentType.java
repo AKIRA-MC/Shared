@@ -1,19 +1,25 @@
 package fr.akiramc.shared.punishment;
 
 public enum PunishmentType {
-    WARN("Warn", false, false),
-    KICK("Kick", true, false),
-    MUTE("Mute", false, true),
-    BAN("Ban", true, true);
+    WARN("warn", "Warn", false, false),
+    KICK("kick", "Kick", true, false),
+    MUTE("mute", "Mute", false, true),
+    BAN("ban", "Ban", true, true);
 
+    private final String command;
     private final String name;
     private final boolean kick;
     private final boolean duration;
 
-    PunishmentType(String name, boolean kick, boolean duration) {
+    PunishmentType(String command, String name, boolean kick, boolean duration) {
+        this.command = command;
         this.name = name;
         this.kick = kick;
         this.duration = duration;
+    }
+
+    public String getCommand() {
+        return command;
     }
 
     public String getName() {
