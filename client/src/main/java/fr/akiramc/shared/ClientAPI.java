@@ -18,6 +18,7 @@ import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.impl.FriendListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GuildMenuPacket;
 import fr.akiramc.shared.protocol.impl.IgnoreListMenuPacket;
+import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import fr.akiramc.shared.rank.ClientRankHandler;
 import fr.akiramc.shared.server.ClientServerHandler;
@@ -102,5 +103,6 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(QueueCreatePacket.class, null);
         protocolHandler.registerAdapter(RemovePlayerQueuePacket.class, null);
         protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
+        protocolHandler.registerAdapter(StaffBroadcastPacket.class, null);
     }
 }
