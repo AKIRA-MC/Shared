@@ -32,4 +32,19 @@ public class ClientRank implements Rank {
     public boolean isSpaceAfterPrefix() {
         return prefix.length() > 2;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientRank that = (ClientRank) o;
+
+        return id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }

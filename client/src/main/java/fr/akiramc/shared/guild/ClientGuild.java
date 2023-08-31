@@ -184,4 +184,19 @@ public class ClientGuild implements Guild, DataSerializable {
             invites.add(new UUID(input.readLong(), input.readLong()));
         }
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientGuild that = (ClientGuild) o;
+
+        return id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }

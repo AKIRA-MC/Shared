@@ -22,4 +22,19 @@ public class ClientQueuePlayer implements QueuePlayer {
         this.inserted = System.currentTimeMillis();
         this.priority = profile.getRanks().getActiveGrant().getRank().getWeight();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientQueuePlayer that = (ClientQueuePlayer) o;
+
+        return uuid.equals(that.uuid);
+    }
+
+    @Override
+    public int hashCode() {
+        return uuid.hashCode();
+    }
 }

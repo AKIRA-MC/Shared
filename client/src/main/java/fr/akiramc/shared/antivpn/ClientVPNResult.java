@@ -39,4 +39,19 @@ public class ClientVPNResult implements VPNResult {
         }
         return IPType.NORMAL;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientVPNResult that = (ClientVPNResult) o;
+
+        return ip.equals(that.ip);
+    }
+
+    @Override
+    public int hashCode() {
+        return ip.hashCode();
+    }
 }

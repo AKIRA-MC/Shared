@@ -16,4 +16,19 @@ public abstract class ClientServerData implements ServerData {
     protected int maxPlayers;
     protected long lastUpdate;
     protected long firstUpdate;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientServerData that = (ClientServerData) o;
+
+        return id.equals(that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
 }
