@@ -219,4 +219,19 @@ public class ClientProfile implements Profile, DataSerializable {
             alts = new ClientProfileAlts();
         }
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientProfile that = (ClientProfile) o;
+
+        return uniqueId.equals(that.uniqueId);
+    }
+
+    @Override
+    public int hashCode() {
+        return uniqueId.hashCode();
+    }
 }

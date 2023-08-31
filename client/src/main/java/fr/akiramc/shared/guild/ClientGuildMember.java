@@ -53,4 +53,19 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
         role = GuildRole.values()[input.readInt()];
         joinTime = input.readLong();
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+
+        ClientGuildMember that = (ClientGuildMember) o;
+
+        return uniqueId.equals(that.uniqueId);
+    }
+
+    @Override
+    public int hashCode() {
+        return uniqueId.hashCode();
+    }
 }
