@@ -105,6 +105,15 @@ public class ClientProfileHandler implements ProfileHandler {
         }
     }
 
+    public void saveProfileForceMongo(Profile profile) {
+        ClientProfile clientProfile = (ClientProfile) profile;
+        this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
+
+        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
+
+        clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
+    }
+
     @Override
     public void loadProfile(String name, Consumer<Profile> consumer) {
         for (Map.Entry<UUID, Profile> entry : onlineProfiles.entrySet()) {
