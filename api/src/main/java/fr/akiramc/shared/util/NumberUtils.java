@@ -1,32 +1,88 @@
 package fr.akiramc.shared.util;
 
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.Map;
+import java.util.TreeMap;
+
 public class NumberUtils {
-    private static final char[] c = new char[]{'k', 'm', 'b', 't'};
+    private static final DecimalFormat NORMAL_FORMAT =  new DecimalFormat("###.##");
+    private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("###.##");
 
-    private static String coolFormat(double n, int iteration) {
-        double d = ((double) (long) n / 100) / 10.0;
-        boolean isRound = (d * 10) % 10 == 0;
+    private static final TreeMap<Long, String> SUFFIXES = new TreeMap<>();
 
-        return d < 1000 ? (isRound || d > 9.99 ? (int) d * 10 / 10 : String.valueOf(d)) + String.valueOf(c[iteration]) : coolFormat(d, iteration + 1);
+    static  {
+        DECIMAL_FORMAT.setDecimalSeparatorAlwaysShown(true);
+        DECIMAL_FORMAT.setMinimumFractionDigits(1);
+
+        SUFFIXES.put(1_000L, "k");
+        SUFFIXES.put(1_000_000L, "M");
+        SUFFIXES.put(1_000_000_000L, "B");
+        SUFFIXES.put(1_000_000_000_000L, "T");
+        SUFFIXES.put(1_000_000_000_000_000L, "QD");
+        SUFFIXES.put(1_000_000_000_000_000_000L, "QN");
     }
 
+
     public static String coolFormat(double n) {
-        String toReturn = coolFormat(n, 0);
+        return format(n);
+    }
 
-        // 2 chars after the dot
-        if (toReturn.contains(".")) {
-            String afterDot = toReturn.substring(toReturn.indexOf(".") + 1);
+    public static String format(double number) {
+        return format(number, false);
+    }
 
-            if (afterDot.length() > 3) {
-                char lastChar = toReturn.charAt(toReturn.length() - 1);
+    public static String format(long number) {
+        return format(number, false);
+    }
 
-                afterDot = afterDot.substring(0, 3);
-                afterDot += lastChar;
-            }
-
-            toReturn = toReturn.substring(0, toReturn.indexOf(".") + 1) + afterDot;
+    public static String format(long number, boolean force) {
+        if (number == Long.MIN_VALUE) {
+            return format(Long.MIN_VALUE + 1, force);
         }
 
-        return toReturn;    
+        if (number < 0) {
+            return "-" + format(-number, force);
+        }
+
+        if (number < 1_000) {
+            return Long.toString(number);
+        }
+
+        if (!force && number < 1_000_000) {
+            return NumberFormat.getInstance().format(number);
+        }
+
+        Map.Entry<Long, String> e = SUFFIXES.floorEntry(number);
+
+        Long divideBy = e.getKey();
+        String suffix = e.getValue();
+
+        return NORMAL_FORMAT.format(number / (divideBy / 10.0)) + suffix;
+    }
+
+    public static String format(double number, boolean force) {
+        if (number == Double.MIN_VALUE) {
+            return format(Double.MIN_VALUE + 1, force);
+        }
+
+        if (number < 0) {
+            return "-" + format(-number, force);
+        }
+
+        if (number < 1_000) {
+            return Double.toString(number);
+        }
+
+        if (!force && number < 1_000_000) {
+            return NumberFormat.getInstance().format(number);
+        }
+
+        Map.Entry<Long, String> e = SUFFIXES.floorEntry((long) number);
+
+        Long divideBy = e.getKey();
+        String suffix = e.getValue();
+
+        return NORMAL_FORMAT.format(number / (divideBy / 10.0)) + suffix;
     }
 }
