@@ -15,6 +15,7 @@ import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
+import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
 import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
@@ -59,6 +60,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private ClientProfileAlts alts = new ClientProfileAlts();
+
+    @Expose
+    private ClientProfile2fa twoFactor = new ClientProfile2fa();
 
     @Expose
     private long lastSeen = -1L;
@@ -162,6 +166,7 @@ public class ClientProfile implements Profile, DataSerializable {
         friends.writeData(output);
         blocks.writeData(output);
         alts.writeData(output);
+        twoFactor.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -192,6 +197,7 @@ public class ClientProfile implements Profile, DataSerializable {
         friends.readData(input);
         blocks.readData(input);
         alts.readData(input);
+        twoFactor.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
@@ -217,6 +223,10 @@ public class ClientProfile implements Profile, DataSerializable {
     public void postProcess() {
         if (alts == null) {
             alts = new ClientProfileAlts();
+        }
+
+        if (twoFactor == null) {
+            twoFactor = new ClientProfile2fa();
         }
     }
 
