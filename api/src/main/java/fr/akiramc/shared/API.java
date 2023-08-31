@@ -4,6 +4,7 @@ import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.antivpn.AntiVPNHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
+import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.punishment.PunishmentHandler;
 import fr.akiramc.shared.rank.RankHandler;
@@ -68,6 +69,10 @@ public class API {
         return implementation.getQueueHandler();
     }
 
+    public static TwoFactorHandler getTwoFactorHandler() {
+        return implementation.getTwoFactorHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
@@ -90,5 +95,7 @@ public class API {
         StatisticsHandler getStatisticsHandler();
 
         QueueHandler getQueueHandler();
+
+        TwoFactorHandler getTwoFactorHandler();
     }
 }

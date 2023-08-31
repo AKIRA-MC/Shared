@@ -1,15 +1,19 @@
 package fr.akiramc.shared.profile.modules.twofactor;
 
+import fr.akiramc.shared.util.totp.GoogleAuthenticatorKey;
+
 import java.util.UUID;
 
 public interface TwoFactorHandler {
+    GoogleAuthenticatorKey setup(UUID playerId);
 
-    void setup(UUID player);
+    boolean tryAuthentification(UUID player, int input);
 
-    boolean authenticate(UUID player, int input);
+    boolean canSetup(UUID playerId);
 
-    boolean canSetup(UUID player);
+    boolean checkCode(String key, int code);
 
-    boolean canAuthenticate(UUID player);
+    boolean canAuthenticate(UUID playerId);
 
+    boolean isAuthenticated(UUID playerId, String address);
 }
