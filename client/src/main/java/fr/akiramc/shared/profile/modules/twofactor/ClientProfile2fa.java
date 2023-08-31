@@ -12,7 +12,6 @@ import java.io.IOException;
 @Setter
 @Getter
 public class ClientProfile2fa implements Profile2fa, DataSerializable {
-
     private String allowedIp = "";
     private boolean enabled = false;
     private String secretKey = "";

@@ -33,6 +33,7 @@ import fr.akiramc.shared.server.protocol.update.ServerUpdateListener;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
 import fr.akiramc.shared.statistics.defaults.list.ClientJJKStatisticData;
+import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
 import fr.akiramc.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;
 
@@ -57,6 +58,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
     private final ClientQueueHandler queueHandler;
+    private final ClientTwoFactorHandler twoFactorHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -80,12 +82,12 @@ public class ClientAPI implements API.Implementation {
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
         this.queueHandler = new ClientQueueHandler(this);
+        this.twoFactorHandler = new ClientTwoFactorHandler(this);
 
         this.registerPackets();
     }
 
     private void registerPackets() {
-        // Profile update
         protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
