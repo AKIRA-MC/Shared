@@ -82,8 +82,8 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public boolean isInUHCQueue(UUID player) {
-        return this.getUHCQueue(player) != null;
+    public boolean isInUHCQueue(UUID playerId) {
+        return this.getUHCQueue(playerId) != null;
     }
 
     @Override

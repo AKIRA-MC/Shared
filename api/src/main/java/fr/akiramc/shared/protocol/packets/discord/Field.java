@@ -1,4 +1,4 @@
-package fr.akiramc.shared.protocol.discord;
+package fr.akiramc.shared.protocol.packets.discord;
 
 public class Field {
     private final String name;

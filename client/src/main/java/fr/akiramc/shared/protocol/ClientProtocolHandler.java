@@ -95,11 +95,6 @@ public class ClientProtocolHandler implements ProtocolHandler {
                             try {
                                 m.invoke(listener, packet);
                             } catch (IllegalAccessException | InvocationTargetException e) {
-                                System.out.println("Debug listener class name is " + listener.getClass().getName());
-                                System.out.println("Packet name is " + packet.getClass().getName());
-                                System.out.println("Method name is " + m.getName());
-                                System.out.println("Parameters size is " + m.getParameterTypes().length);
-
                                 e.printStackTrace();
                             }
                         }

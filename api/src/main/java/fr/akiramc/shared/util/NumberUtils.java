@@ -24,7 +24,7 @@ public class NumberUtils {
     }
 
 
-    public static String coolFormat(double n) {
+    public static String coolFormat(long n) {
         return format(n);
     }
 
@@ -58,7 +58,7 @@ public class NumberUtils {
         Long divideBy = e.getKey();
         String suffix = e.getValue();
 
-        return NORMAL_FORMAT.format(number / (divideBy / 10.0)) + suffix;
+        return NORMAL_FORMAT.format(number / (divideBy / 10)) + suffix;
     }
 
     public static String format(double number, boolean force) {

@@ -6,10 +6,10 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.alts.Alt;
-import fr.akiramc.shared.protocol.discord.Channel;
+import fr.akiramc.shared.protocol.packets.discord.Channel;
 import fr.akiramc.shared.util.TimeUtil;
-import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
-import fr.akiramc.shared.protocol.discord.Field;
+import fr.akiramc.shared.protocol.packets.discord.DiscordMessagePacket;
+import fr.akiramc.shared.protocol.packets.discord.Field;
 import lombok.Getter;
 
 import java.awt.*;
