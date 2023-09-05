@@ -11,7 +11,6 @@ import fr.akiramc.shared.profile.ClientProfile;
 import java.io.IOException;
 
 public class PostProcessAdapterFactory implements TypeAdapterFactory {
-
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
         TypeAdapter<T> delegate = gson.getDelegateAdapter(this, type);

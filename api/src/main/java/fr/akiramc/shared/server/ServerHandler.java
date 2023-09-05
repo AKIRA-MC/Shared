@@ -55,7 +55,8 @@ public interface ServerHandler {
 
     UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                       BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
-                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist);
+                                      boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
+                                      List<String> whitelist, List<String> scenarios);
 
     GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                         BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState);
