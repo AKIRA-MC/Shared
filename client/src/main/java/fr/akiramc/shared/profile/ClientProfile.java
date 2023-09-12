@@ -6,15 +6,15 @@ import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import com.mongodb.client.model.Filters;
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
+import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
-import fr.akiramc.shared.API;
-import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
 import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
@@ -81,18 +81,18 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private UUID guildId;
-    
+
     @Expose
     private String discordId = null;
-
-    @Override
-    public UUID getUniqueId() {
-        return uniqueId;
-    }
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
         this.name = name;
+    }
+
+    @Override
+    public UUID getUniqueId() {
+        return uniqueId;
     }
 
     @Override

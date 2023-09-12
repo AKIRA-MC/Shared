@@ -4,7 +4,6 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
-import fr.akiramc.shared.util.HashUtils;
 import lombok.Getter;
 
 import java.util.*;

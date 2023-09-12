@@ -6,8 +6,8 @@ import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
+import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
 
 import java.util.Collection;
 import java.util.List;

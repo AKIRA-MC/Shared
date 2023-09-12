@@ -13,14 +13,6 @@ public enum MiniGameGameMode {
         this.serviceName = serviceName;
     }
 
-    public String getCustomName() {
-        return customName;
-    }
-
-    public String getServiceName() {
-        return serviceName;
-    }
-
     public static MiniGameGameMode getGameMode(String serviceName) {
         for (MiniGameGameMode gameMode : values()) {
             if (gameMode.getServiceName().equalsIgnoreCase(serviceName)) {
@@ -29,6 +21,14 @@ public enum MiniGameGameMode {
         }
 
         return UNKNOWN;
+    }
+
+    public String getCustomName() {
+        return customName;
+    }
+
+    public String getServiceName() {
+        return serviceName;
     }
 }
 

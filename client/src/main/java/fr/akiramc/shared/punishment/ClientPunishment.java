@@ -7,18 +7,18 @@ import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.packets.discord.Channel;
-import fr.akiramc.shared.util.ObjectDataHelper;
-import fr.akiramc.shared.util.TimeUtil;
 import fr.akiramc.shared.protocol.packets.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.packets.discord.Field;
+import fr.akiramc.shared.util.ObjectDataHelper;
+import fr.akiramc.shared.util.TimeUtil;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.awt.*;
 import java.io.IOException;
-import java.util.*;
 import java.util.List;
+import java.util.*;
 
 @Getter
 @Setter

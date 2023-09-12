@@ -1,11 +1,11 @@
 package fr.akiramc.shared.profile;
 
+import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
-import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
 
 import java.util.Collection;

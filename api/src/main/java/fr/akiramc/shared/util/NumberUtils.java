@@ -6,12 +6,12 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public class NumberUtils {
-    private static final DecimalFormat NORMAL_FORMAT =  new DecimalFormat("###.##");
+    private static final DecimalFormat NORMAL_FORMAT = new DecimalFormat("###.##");
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("###.##");
 
     private static final TreeMap<Long, String> SUFFIXES = new TreeMap<>();
 
-    static  {
+    static {
         DECIMAL_FORMAT.setDecimalSeparatorAlwaysShown(true);
         DECIMAL_FORMAT.setMinimumFractionDigits(1);
 

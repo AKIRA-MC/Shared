@@ -1,7 +1,7 @@
 package fr.akiramc.shared.guild.protocol.update;
 
-import fr.akiramc.shared.protocol.Packet;
 import fr.akiramc.shared.guild.ClientGuild;
+import fr.akiramc.shared.protocol.Packet;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 

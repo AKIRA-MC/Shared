@@ -1,8 +1,8 @@
 package fr.akiramc.shared.guild.protocol.delete;
 
+import fr.akiramc.shared.guild.ClientGuildHandler;
 import fr.akiramc.shared.protocol.IncomingPacketHandler;
 import fr.akiramc.shared.protocol.PacketListener;
-import fr.akiramc.shared.guild.ClientGuildHandler;
 import lombok.RequiredArgsConstructor;
 
 import java.util.UUID;

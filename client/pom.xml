@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
@@ -64,4 +64,59 @@
             <scope>provided</scope>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <createDependencyReducedPom>false</createDependencyReducedPom>
+                    <relocations>
+                        <relocation>
+                            <pattern>com.google.gson</pattern>
+                            <shadedPattern>fr.akiramc.injector.gson</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>com.google.common</pattern>
+                            <shadedPattern>fr.akiramc.injector.guava</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>com.hazelcast</pattern>
+                            <shadedPattern>fr.akiramc.injector.hazelcast</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.redisson</pattern>
+                            <shadedPattern>fr.akiramc.injector.redisson</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>org.mongodb</pattern>
+                            <shadedPattern>fr.akiramc.injector.mongodb</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>io.projectreactor</pattern>
+                            <shadedPattern>fr.akiramc.injector.reactor</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>com.squareup.okhttp3</pattern>
+                            <shadedPattern>fr.akiramc.injector.okhttp3</shadedPattern>
+                        </relocation>
+                        <relocation>
+                            <pattern>commons-codec</pattern>
+                            <shadedPattern>fr.akiramc.injector.commons-codec</shadedPattern>
+                        </relocation>
+                    </relocations>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

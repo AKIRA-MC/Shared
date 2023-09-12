@@ -1,7 +1,6 @@
 package fr.akiramc.shared.statistics;
 
 import java.util.Collection;
-import java.util.UUID;
 
 public interface StatisticData {
     String getName();
