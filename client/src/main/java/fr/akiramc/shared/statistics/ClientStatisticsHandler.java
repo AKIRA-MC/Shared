@@ -2,8 +2,8 @@ package fr.akiramc.shared.statistics;
 
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.statistics.model.ClientStatisticModel;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.statistics.model.ClientStatisticModel;
 import fr.akiramc.shared.statistics.model.StatisticModel;
 
 import java.util.UUID;

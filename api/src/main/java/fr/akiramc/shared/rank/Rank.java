@@ -5,11 +5,11 @@ public interface Rank {
 
     String getName();
 
+    void setName(String name);
+
     String getPrefix();
 
     void setPrefix(String prefix);
-
-    void setName(String name);
 
     int getWeight();
 

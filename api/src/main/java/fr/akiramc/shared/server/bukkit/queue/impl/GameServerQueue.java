@@ -1,7 +1,7 @@
 package fr.akiramc.shared.server.bukkit.queue.impl;
 
-import fr.akiramc.shared.server.bukkit.queue.ServerQueue;
 import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
+import fr.akiramc.shared.server.bukkit.queue.ServerQueue;
 
 import java.util.List;
 

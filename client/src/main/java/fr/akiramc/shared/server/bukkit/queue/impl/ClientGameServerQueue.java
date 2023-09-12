@@ -15,8 +15,8 @@ import java.util.List;
 @Getter
 @Setter
 public class ClientGameServerQueue extends ClientServerQueue implements GameServerQueue {
-    private boolean serverInCreation = false;
     private final String id;
+    private boolean serverInCreation = false;
 
     public ClientGameServerQueue(String group) {
         super();

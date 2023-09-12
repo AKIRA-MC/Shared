@@ -8,7 +8,7 @@ public enum IPType {
     ;
 
 
-	public String displayName;
+    public String displayName;
 
     IPType(String displayName) {
         this.displayName = displayName;

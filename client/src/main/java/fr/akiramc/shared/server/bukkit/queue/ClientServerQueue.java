@@ -9,8 +9,8 @@ import java.util.UUID;
 @Getter
 @Setter
 public abstract class ClientServerQueue implements ServerQueue {
-    private long lastUpdate;
     private final PriorityQueue<ClientQueuePlayer> players = new PriorityQueue<>(ClientQueuePlayer::compareTo);
+    private long lastUpdate;
 
     public ClientServerQueue() {
         this.lastUpdate = System.currentTimeMillis();
@@ -55,7 +55,7 @@ public abstract class ClientServerQueue implements ServerQueue {
     @Override
     public int getPosition(UUID player) {
         PriorityQueue<QueuePlayer> queue = new PriorityQueue<>(players);
-        
+
         for (int i = 0; i < players.size(); i++) {
             QueuePlayer queuePlayer = queue.poll();
 
