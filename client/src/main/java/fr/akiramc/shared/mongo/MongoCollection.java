@@ -20,17 +20,15 @@ import java.util.Arrays;
 import static com.mongodb.client.model.Filters.regex;
 
 public abstract class MongoCollection {
-    protected static final JsonWriterSettings JSON_WRITER_SETTINGS = JsonWriterSettings.builder()
-            .objectIdConverter((objectId, strictJsonWriter) -> strictJsonWriter.writeString(objectId.toHexString()))
-            .int64Converter((value, writer) -> writer.writeNumber(value.toString()))
-            .build();
-
     public static final Gson GSON = new GsonBuilder()
             .registerTypeAdapterFactory(new PostProcessAdapterFactory())
             .setLongSerializationPolicy(LongSerializationPolicy.STRING)
             .setPrettyPrinting()
             .create();
-
+    protected static final JsonWriterSettings JSON_WRITER_SETTINGS = JsonWriterSettings.builder()
+            .objectIdConverter((objectId, strictJsonWriter) -> strictJsonWriter.writeString(objectId.toHexString()))
+            .int64Converter((value, writer) -> writer.writeNumber(value.toString()))
+            .build();
     protected com.mongodb.reactivestreams.client.MongoCollection<Document> collection;
     protected String collectionName;
 

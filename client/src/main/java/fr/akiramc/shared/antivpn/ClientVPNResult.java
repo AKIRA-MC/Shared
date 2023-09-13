@@ -14,17 +14,17 @@ public class ClientVPNResult implements VPNResult {
     private final String org;
     private final IPType ipType;
 
-    @Override
-    public boolean isVPN() {
-        return ipType.is();
-    }
-
     public ClientVPNResult(JsonObject object) {
         this.ip = object.get("ip").getAsString();
         this.country = object.get("country_name").getAsString();
         this.asn = object.get("autonomous_system_number").getAsInt();
         this.org = object.get("autonomous_system_organization").getAsString();
         this.ipType = getFromRequest(object);
+    }
+
+    @Override
+    public boolean isVPN() {
+        return ipType.is();
     }
 
     private IPType getFromRequest(JsonObject object) {

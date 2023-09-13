@@ -19,11 +19,10 @@ public class ClientProtocolHandler implements ProtocolHandler {
 
     private final RedissonClient client;
     private final RTopic topic;
-
-    private final Gson gson = new Gson();
     private final HashMap<Class<? extends Packet>, PacketListener> adapters = new HashMap<>();
     private final HashMap<Class<? extends Packet>, String> types = new HashMap<>();
     private final HashMap<String, Class<? extends Packet>> cTypes = new HashMap<>();
+    private Gson gson = new Gson();
 
     public ClientProtocolHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -32,6 +31,13 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.topic = this.client.getTopic("shared-client");
 
         this.topic.addListener(String.class, new MessagingListener());
+    }
+
+    @Override
+    public void registerTypeAdapter(Class<?> clazz, Object typeAdapter) {
+        this.gson = gson.newBuilder()
+                .registerTypeAdapter(clazz, typeAdapter)
+                .create();
     }
 
     @Override
