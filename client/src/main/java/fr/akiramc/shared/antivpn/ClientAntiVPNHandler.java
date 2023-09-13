@@ -61,7 +61,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
                 .url("https://beta.iprisk.info/v1/" + ip)
                 .addHeader("User-Agent", "Akira - Anti VPN");
 
-        try (Response response = httpclient.newCall(request.build()).execute())	{
+        try (Response response = httpclient.newCall(request.build()).execute()) {
             if (response.code() != 200 || response.body() == null) {
                 consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
                 return;

@@ -60,6 +60,7 @@ public abstract class ClientStatisticData implements StatisticData {
     }
 
     public abstract void writeStatisticData(DataOutput output) throws IOException;
+
     public abstract void readStatisticData(DataInput input) throws IOException;
 
     public final void writeData(DataOutput output) throws IOException {

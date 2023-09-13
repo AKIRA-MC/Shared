@@ -7,7 +7,6 @@ import com.mongodb.reactivestreams.client.MongoClients;
 import com.mongodb.reactivestreams.client.MongoDatabase;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mongo.collections.*;
-import fr.akiramc.shared.mongo.collections.*;
 import lombok.Getter;
 import org.bson.codecs.LongCodec;
 import org.bson.codecs.configuration.CodecRegistries;

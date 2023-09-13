@@ -8,14 +8,14 @@ import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
 import eu.cloudnetservice.driver.service.ServiceTask;
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.server.bukkit.impl.game.ClientGameServerData;
-import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCServerData;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
+import fr.akiramc.shared.server.bukkit.impl.game.ClientGameServerData;
 import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
@@ -36,11 +36,10 @@ public class ClientServerHandler implements ServerHandler {
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
     private final ServerUpdaterThread thread;
+    private final ClientAPI clientAPI;
     private ServerUpdater serverUpdater;
     private boolean cloudNet;
     private boolean stopped;
-
-    private final ClientAPI clientAPI;
 
     public ClientServerHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -74,11 +73,6 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public void sendPlayer(UUID uuid, String serverId) {
         clientAPI.getProtocolHandler().sendPacket(new SendPlayerPacket(uuid, serverId));
-    }
-
-    @Override
-    public void setServerUpdater(ServerUpdater serverUpdater) {
-        this.serverUpdater = serverUpdater;
     }
 
     @Override
@@ -143,6 +137,11 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public ServerUpdater getServerUpdater() {
         return serverUpdater;
+    }
+
+    @Override
+    public void setServerUpdater(ServerUpdater serverUpdater) {
+        this.serverUpdater = serverUpdater;
     }
 
     @Override
