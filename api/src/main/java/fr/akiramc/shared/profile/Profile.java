@@ -2,6 +2,7 @@ package fr.akiramc.shared.profile;
 
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
+import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
@@ -33,6 +34,8 @@ public interface Profile {
     ProfileAlts getAlts();
 
     Profile2fa getTwoFactor();
+
+    ProfileBlacklists getBlacklists();
 
     long getLastSeen();
 
