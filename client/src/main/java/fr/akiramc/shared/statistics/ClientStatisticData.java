@@ -29,9 +29,6 @@ public abstract class ClientStatisticData implements StatisticData {
     private int killStreak = 0;
 
     @Expose
-    private int highestKillStreak = 0;
-
-    @Expose
     private int highestKills = 0;
 
     @Expose
@@ -68,7 +65,6 @@ public abstract class ClientStatisticData implements StatisticData {
         output.writeInt(matches);
         output.writeInt(wins);
         output.writeInt(killStreak);
-        output.writeInt(highestKillStreak);
         output.writeInt(highestKills);
         output.writeLong(fastestMatch);
         output.writeLong(longestMatch);
@@ -92,7 +88,6 @@ public abstract class ClientStatisticData implements StatisticData {
         matches = input.readInt();
         wins = input.readInt();
         killStreak = input.readInt();
-        highestKillStreak = input.readInt();
         highestKills = input.readInt();
         fastestMatch = input.readLong();
         longestMatch = input.readLong();

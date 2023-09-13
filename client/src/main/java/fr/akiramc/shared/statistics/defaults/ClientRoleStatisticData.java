@@ -14,15 +14,15 @@ import java.util.List;
 
 @NoArgsConstructor
 public abstract class ClientRoleStatisticData extends ClientStatisticData implements RoleStatisticData {
-    private final List<String> roles = new ArrayList<>();
+    private final List<RoleInfo> roles = new ArrayList<>();
 
     @Override
-    public Collection<String> getRoles() {
+    public Collection<RoleInfo> getRoles() {
         return Collections.unmodifiableCollection(roles);
     }
 
     @Override
-    public void addRole(String role) {
+    public void addRole(RoleInfo role) {
         roles.add(role);
     }
 
@@ -34,8 +34,8 @@ public abstract class ClientRoleStatisticData extends ClientStatisticData implem
     public final void writeStatisticData(DataOutput output) throws IOException {
         output.writeInt(roles.size());
 
-        for (String role : roles) {
-            ObjectDataHelper.writeString(output, role);
+        for (RoleInfo role : roles) {
+            this.writeRoleInfo(output, role);
         }
 
         this.writeRolesData(output);
@@ -46,9 +46,22 @@ public abstract class ClientRoleStatisticData extends ClientStatisticData implem
         int size = input.readInt();
 
         for (int i = 0; i < size; i++) {
-            roles.add(ObjectDataHelper.readString(input));
+            RoleInfo roleInfo = new RoleInfo();
+            this.readRoleInfo(input, roleInfo);
+
+            this.addRole(roleInfo);
         }
 
         this.readRolesData(input);
+    }
+
+    private void writeRoleInfo(DataOutput output, RoleInfo roleInfo) throws IOException {
+        ObjectDataHelper.writeString(output, roleInfo.getCampName());
+        ObjectDataHelper.writeString(output, roleInfo.getRoleName());
+    }
+
+    private void readRoleInfo(DataInput input, RoleInfo roleInfo) throws IOException {
+        roleInfo.setCampName(ObjectDataHelper.readString(input));
+        roleInfo.setRoleName(ObjectDataHelper.readString(input));
     }
 }
