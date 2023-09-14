@@ -50,10 +50,13 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     @Expose
     private final List<String> scenarios;
 
+    @Expose
+    private final List<UUID> players;
+
     public ClientUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId,
                                boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist,
-                               List<String> scenarios) {
+                               List<String> scenarios, List<UUID> players) {
         super(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
         this.customName = customName;
         this.gameMode = gameMode;
@@ -68,5 +71,6 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
         this.whitelisted = whitelisted;
         this.whitelist = whitelist;
         this.scenarios = scenarios;
+        this.players = players;
     }
 }

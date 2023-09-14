@@ -9,15 +9,15 @@ import java.util.UUID;
 @Getter
 public class ClientQueuePlayer implements QueuePlayer {
 
-    private final UUID uuid;
+    private final UUID uniqueId;
     private final String name;
     private final long inserted;
     private final int priority;
 
-    public ClientQueuePlayer(UUID uuid) {
-        Profile profile = API.getProfileHandler().getProfile(uuid);
+    public ClientQueuePlayer(UUID uniqueId) {
+        Profile profile = API.getProfileHandler().getProfile(uniqueId);
 
-        this.uuid = uuid;
+        this.uniqueId = uniqueId;
         this.name = profile.getName();
         this.inserted = System.currentTimeMillis();
         this.priority = profile.getRanks().getActiveGrant().getRank().getWeight();
@@ -30,11 +30,11 @@ public class ClientQueuePlayer implements QueuePlayer {
 
         ClientQueuePlayer that = (ClientQueuePlayer) o;
 
-        return uuid.equals(that.uuid);
+        return uniqueId.equals(that.uniqueId);
     }
 
     @Override
     public int hashCode() {
-        return uuid.hashCode();
+        return uniqueId.hashCode();
     }
 }
