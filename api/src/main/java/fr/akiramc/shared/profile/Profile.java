@@ -70,4 +70,8 @@ public interface Profile {
     void setCurrentIP(String ip);
 
     void setNewIp(String ip);
+
+    void setStaff(boolean staff);
+
+    boolean isStaff();
 }
