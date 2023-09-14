@@ -31,4 +31,6 @@ public interface UHCServerData extends BukkitServerData {
     List<String> getWhitelist();
 
     List<String> getScenarios();
+
+    List<UUID> getPlayers();
 }

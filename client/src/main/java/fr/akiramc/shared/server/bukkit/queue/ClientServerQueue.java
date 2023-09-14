@@ -33,7 +33,7 @@ public abstract class ClientServerQueue implements ServerQueue {
 
     @Override
     public void removePlayer(UUID player) {
-        this.players.removeIf(queuePlayer -> queuePlayer.getUuid().equals(player));
+        this.players.removeIf(queuePlayer -> queuePlayer.getUniqueId().equals(player));
     }
 
     @Override
@@ -44,7 +44,7 @@ public abstract class ClientServerQueue implements ServerQueue {
     @Override
     public boolean isQueued(UUID player) {
         for (QueuePlayer queuePlayer : this.players) {
-            if (queuePlayer.getUuid().equals(player)) {
+            if (queuePlayer.getUniqueId().equals(player)) {
                 return true;
             }
         }
@@ -59,7 +59,7 @@ public abstract class ClientServerQueue implements ServerQueue {
         for (int i = 0; i < players.size(); i++) {
             QueuePlayer queuePlayer = queue.poll();
 
-            if (queuePlayer != null && queuePlayer.getUuid().equals(player)) {
+            if (queuePlayer != null && queuePlayer.getUniqueId().equals(player)) {
                 return i + 1;
             }
         }

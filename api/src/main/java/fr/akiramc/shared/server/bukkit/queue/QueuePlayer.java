@@ -6,7 +6,7 @@ public interface QueuePlayer extends Comparable<QueuePlayer> {
 
     String getName();
 
-    UUID getUuid();
+    UUID getUniqueId();
 
     int getPriority();
 
