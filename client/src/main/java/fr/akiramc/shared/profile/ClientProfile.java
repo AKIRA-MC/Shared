@@ -84,6 +84,9 @@ public class ClientProfile implements Profile, DataSerializable {
     private int hosts = 0;
 
     @Expose
+    private boolean staff = false;
+
+    @Expose
     private UUID guildId;
 
     @Expose
@@ -178,6 +181,7 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeLong(playTime);
         output.writeInt(coins);
         output.writeInt(hosts);
+        output.writeBoolean(staff);
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
@@ -210,6 +214,7 @@ public class ClientProfile implements Profile, DataSerializable {
         playTime = input.readLong();
         coins = input.readInt();
         hosts = input.readInt();
+        staff = input.readBoolean();
 
         String discordId = ObjectDataHelper.readString(input);
         if (discordId.equals("$undefined")) {
