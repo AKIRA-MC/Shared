@@ -217,6 +217,17 @@ public class TimeUtil {
         return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
     }
 
+    public static String getReallyNiceTimeNoSec(long duration) {
+        if (duration == -2) return "Indéterminé";
+        if (duration == -1) return "Permanent";
+
+        long seconds = duration / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+        return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "");
+    }
+
     public static String compactedDuration(long duration) {
         if (duration == -2) return "Indéterminé";
         if (duration == -1) return "Permanent";
