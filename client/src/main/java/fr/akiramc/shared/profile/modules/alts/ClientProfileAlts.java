@@ -27,7 +27,9 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
 
     @Override
     public void addAlt(Alt alt) {
-        alts.add((ClientAlt) alt);
+        if (alts.stream().noneMatch(it -> it.getUniqueId() == alt.getUniqueId())) {
+            alts.add((ClientAlt) alt);
+        }
     }
 
     @Override
@@ -46,6 +48,18 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
         }
 
         return matchingAlts;
+    }
+
+    @Override
+    public void refresh() {
+        List<ClientAlt> temp = new ArrayList<>();
+        for (ClientAlt alt : alts) {
+            if (temp.stream().noneMatch(it -> it.getUniqueId() == alt.getUniqueId())) {
+                temp.add(alt);
+            }
+        }
+        this.alts.clear();
+        this.alts.addAll(temp);
     }
 
     @Override

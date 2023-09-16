@@ -15,4 +15,6 @@ public interface ProfileAlts {
 
     Collection<Alt> getMatchingAlts(String ip);
 
+    void refresh();
+
 }
