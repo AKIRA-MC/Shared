@@ -5,10 +5,12 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.statistics.model.ClientStatisticModel;
 import fr.akiramc.shared.statistics.model.StatisticModel;
+import lombok.Getter;
 
 import java.util.UUID;
 import java.util.function.Consumer;
 
+@Getter
 public class ClientStatisticsHandler implements StatisticsHandler {
     private final ClientAPI clientAPI;
 
@@ -45,5 +47,6 @@ public class ClientStatisticsHandler implements StatisticsHandler {
     @Override
     public void updateModel(UUID playerId, StatisticModel model) {
         statisticsMap.putAsync(playerId, (ClientStatisticModel) model);
+        clientAPI.getMongoHandler().getStatisticCollection().updateStatistic((ClientStatisticModel) model).subscribe();
     }
 }
