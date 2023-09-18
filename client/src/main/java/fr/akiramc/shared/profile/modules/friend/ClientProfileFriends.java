@@ -33,6 +33,7 @@ public class ClientProfileFriends implements ProfileFriends, DataSerializable {
         for (int i = 0; i < size; i++) {
             ClientProfileFriend friend = new ClientProfileFriend();
             friend.readData(objectDataInput);
+
             friends.add(friend);
         }
 
@@ -40,6 +41,7 @@ public class ClientProfileFriends implements ProfileFriends, DataSerializable {
         for (int i = 0; i < size; i++) {
             friendRequests.add(new UUID(objectDataInput.readLong(), objectDataInput.readLong()));
         }
+
     }
 
     @Override

@@ -183,10 +183,15 @@ public class ClientProfileHandler implements ProfileHandler {
         }
 
         if (this.playersCache.containsKey(uniqueId)) {
-            return this.playersCache.get(uniqueId);
-        } else {
-            return this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
+            try {
+                return this.playersCache.get(uniqueId);
+            } catch (Exception e) {
+                System.out.println("Failed to load profile from HazelCast, removing it and loading from MongoDB");
+                this.playersCache.remove(uniqueId);
+            }
         }
+
+        return this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
     }
 
     @Override
@@ -201,18 +206,27 @@ public class ClientProfileHandler implements ProfileHandler {
 
     private void loadProfileResult(Consumer<Profile> consumer, UUID uniqueId) {
         if (this.playersCache.containsKey(uniqueId)) {
-            this.playersCache.getAsync(uniqueId).thenAccept(consumer);
+            try {
+                this.playersCache.getAsync(uniqueId).thenAccept(consumer);
+            } catch (Exception e) {
+                System.out.println("Failed to load profile from HazelCast, removing it and loading from MongoDB");
+                this.playersCache.removeAsync(uniqueId);
+            }
         } else {
-            this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
-                if (clientProfile != null) {
-                    this.playersCache.putAsync(uniqueId, clientProfile);
-                    consumer.accept(clientProfile);
-
-                    playersCache.putAsync(uniqueId, clientProfile);
-                } else {
-                    consumer.accept(null);
-                }
-            });
+           this.loadFromMongo(consumer, uniqueId);
         }
+    }
+
+    private void loadFromMongo(Consumer<Profile> consumer, UUID uniqueId) {
+        this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
+            if (clientProfile != null) {
+                this.playersCache.putAsync(uniqueId, clientProfile);
+                consumer.accept(clientProfile);
+
+                playersCache.putAsync(uniqueId, clientProfile);
+            } else {
+                consumer.accept(null);
+            }
+        });
     }
 }
