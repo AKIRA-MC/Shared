@@ -15,10 +15,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientProfileBlacklist implements ProfileBlacklist, DataSerializable {
-
     private UUID uniqueId;
     private String reason;
-    private long executedAt;
+    private long executedAt = System.currentTimeMillis();
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
@@ -33,6 +32,7 @@ public class ClientProfileBlacklist implements ProfileBlacklist, DataSerializabl
     public void readData(ObjectDataInput input) throws IOException {
         uniqueId = new UUID(input.readLong(), input.readLong());
         executedAt = input.readLong();
+
         reason = ObjectDataHelper.readString(input);
     }
 }

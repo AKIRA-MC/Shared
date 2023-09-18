@@ -37,5 +37,14 @@ public interface RoleStatisticData extends StatisticData {
         public void setRoleName(String roleName) {
             this.roleName = roleName;
         }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (!(obj instanceof RoleInfo roleInfo)) {
+                return false;
+            }
+
+            return roleInfo.getRoleName().equals(this.roleName);
+        }
     }
 }

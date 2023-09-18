@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class ClientProfileBlacklists implements ProfileBlacklists, DataSerializable {
-
     private final List<ClientProfileBlacklist> blacklists = new ArrayList<>();
 
     @Override
@@ -27,6 +26,7 @@ public class ClientProfileBlacklists implements ProfileBlacklists, DataSerializa
         for (int i = 0; i < size; i++) {
             ClientProfileBlacklist blacklist = new ClientProfileBlacklist();
             blacklist.readData(input);
+
             this.blacklists.add(blacklist);
         }
     }
@@ -48,11 +48,12 @@ public class ClientProfileBlacklists implements ProfileBlacklists, DataSerializa
                 return blacklist;
             }
         }
+
         return null;
     }
 
     @Override
-    public Collection<ProfileBlacklist> getBlacklistedPlayers() {
+    public Collection<ProfileBlacklist> getBlacklistedPlayers()  {
         return Collections.unmodifiableList(blacklists);
     }
 }
