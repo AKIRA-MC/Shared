@@ -9,6 +9,9 @@ import fr.akiramc.shared.guild.protocol.delete.GuildDeletePacket;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdateListener;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.history.ClientHistoryHandler;
+import fr.akiramc.shared.history.protocol.HistoryUpdateListener;
+import fr.akiramc.shared.history.protocol.HistoryUpdatePacket;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.ClientProfileHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
@@ -55,6 +58,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientRankHandler rankHandler;
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
+    private final ClientHistoryHandler historyHandler;
     private final ClientAntiVPNHandler antiVPNHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
@@ -79,6 +83,7 @@ public class ClientAPI implements API.Implementation {
         this.rankHandler = new ClientRankHandler(this);
         this.serverHandler = new ClientServerHandler(this);
         this.guildHandler = new ClientGuildHandler(this);
+        this.historyHandler = new ClientHistoryHandler(this);
         this.antiVPNHandler = new ClientAntiVPNHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
@@ -95,6 +100,7 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
         protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
+        protocolHandler.registerAdapter(HistoryUpdatePacket.class, new HistoryUpdateListener(historyHandler));
 
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);

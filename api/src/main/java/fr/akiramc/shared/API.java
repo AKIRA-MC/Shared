@@ -3,6 +3,7 @@ package fr.akiramc.shared;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.antivpn.AntiVPNHandler;
 import fr.akiramc.shared.guild.GuildHandler;
+import fr.akiramc.shared.history.HistoryHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -53,6 +54,10 @@ public class API {
         return implementation.getGuildHandler();
     }
 
+    public static HistoryHandler getHistoryHandler() {
+        return implementation.getHistoryHandler();
+    }
+
     public static AntiVPNHandler getAntiVPNHandler() {
         return implementation.getAntiVPNHandler();
     }
@@ -87,6 +92,8 @@ public class API {
         ServerHandler getServerHandler();
 
         GuildHandler getGuildHandler();
+
+        HistoryHandler getHistoryHandler();
 
         AntiVPNHandler getAntiVPNHandler();
 
