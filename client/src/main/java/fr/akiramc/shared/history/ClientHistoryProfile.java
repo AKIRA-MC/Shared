@@ -1,5 +1,6 @@
 package fr.akiramc.shared.history;
 
+import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -16,6 +17,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public abstract class ClientHistoryProfile implements HistoryProfile, DataSerializable {
 
+    @Expose
     private UUID uniqueId;
 
     @Override

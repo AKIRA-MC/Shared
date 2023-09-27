@@ -1,5 +1,6 @@
 package fr.akiramc.shared.history.defaults.list;
 
+import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -15,12 +16,22 @@ import java.util.UUID;
 @Setter
 public class ClientJJKHistoryProfile extends ClientUHCHistoryProfile implements JJKHistoryProfile, DataSerializable {
 
+    @Expose
     private String roleName = null;
+
+    @Expose
     private String camp = null;
 
+    @Expose
     private int corpsesReported = 0;
+
+    @Expose
     private int cursedSpiritsKilled = 0;
+
+    @Expose
     private int extensionsReceived = 0;
+
+    @Expose
     private int extensionsGiven = 0;
 
     public ClientJJKHistoryProfile(UUID uniqueId) {
