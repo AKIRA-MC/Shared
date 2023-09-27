@@ -2,6 +2,7 @@ package fr.akiramc.shared.history.defaults;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
+import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistoryProfile;
 import fr.akiramc.shared.history.HistoryRole;
 import lombok.Getter;
@@ -12,7 +13,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHCHistoryProfile {
+public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHCHistoryProfile, DataSerializable {
 
     private int kills = 0;
     private int deaths = 0;

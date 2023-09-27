@@ -34,7 +34,7 @@ public class ClientHistoryHandler implements HistoryHandler {
 
     @Override
     public void loadHistory(Collection<UUID> uuids, Consumer<History> consumer) {
-        for(UUID id : uuids) {
+        for (UUID id : uuids) {
             if (this.loadedHistoryMap.containsKey(id)) {
                 consumer.accept(this.loadedHistoryMap.get(id));
             } else {
@@ -51,7 +51,7 @@ public class ClientHistoryHandler implements HistoryHandler {
     @Override
     public void loadHistoryFromPlayer(UUID player, Consumer<History> consumer) {
         API.getProfileHandler().loadProfile(player, profile -> {
-            if(profile == null){
+            if (profile == null) {
                 consumer.accept(null);
                 return;
             }
@@ -66,6 +66,4 @@ public class ClientHistoryHandler implements HistoryHandler {
 
         this.clientAPI.getMongoHandler().getHistoryCollection().saveHistory((ClientHistory) history).subscribe();
     }
-
-
 }

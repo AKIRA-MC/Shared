@@ -4,7 +4,7 @@ import fr.akiramc.shared.history.HistoryProfile;
 
 public interface RoleHistoryProfile extends HistoryProfile {
 
-    String getRole();
+    String getRoleName();
 
     void setRole(String role);
 

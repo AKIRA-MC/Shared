@@ -5,9 +5,11 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.SneakyThrows;
 
 import java.io.IOException;
 import java.util.*;
@@ -32,7 +34,6 @@ public class ClientHistory implements History, DataSerializable {
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
-
         output.writeLong(id.getMostSignificantBits());
         output.writeLong(id.getLeastSignificantBits());
 
@@ -41,26 +42,34 @@ public class ClientHistory implements History, DataSerializable {
 
         output.writeInt(historyProfiles.size());
         for (Map.Entry<UUID, ClientHistoryProfile> entry : historyProfiles.entrySet()) {
-            output.writeLong(entry.getKey().getMostSignificantBits());
-            output.writeLong(entry.getKey().getLeastSignificantBits());
+            UUID uuid = entry.getKey();
 
-            // TODO write history profile
+            output.writeLong(uuid.getMostSignificantBits());
+            output.writeLong(uuid.getLeastSignificantBits());
+
+            ObjectDataHelper.writeString(output, entry.getValue().getClass().getName());
+            entry.getValue().writeData(output);
         }
     }
 
     @Override
+    @SneakyThrows
     public void readData(ObjectDataInput input) throws IOException {
+        id = new UUID(input.readLong(), input.readLong());
 
-            id = new UUID(input.readLong(), input.readLong());
+        startedTime = input.readLong();
+        endedTime = input.readLong();
 
-            startedTime = input.readLong();
-            endedTime = input.readLong();
+        int size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            UUID uuid = new UUID(input.readLong(), input.readLong());
 
-            int size = input.readInt();
-            for (int i = 0; i < size; i++) {
-                UUID uuid = new UUID(input.readLong(), input.readLong());
-                // TODO read history profile
-            }
+            Class<? extends ClientHistoryProfile> clazz = Class.forName(ObjectDataHelper.readString(input)).asSubclass(ClientHistoryProfile.class);
+            ClientHistoryProfile dataSerializable = clazz.getDeclaredConstructor().newInstance();
+            dataSerializable.readData(input);
+
+            this.historyProfiles.put(uuid, dataSerializable);
+        }
     }
 
     @Override

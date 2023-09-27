@@ -4,7 +4,6 @@ import fr.akiramc.shared.history.defaults.RoleHistoryProfile;
 import fr.akiramc.shared.history.defaults.UHCHistoryProfile;
 
 public interface JJKHistoryProfile extends UHCHistoryProfile, RoleHistoryProfile {
-
     int getCorpsesReported();
 
     void setCorpsesReported(int corpsesReported);
@@ -20,5 +19,4 @@ public interface JJKHistoryProfile extends UHCHistoryProfile, RoleHistoryProfile
     int getExtensionsGiven();
 
     void setExtensionsGiven(int extensionsGiven);
-
 }
