@@ -3,7 +3,6 @@ package fr.akiramc.shared.history.defaults.list;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.history.HistoryRole;
 import fr.akiramc.shared.history.defaults.ClientUHCHistoryProfile;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import java.util.UUID;
 
 @Getter
 @Setter
-public abstract class ClientJJKHistoryProfile extends ClientUHCHistoryProfile implements JJKHistoryProfile, DataSerializable {
+public class ClientJJKHistoryProfile extends ClientUHCHistoryProfile implements JJKHistoryProfile, DataSerializable {
 
     private String roleName = null;
     private String camp = null;
@@ -24,8 +23,8 @@ public abstract class ClientJJKHistoryProfile extends ClientUHCHistoryProfile im
     private int extensionsReceived = 0;
     private int extensionsGiven = 0;
 
-    public ClientJJKHistoryProfile(UUID uniqueId, HistoryRole role) {
-        super(uniqueId, role);
+    public ClientJJKHistoryProfile(UUID uniqueId) {
+        super(uniqueId);
     }
 
     @Override

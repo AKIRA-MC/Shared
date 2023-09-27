@@ -7,9 +7,9 @@ public interface UHCHistoryProfile extends HistoryProfile {
 
     void setKills(int kills);
 
-    int getDeaths();
+    int getAssists();
 
-    void setDeaths(int deaths);
+    void setAssists(int assists);
 
     long getDeathTime();
 

@@ -15,6 +15,12 @@ public interface History {
 
     void setEndedTime(long endedTime);
 
+    Collection<UUID> getSpectators();
+
+    void addSpectator(UUID spectator);
+
+    void removeSpectator(UUID spectator);
+
     Collection<HistoryProfile> getProfiles();
 
     HistoryProfile getProfile(UUID uniqueId);

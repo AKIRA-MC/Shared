@@ -6,7 +6,7 @@ public interface RoleHistoryProfile extends HistoryProfile {
 
     String getRoleName();
 
-    void setRole(String role);
+    void setRoleName(String role);
 
     String getCamp();
 

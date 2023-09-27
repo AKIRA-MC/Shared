@@ -32,6 +32,9 @@ public class ClientHistory implements History, DataSerializable {
     @Expose
     private long endedTime;
 
+    @Expose
+    private final Set<UUID> spectators = new HashSet<>();
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(id.getMostSignificantBits());
@@ -39,6 +42,12 @@ public class ClientHistory implements History, DataSerializable {
 
         output.writeLong(startedTime);
         output.writeLong(endedTime);
+
+        output.writeInt(spectators.size());
+        for (UUID spectator : spectators) {
+            output.writeLong(spectator.getMostSignificantBits());
+            output.writeLong(spectator.getLeastSignificantBits());
+        }
 
         output.writeInt(historyProfiles.size());
         for (Map.Entry<UUID, ClientHistoryProfile> entry : historyProfiles.entrySet()) {
@@ -60,6 +69,12 @@ public class ClientHistory implements History, DataSerializable {
         startedTime = input.readLong();
         endedTime = input.readLong();
 
+        int spectatorsSize = input.readInt();
+        for (int i = 0; i < spectatorsSize; i++) {
+            UUID spectator = new UUID(input.readLong(), input.readLong());
+            this.spectators.add(spectator);
+        }
+
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
             UUID uuid = new UUID(input.readLong(), input.readLong());
@@ -70,6 +85,16 @@ public class ClientHistory implements History, DataSerializable {
 
             this.historyProfiles.put(uuid, dataSerializable);
         }
+    }
+
+    @Override
+    public void addSpectator(UUID spectator) {
+        this.spectators.add(spectator);
+    }
+
+    @Override
+    public void removeSpectator(UUID spectator) {
+        this.spectators.remove(spectator);
     }
 
     @Override

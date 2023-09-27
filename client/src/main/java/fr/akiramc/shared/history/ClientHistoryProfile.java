@@ -17,18 +17,15 @@ import java.util.UUID;
 public abstract class ClientHistoryProfile implements HistoryProfile, DataSerializable {
 
     private UUID uniqueId;
-    private HistoryRole role;
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
-        output.writeInt(role.ordinal());
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         uniqueId = new UUID(input.readLong(), input.readLong());
-        role = HistoryRole.values()[input.readInt()];
     }
 }
