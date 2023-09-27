@@ -1,5 +1,6 @@
 package fr.akiramc.shared.history.defaults;
 
+import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -14,11 +15,19 @@ import java.util.UUID;
 @Setter
 public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHCHistoryProfile, DataSerializable {
 
+    @Expose
     private int kills = 0;
+
+    @Expose
     private int assists = 0;
-    private int deaths = 0;
+
+    @Expose
     private long deathTime = -1;
+
+    @Expose
     private int minedDiamonds = 0;
+
+    @Expose
     private int minedGold = 0;
 
     public ClientUHCHistoryProfile(UUID uniqueId) {
@@ -30,7 +39,6 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHC
         super.writeData(output);
 
         output.writeInt(kills);
-        output.writeInt(deaths);
         output.writeLong(deathTime);
         output.writeInt(minedDiamonds);
         output.writeInt(minedGold);
@@ -41,7 +49,6 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHC
         super.readData(input);
 
         kills = input.readInt();
-        deaths = input.readInt();
         deathTime = input.readLong();
         minedDiamonds = input.readInt();
         minedGold = input.readInt();
