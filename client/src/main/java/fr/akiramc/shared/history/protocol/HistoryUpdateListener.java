@@ -15,8 +15,9 @@ public class HistoryUpdateListener implements PacketListener {
     public void onReceive(HistoryUpdatePacket packet) {
         ClientHistory clientHistory = packet.getClientHistory();
 
-        if (clientHistoryHandler.getLoadedHistoryMap().containsKey(clientHistory.getId()))
+        if (clientHistoryHandler.getLoadedHistoryMap().containsKey(clientHistory.getId())) {
             clientHistoryHandler.getLoadedHistoryMap().put(clientHistory.getId(), clientHistory);
+        }
     }
 
 }
