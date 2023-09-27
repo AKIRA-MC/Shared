@@ -6,8 +6,4 @@ public interface HistoryProfile {
 
     UUID getUniqueId();
 
-    HistoryRole getRole();
-
-    void setRole(HistoryRole role);
-
 }

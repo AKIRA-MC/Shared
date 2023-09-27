@@ -4,6 +4,8 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.history.defaults.list.ClientJJKHistoryProfile;
+import fr.akiramc.shared.history.defaults.list.JJKHistoryProfile;
 import lombok.Getter;
 
 import java.util.*;
@@ -65,5 +67,14 @@ public class ClientHistoryHandler implements HistoryHandler {
         this.history.putAsync(history.getId(), (ClientHistory) history);
 
         this.clientAPI.getMongoHandler().getHistoryCollection().saveHistory((ClientHistory) history).subscribe();
+    }
+
+    @Override
+    public History createHistory(UUID id, long startedTime, long endedTime) {
+        return new ClientHistory(id, startedTime, endedTime);
+    }
+
+    public JJKHistoryProfile createJJKHistoryProfile(UUID uuid) {
+        return new ClientJJKHistoryProfile(uuid);
     }
 }

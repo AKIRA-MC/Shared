@@ -4,7 +4,6 @@ import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistoryProfile;
-import fr.akiramc.shared.history.HistoryRole;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -16,13 +15,14 @@ import java.util.UUID;
 public class ClientUHCHistoryProfile extends ClientHistoryProfile implements UHCHistoryProfile, DataSerializable {
 
     private int kills = 0;
+    private int assists = 0;
     private int deaths = 0;
     private long deathTime = -1;
     private int minedDiamonds = 0;
     private int minedGold = 0;
 
-    public ClientUHCHistoryProfile(UUID uniqueId, HistoryRole role) {
-        super(uniqueId, role);
+    public ClientUHCHistoryProfile(UUID uniqueId) {
+        super(uniqueId);
     }
 
     @Override
