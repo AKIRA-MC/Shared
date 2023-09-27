@@ -14,6 +14,7 @@ import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
+import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
@@ -67,6 +68,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
+
+    @Expose
+    private ClientProfileHistory history = new ClientProfileHistory();
 
     @Expose
     private long lastSeen = -1L;
@@ -175,6 +179,7 @@ public class ClientProfile implements Profile, DataSerializable {
         alts.writeData(output);
         twoFactor.writeData(output);
         blacklists.writeData(output);
+        history.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -208,6 +213,7 @@ public class ClientProfile implements Profile, DataSerializable {
         alts.readData(input);
         twoFactor.readData(input);
         blacklists.readData(input);
+        history.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();

@@ -5,6 +5,7 @@ import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
+import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
@@ -36,6 +37,8 @@ public interface Profile {
     Profile2fa getTwoFactor();
 
     ProfileBlacklists getBlacklists();
+
+    ProfileHistory getHistory();
 
     long getLastSeen();
 
