@@ -106,11 +106,13 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void loadProfile(String name, Consumer<Profile> consumer) {
+        long startTime = System.currentTimeMillis();
         for (Map.Entry<UUID, Profile> entry : onlineProfiles.entrySet()) {
             Profile profile = entry.getValue();
 
             if (profile.getName().equalsIgnoreCase(name)) {
                 consumer.accept(profile);
+                System.out.println("Loaded profile " + name + " in " + (System.currentTimeMillis() - startTime) + "ms (by Cache)");
                 return;
             }
         }
@@ -178,20 +180,29 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public ClientProfile loadProfile(UUID uniqueId) {
+        long startTime = System.currentTimeMillis();
         if (this.onlineProfiles.containsKey(uniqueId)) {
             return (ClientProfile) this.onlineProfiles.get(uniqueId);
         }
 
         if (this.playersCache.containsKey(uniqueId)) {
             try {
-                return this.playersCache.get(uniqueId);
+                ClientProfile profile = this.playersCache.get(uniqueId);
+
+                if (profile != null) {
+                    System.out.println("Loaded profile " + profile.getName() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
+                    return profile;
+                }
             } catch (Exception e) {
+                e.printStackTrace();
                 System.out.println("Failed to load profile from HazelCast, removing it and loading from MongoDB");
                 this.playersCache.remove(uniqueId);
             }
         }
 
-        return this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
+        ClientProfile clientProfile =  this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).block();
+        System.out.println("Loaded profile " + (clientProfile == null ? "Unknown" : clientProfile.getName()) + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
+        return clientProfile;
     }
 
     @Override
@@ -205,23 +216,32 @@ public class ClientProfileHandler implements ProfileHandler {
     }
 
     private void loadProfileResult(Consumer<Profile> consumer, UUID uniqueId) {
+        long startTime = System.currentTimeMillis();
         if (this.playersCache.containsKey(uniqueId)) {
             try {
-                this.playersCache.getAsync(uniqueId).thenAccept(consumer);
+                this.playersCache.getAsync(uniqueId).thenAccept(clientProfile -> {
+                    consumer.accept(clientProfile);
+                    System.out.println("Loaded profile " + clientProfile.getName() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
+                });
+                return;
             } catch (Exception e) {
+                e.printStackTrace();
                 System.out.println("Failed to load profile from HazelCast, removing it and loading from MongoDB");
                 this.playersCache.removeAsync(uniqueId);
             }
-        } else {
-           this.loadFromMongo(consumer, uniqueId);
         }
+
+        this.loadFromMongo(consumer, uniqueId);
     }
 
     private void loadFromMongo(Consumer<Profile> consumer, UUID uniqueId) {
+        long startTime = System.currentTimeMillis();
+
         this.clientAPI.getMongoHandler().getProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
             if (clientProfile != null) {
                 this.playersCache.putAsync(uniqueId, clientProfile);
                 consumer.accept(clientProfile);
+                System.out.println("Loaded profile " + clientProfile.getName() + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
 
                 playersCache.putAsync(uniqueId, clientProfile);
             } else {

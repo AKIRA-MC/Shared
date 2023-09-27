@@ -87,7 +87,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private boolean staff = false;
 
     @Expose
-    private UUID guildId;
+    private UUID guildId = null;
 
     @Expose
     private String discordId = null;
@@ -185,8 +185,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
-        output.writeLong(guildId == null ? 0 : guildId.getMostSignificantBits());
-        output.writeLong(guildId == null ? 0 : guildId.getLeastSignificantBits());
+        output.writeLong(guildId == null ? 0L : guildId.getMostSignificantBits());
+        output.writeLong(guildId == null ? 0L : guildId.getLeastSignificantBits());
     }
 
     @Override
