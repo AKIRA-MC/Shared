@@ -1,4 +1,4 @@
-package fr.akiramc.shared.history;
+package fr.akiramc.shared.history.profile;
 
 import java.util.UUID;
 

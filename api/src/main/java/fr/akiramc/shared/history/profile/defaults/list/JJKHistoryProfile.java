@@ -1,7 +1,7 @@
-package fr.akiramc.shared.history.defaults.list;
+package fr.akiramc.shared.history.profile.defaults.list;
 
-import fr.akiramc.shared.history.defaults.RoleHistoryProfile;
-import fr.akiramc.shared.history.defaults.UHCHistoryProfile;
+import fr.akiramc.shared.history.profile.defaults.RoleHistoryProfile;
+import fr.akiramc.shared.history.profile.defaults.UHCHistoryProfile;
 
 public interface JJKHistoryProfile extends UHCHistoryProfile, RoleHistoryProfile {
     int getCorpsesReported();

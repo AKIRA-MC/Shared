@@ -1,10 +1,10 @@
-package fr.akiramc.shared.history.defaults.list;
+package fr.akiramc.shared.history.profile.defaults.list;
 
 import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.history.defaults.ClientUHCHistoryProfile;
+import fr.akiramc.shared.history.profile.defaults.ClientUHCHistoryProfile;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 import lombok.Setter;

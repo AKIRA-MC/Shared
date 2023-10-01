@@ -4,8 +4,10 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.history.defaults.list.ClientJJKHistoryProfile;
-import fr.akiramc.shared.history.defaults.list.JJKHistoryProfile;
+import fr.akiramc.shared.history.defaults.UHCHistory;
+import fr.akiramc.shared.history.list.ClientUHCHistory;
+import fr.akiramc.shared.history.profile.defaults.list.ClientJJKHistoryProfile;
+import fr.akiramc.shared.history.profile.defaults.list.JJKHistoryProfile;
 import lombok.Getter;
 
 import java.util.*;
@@ -70,8 +72,8 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     @Override
-    public History createHistory(UUID id, long startedTime, long endedTime) {
-        return new ClientHistory(id, startedTime, endedTime);
+    public UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTimes) {
+        return new ClientUHCHistory(id, historyGameMode, startedTime, endedTimes);
     }
 
     public JJKHistoryProfile createJJKHistoryProfile(UUID uuid) {
