@@ -1,7 +1,8 @@
 package fr.akiramc.shared.history;
 
 
-import fr.akiramc.shared.history.defaults.list.JJKHistoryProfile;
+import fr.akiramc.shared.history.defaults.UHCHistory;
+import fr.akiramc.shared.history.profile.defaults.list.JJKHistoryProfile;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -19,7 +20,7 @@ public interface HistoryHandler {
 
     void saveHistory(History history);
 
-    History createHistory(UUID id, long startedTime, long endedTimes);
+    UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTimes);
 
     JJKHistoryProfile createJJKHistoryProfile(UUID uuid);
 

@@ -5,6 +5,9 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.history.profile.ClientHistoryProfile;
+import fr.akiramc.shared.history.profile.HistoryProfile;
+import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,6 +27,9 @@ public class ClientHistory implements History, DataSerializable {
     private UUID id;
 
     @Expose
+    private HistoryGameMode gameMode;
+
+    @Expose
     private final Map<UUID, ClientHistoryProfile> historyProfiles = new HashMap<>();
 
     @Expose
@@ -35,10 +41,14 @@ public class ClientHistory implements History, DataSerializable {
     @Expose
     private final Set<UUID> spectators = new HashSet<>();
 
+    @Expose
+    private final Set<UUID> winners = new HashSet<>();
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(id.getMostSignificantBits());
         output.writeLong(id.getLeastSignificantBits());
+        output.writeInt(gameMode.ordinal());
 
         output.writeLong(startedTime);
         output.writeLong(endedTime);
@@ -47,6 +57,12 @@ public class ClientHistory implements History, DataSerializable {
         for (UUID spectator : spectators) {
             output.writeLong(spectator.getMostSignificantBits());
             output.writeLong(spectator.getLeastSignificantBits());
+        }
+
+        output.writeInt(winners.size());
+        for (UUID winner : winners) {
+            output.writeLong(winner.getMostSignificantBits());
+            output.writeLong(winner.getLeastSignificantBits());
         }
 
         output.writeInt(historyProfiles.size());
@@ -65,18 +81,28 @@ public class ClientHistory implements History, DataSerializable {
     @SneakyThrows
     public void readData(ObjectDataInput input) throws IOException {
         id = new UUID(input.readLong(), input.readLong());
+        gameMode = HistoryGameMode.values()[input.readInt()];
 
         startedTime = input.readLong();
         endedTime = input.readLong();
 
+        spectators.clear();
         int spectatorsSize = input.readInt();
         for (int i = 0; i < spectatorsSize; i++) {
             UUID spectator = new UUID(input.readLong(), input.readLong());
             this.spectators.add(spectator);
         }
 
-        int size = input.readInt();
-        for (int i = 0; i < size; i++) {
+        winners.clear();
+        int winnersSize = input.readInt();
+        for (int i = 0; i < winnersSize; i++) {
+            UUID winner = new UUID(input.readLong(), input.readLong());
+            this.winners.add(winner);
+        }
+
+        historyProfiles.clear();
+        int historyProfilesSize = input.readInt();
+        for (int i = 0; i < historyProfilesSize; i++) {
             UUID uuid = new UUID(input.readLong(), input.readLong());
 
             Class<? extends ClientHistoryProfile> clazz = Class.forName(ObjectDataHelper.readString(input)).asSubclass(ClientHistoryProfile.class);
@@ -88,6 +114,11 @@ public class ClientHistory implements History, DataSerializable {
     }
 
     @Override
+    public long getDuration() {
+        return endedTime - startedTime;
+    }
+
+    @Override
     public void addSpectator(UUID spectator) {
         this.spectators.add(spectator);
     }
@@ -95,6 +126,21 @@ public class ClientHistory implements History, DataSerializable {
     @Override
     public void removeSpectator(UUID spectator) {
         this.spectators.remove(spectator);
+    }
+
+    @Override
+    public Collection<UUID> getWinners() {
+        return Collections.unmodifiableCollection(winners);
+    }
+
+    @Override
+    public void addWinner(UUID winner) {
+        this.winners.add(winner);
+    }
+
+    @Override
+    public void removeWinner(UUID winner) {
+        this.winners.remove(winner);
     }
 
     @Override
@@ -116,4 +162,5 @@ public class ClientHistory implements History, DataSerializable {
     public void removeProfile(UUID uniqueId) {
         historyProfiles.remove(uniqueId);
     }
+
 }

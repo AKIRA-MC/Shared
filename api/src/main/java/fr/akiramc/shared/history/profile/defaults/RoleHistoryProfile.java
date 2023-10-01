@@ -1,6 +1,6 @@
-package fr.akiramc.shared.history.defaults;
+package fr.akiramc.shared.history.profile.defaults;
 
-import fr.akiramc.shared.history.HistoryProfile;
+import fr.akiramc.shared.history.profile.HistoryProfile;
 
 public interface RoleHistoryProfile extends HistoryProfile {
 
