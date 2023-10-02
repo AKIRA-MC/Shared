@@ -7,6 +7,7 @@ import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.profile.defaults.ClientUHCHistoryProfile;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
@@ -17,10 +18,10 @@ import java.util.UUID;
 public class ClientJJKHistoryProfile extends ClientUHCHistoryProfile implements JJKHistoryProfile, DataSerializable {
 
     @Expose
-    private String roleName = null;
+    private String roleName;
 
     @Expose
-    private String camp = null;
+    private String camp;
 
     @Expose
     private int corpsesReported = 0;
