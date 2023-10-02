@@ -7,7 +7,7 @@ import java.util.UUID;
 public interface TwoFactorHandler {
     GoogleAuthenticatorKey setup(UUID playerId);
 
-    boolean tryAuthentification(UUID player, int input);
+    boolean tryAuthentification(String ip, UUID player, int input);
 
     boolean canSetup(UUID playerId);
 

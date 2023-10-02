@@ -9,11 +9,6 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 public interface HistoryHandler {
-
-    Collection<History> getLoadedHistory();
-
-    History getHistory(UUID id);
-
     void loadHistory(UUID uuid, Consumer<History> consumer);
 
     void loadHistoryFromPlayer(UUID player, Consumer<History> consumer);
