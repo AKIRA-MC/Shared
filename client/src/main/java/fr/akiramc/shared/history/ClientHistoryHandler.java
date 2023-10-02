@@ -8,6 +8,7 @@ import fr.akiramc.shared.history.defaults.UHCHistory;
 import fr.akiramc.shared.history.list.ClientUHCHistory;
 import fr.akiramc.shared.history.profile.defaults.list.ClientJJKHistoryProfile;
 import fr.akiramc.shared.history.profile.defaults.list.JJKHistoryProfile;
+import fr.akiramc.shared.history.protocol.HistoryUpdatePacket;
 import lombok.Getter;
 
 import java.util.*;
@@ -37,19 +38,16 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     @Override
-    public void loadHistory(Collection<UUID> uuids, Consumer<History> consumer) {
-        for (UUID id : uuids) {
-            if (this.loadedHistoryMap.containsKey(id)) {
-                consumer.accept(this.loadedHistoryMap.get(id));
-            } else {
-                this.history.getAsync(id).thenAccept(history -> {
-                    if (history != null) {
-                        this.loadedHistoryMap.put(history.getId(), history);
-                    }
-                    consumer.accept(history);
-                });
-            }
+    public void loadHistory(UUID id, Consumer<History> consumer) {
+        long startTime = System.currentTimeMillis();
+        if (this.loadedHistoryMap.containsKey(id)) {
+            consumer.accept(this.loadedHistoryMap.get(id));
+
+            System.out.println("Loaded history " + id.toString() + " in " + (System.currentTimeMillis() - startTime)  + "ms (by cache)");
+            return;
         }
+
+        this.loadHistoryResult(consumer, id);
     }
 
     @Override
@@ -60,20 +58,55 @@ public class ClientHistoryHandler implements HistoryHandler {
                 return;
             }
 
-            loadHistory(profile.getHistory().getHistoryIds(), consumer);
+            profile.getHistory().getHistoryIds().forEach(uuid -> this.loadHistory(uuid, consumer));
+        });
+    }
+
+    private void loadHistoryResult(Consumer<History> consumer, UUID uniqueId) {
+        long startTime = System.currentTimeMillis();
+        if (this.history.containsKey(uniqueId)) {
+            try {
+                this.history.getAsync(uniqueId).thenAccept(clientHistory -> {
+                    consumer.accept(clientHistory);
+                    System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
+                });
+                return;
+            } catch (Exception e) {
+                e.printStackTrace();
+                System.out.println("Failed to load history from HazelCast, removing it and loading from MongoDB");
+                this.history.removeAsync(uniqueId);
+            }
+        }
+
+        this.loadFromMongo(consumer, uniqueId);
+    }
+
+    private void loadFromMongo(Consumer<History> consumer, UUID uniqueId) {
+        long startTime = System.currentTimeMillis();
+
+        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).subscribe(clientHistory -> {
+            if (clientHistory != null) {
+                this.history.putAsync(uniqueId, clientHistory);
+                consumer.accept(clientHistory);
+                System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
+
+                this.history.putAsync(uniqueId, clientHistory);
+            } else {
+                consumer.accept(null);
+            }
         });
     }
 
     @Override
     public void saveHistory(History history) {
         this.history.putAsync(history.getId(), (ClientHistory) history);
-
+        this.clientAPI.getProtocolHandler().sendPacket(new HistoryUpdatePacket((ClientHistory) history));
         this.clientAPI.getMongoHandler().getHistoryCollection().saveHistory((ClientHistory) history).subscribe();
     }
 
     @Override
-    public UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTimes) {
-        return new ClientUHCHistory(id, historyGameMode, startedTime, endedTimes);
+    public UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTime) {
+        return new ClientUHCHistory(id, historyGameMode, startedTime, endedTime);
     }
 
     public JJKHistoryProfile createJJKHistoryProfile(UUID uuid) {

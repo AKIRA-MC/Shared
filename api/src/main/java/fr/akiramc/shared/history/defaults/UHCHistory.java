@@ -7,6 +7,10 @@ import java.util.UUID;
 
 public interface UHCHistory extends History {
 
+    String getGameName();
+
+    void setGameName(String gameName);
+
     UUID getHostId();
 
     void setHostId(UUID hostId);

@@ -18,6 +18,9 @@ import java.util.*;
 public class ClientUHCHistory extends ClientHistory implements UHCHistory, DataSerializable {
 
     @Expose
+    private String gameName = "UHC";
+
+    @Expose
     private UUID hostId;
 
     @Expose

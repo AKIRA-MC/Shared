@@ -16,6 +16,10 @@ public class HistoryCollection extends MongoCollection {
         super("history", mongoHandler);
     }
 
+    public Mono<ClientHistory> loadHistory(UUID uuid) {
+        return findOne(ClientHistory.class, Filters.eq("_id", uuid.toString()));
+    }
+
     public Mono<UpdateResult> saveHistory(ClientHistory clientHistory) {
         return replace(Filters.eq("_id", clientHistory.getId().toString()), clientHistory, true);
     }

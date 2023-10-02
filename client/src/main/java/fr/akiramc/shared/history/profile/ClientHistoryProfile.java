@@ -15,7 +15,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @AllArgsConstructor
-public abstract class ClientHistoryProfile implements HistoryProfile, DataSerializable {
+public class ClientHistoryProfile implements HistoryProfile, DataSerializable {
 
     @Expose
     private UUID uniqueId;

@@ -14,13 +14,13 @@ public interface HistoryHandler {
 
     History getHistory(UUID id);
 
-    void loadHistory(Collection<UUID> uuids, Consumer<History> consumer);
+    void loadHistory(UUID uuid, Consumer<History> consumer);
 
     void loadHistoryFromPlayer(UUID player, Consumer<History> consumer);
 
     void saveHistory(History history);
 
-    UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTimes);
+    UHCHistory createUHCHistory(UUID id, HistoryGameMode historyGameMode, long startedTime, long endedTime);
 
     JJKHistoryProfile createJJKHistoryProfile(UUID uuid);
 
