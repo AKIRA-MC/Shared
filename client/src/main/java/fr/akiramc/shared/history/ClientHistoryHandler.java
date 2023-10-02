@@ -8,17 +8,15 @@ import fr.akiramc.shared.history.defaults.UHCHistory;
 import fr.akiramc.shared.history.list.ClientUHCHistory;
 import fr.akiramc.shared.history.profile.defaults.list.ClientJJKHistoryProfile;
 import fr.akiramc.shared.history.profile.defaults.list.JJKHistoryProfile;
-import fr.akiramc.shared.history.protocol.HistoryUpdatePacket;
 import lombok.Getter;
 
-import java.util.*;
+import java.util.UUID;
 import java.util.function.Consumer;
 
 @Getter
 public class ClientHistoryHandler implements HistoryHandler {
     private final ClientAPI clientAPI;
 
-    private final Map<UUID, History> loadedHistoryMap = new HashMap<>();
     private final IMap<UUID, ClientHistory> history;
 
     public ClientHistoryHandler(ClientAPI clientAPI) {
@@ -28,25 +26,7 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     @Override
-    public Collection<History> getLoadedHistory() {
-        return Collections.unmodifiableCollection(loadedHistoryMap.values());
-    }
-
-    @Override
-    public History getHistory(UUID id) {
-        return loadedHistoryMap.get(id);
-    }
-
-    @Override
     public void loadHistory(UUID id, Consumer<History> consumer) {
-        long startTime = System.currentTimeMillis();
-        if (this.loadedHistoryMap.containsKey(id)) {
-            consumer.accept(this.loadedHistoryMap.get(id));
-
-            System.out.println("Loaded history " + id.toString() + " in " + (System.currentTimeMillis() - startTime)  + "ms (by cache)");
-            return;
-        }
-
         this.loadHistoryResult(consumer, id);
     }
 
@@ -66,9 +46,13 @@ public class ClientHistoryHandler implements HistoryHandler {
         long startTime = System.currentTimeMillis();
         if (this.history.containsKey(uniqueId)) {
             try {
+                System.out.println("Attempting hazelcast!");
                 this.history.getAsync(uniqueId).thenAccept(clientHistory -> {
                     consumer.accept(clientHistory);
                     System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
+                }).exceptionally(throwable -> {
+                    throwable.printStackTrace();
+                    return null;
                 });
                 return;
             } catch (Exception e) {
@@ -84,14 +68,19 @@ public class ClientHistoryHandler implements HistoryHandler {
     private void loadFromMongo(Consumer<History> consumer, UUID uniqueId) {
         long startTime = System.currentTimeMillis();
 
+        System.out.println("Loading from mongodb");
+
         this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).subscribe(clientHistory -> {
+            System.out.println("Subscribed!");
             if (clientHistory != null) {
+                System.out.println("Not null!");
                 this.history.putAsync(uniqueId, clientHistory);
                 consumer.accept(clientHistory);
                 System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
 
                 this.history.putAsync(uniqueId, clientHistory);
             } else {
+                System.out.println("Is null...");
                 consumer.accept(null);
             }
         });
@@ -100,7 +89,6 @@ public class ClientHistoryHandler implements HistoryHandler {
     @Override
     public void saveHistory(History history) {
         this.history.putAsync(history.getId(), (ClientHistory) history);
-        this.clientAPI.getProtocolHandler().sendPacket(new HistoryUpdatePacket((ClientHistory) history));
         this.clientAPI.getMongoHandler().getHistoryCollection().saveHistory((ClientHistory) history).subscribe();
     }
 

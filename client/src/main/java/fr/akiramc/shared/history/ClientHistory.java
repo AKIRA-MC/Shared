@@ -9,10 +9,7 @@ import fr.akiramc.shared.history.profile.ClientHistoryProfile;
 import fr.akiramc.shared.history.profile.HistoryProfile;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.util.ObjectDataHelper;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.SneakyThrows;
+import lombok.*;
 
 import java.io.IOException;
 import java.util.*;
@@ -20,6 +17,7 @@ import java.util.*;
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 public class ClientHistory implements History, DataSerializable {
 
     @Expose

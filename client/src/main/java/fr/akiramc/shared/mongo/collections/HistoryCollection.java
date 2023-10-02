@@ -3,6 +3,7 @@ package fr.akiramc.shared.mongo.collections;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.result.UpdateResult;
 import fr.akiramc.shared.history.ClientHistory;
+import fr.akiramc.shared.history.list.ClientUHCHistory;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
 import org.bson.Document;
@@ -16,8 +17,8 @@ public class HistoryCollection extends MongoCollection {
         super("history", mongoHandler);
     }
 
-    public Mono<ClientHistory> loadHistory(UUID uuid) {
-        return findOne(ClientHistory.class, Filters.eq("_id", uuid.toString()));
+    public Mono<ClientUHCHistory> loadHistory(UUID uuid) {
+        return findOne(ClientUHCHistory.class, Filters.eq("_id", uuid.toString()));
     }
 
     public Mono<UpdateResult> saveHistory(ClientHistory clientHistory) {

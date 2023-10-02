@@ -8,6 +8,7 @@ import fr.akiramc.shared.history.ClientHistory;
 import fr.akiramc.shared.history.HistoryGameMode;
 import fr.akiramc.shared.history.defaults.UHCHistory;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
@@ -15,6 +16,7 @@ import java.util.*;
 
 @Getter
 @Setter
+@NoArgsConstructor
 public class ClientUHCHistory extends ClientHistory implements UHCHistory, DataSerializable {
 
     @Expose

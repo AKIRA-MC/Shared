@@ -23,7 +23,7 @@ public class ClientTwoFactorHandler implements TwoFactorHandler {
     }
 
     @Override
-    public boolean tryAuthentification(UUID uuid, int code) {
+    public boolean tryAuthentification(String ip, UUID uuid, int code) {
         if (code < 0) {
             return false;
         }
@@ -34,7 +34,7 @@ public class ClientTwoFactorHandler implements TwoFactorHandler {
             return false;
         }
 
-        profile.getTwoFactor().setAllowedIp(profile.getCurrentIp());
+        profile.getTwoFactor().setAllowedIp(HashUtils.hash(ip));
         clientAPI.getProfileHandler().saveProfile(profile);
         return true;
     }
