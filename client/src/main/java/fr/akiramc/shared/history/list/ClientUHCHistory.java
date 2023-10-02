@@ -7,6 +7,7 @@ import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistory;
 import fr.akiramc.shared.history.HistoryGameMode;
 import fr.akiramc.shared.history.defaults.UHCHistory;
+import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -20,7 +21,7 @@ import java.util.*;
 public class ClientUHCHistory extends ClientHistory implements UHCHistory, DataSerializable {
 
     @Expose
-    private String gameName = "UHC";
+    private String gameName;
 
     @Expose
     private UUID hostId;
@@ -39,6 +40,7 @@ public class ClientUHCHistory extends ClientHistory implements UHCHistory, DataS
 
         output.writeLong(hostId.getMostSignificantBits());
         output.writeLong(hostId.getLeastSignificantBits());
+        ObjectDataHelper.writeString(output, gameName);
 
         output.writeInt(coHosts.size());
         for (UUID coHost : coHosts) {
@@ -52,6 +54,7 @@ public class ClientUHCHistory extends ClientHistory implements UHCHistory, DataS
         super.readData(input);
 
         hostId = new UUID(input.readLong(), input.readLong());
+        gameName = ObjectDataHelper.readString(input);
 
         coHosts.clear();
         int coHostsSize = input.readInt();

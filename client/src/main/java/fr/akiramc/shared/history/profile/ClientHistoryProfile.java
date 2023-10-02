@@ -7,6 +7,7 @@ import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.profile.HistoryProfile;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
@@ -15,6 +16,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @AllArgsConstructor
+@NoArgsConstructor
 public class ClientHistoryProfile implements HistoryProfile, DataSerializable {
 
     @Expose
