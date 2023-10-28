@@ -16,6 +16,7 @@ import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ClientProtocolHandler;
 import fr.akiramc.shared.protocol.impl.FriendListMenuPacket;
+import fr.akiramc.shared.protocol.impl.GrantListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GuildMenuPacket;
 import fr.akiramc.shared.protocol.impl.IgnoreListMenuPacket;
 import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
@@ -101,6 +102,7 @@ public class ClientAPI implements API.Implementation {
 
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
+        protocolHandler.registerAdapter(GrantListMenuPacket.class, null);
         protocolHandler.registerAdapter(IgnoreListMenuPacket.class, null);
         protocolHandler.registerAdapter(GuildMenuPacket.class, null);
         protocolHandler.registerAdapter(AddPlayerGameQueuePacket.class, null);
