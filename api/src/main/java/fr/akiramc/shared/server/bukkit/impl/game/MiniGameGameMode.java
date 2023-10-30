@@ -3,6 +3,7 @@ package fr.akiramc.shared.server.bukkit.impl.game;
 public enum MiniGameGameMode {
     CTF("Capture the Flag", "CTF"),
     GLADIATOR("Gladiator", "Gladiator"),
+    JUMP_FORCE("Jump Force", "JumpForce"),
     UNKNOWN("Unknown", "Unknown");
 
     private final String customName;
