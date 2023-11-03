@@ -1,5 +1,6 @@
 package fr.akiramc.shared.profile;
 
+import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
@@ -27,11 +28,12 @@ public class ClientProfileHandler implements ProfileHandler {
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        this.playersCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.PROFILES_MAP);
-        this.nameToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.NAME_TO_UUID_MAP);
-        this.uuidToNameCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.UUID_TO_NAME_MAP);
-        this.discordToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
-        this.discordCodeToUUIDCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
+        HazelcastInstance hazelcastInstance = clientAPI.getHazelcastHandler().getHzcInstance();
+        this.playersCache = hazelcastInstance.getMap(HazelcastHandler.PROFILES_MAP);
+        this.nameToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.NAME_TO_UUID_MAP);
+        this.uuidToNameCache = hazelcastInstance.getMap(HazelcastHandler.UUID_TO_NAME_MAP);
+        this.discordToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
+        this.discordCodeToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
     }
 
     @Override
@@ -95,7 +97,7 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public void saveProfile(Profile profile) {
         ClientProfile clientProfile = (ClientProfile) profile;
-        this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
+        clientAPI.getExecutorService().execute(() -> this.playersCache.put(profile.getUniqueId(), clientProfile));
 
         clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
 
@@ -160,6 +162,8 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public boolean hasProfile(UUID uniqueId) {
+        this.loadProfile(uniqueId);
+
         return this.uuidToNameCache.containsKey(uniqueId);
     }
 

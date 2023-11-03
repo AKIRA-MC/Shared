@@ -15,6 +15,7 @@ import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
+import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
@@ -71,6 +72,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     @Expose
     private ClientProfileHistory history = new ClientProfileHistory();
+
+    @Expose
+    private ClientProfileInventory inventory = new ClientProfileInventory();
 
     @Expose
     private long lastSeen = -1L;
@@ -180,6 +184,7 @@ public class ClientProfile implements Profile, DataSerializable {
         twoFactor.writeData(output);
         blacklists.writeData(output);
         history.writeData(output);
+        inventory.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -214,6 +219,7 @@ public class ClientProfile implements Profile, DataSerializable {
         twoFactor.readData(input);
         blacklists.readData(input);
         history.readData(input);
+        inventory.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
@@ -244,6 +250,10 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (twoFactor == null) {
             twoFactor = new ClientProfile2fa();
+        }
+
+        if (inventory == null) {
+            inventory = new ClientProfileInventory();
         }
     }
 
