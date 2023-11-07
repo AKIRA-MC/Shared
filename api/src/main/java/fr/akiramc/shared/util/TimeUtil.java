@@ -244,6 +244,22 @@ public class TimeUtil {
         return toReturn;
     }
 
+    public static String compactedDurationEnglish(long duration) {
+        if (duration == -2) return "unknown";
+        if (duration == -1) return "perm";
+
+        long seconds = duration / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        long days = hours / 24;
+        String toReturn = (days > 0 ? (days + "d ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+
+        // Remove last space
+        if (toReturn.length() > 0) toReturn = toReturn.substring(0, toReturn.length() - 1);
+
+        return toReturn;
+    }
+
     public static String formattedDuration(long duration) {
         if (duration == -2) return "Indéterminé";
         if (duration == -1) return "Permanent";
