@@ -62,7 +62,7 @@ public class ServerUpdaterThread extends Thread {
                 }
             }
             try {
-                Thread.sleep(1000L);
+                sleep(500L);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

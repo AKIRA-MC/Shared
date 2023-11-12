@@ -19,5 +19,6 @@ public class ProfileUpdateListener implements PacketListener {
         if (profileHandler.getOnlineProfilesMap().containsKey(clientProfile.getUniqueId())) {
             profileHandler.getOnlineProfilesMap().put(clientProfile.getUniqueId(), clientProfile);
         }
+        profileHandler.getPlayersCache().put(clientProfile.getUniqueId(), clientProfile);
     }
 }

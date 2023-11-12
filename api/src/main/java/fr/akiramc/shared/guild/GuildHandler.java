@@ -13,6 +13,8 @@ public interface GuildHandler {
 
     void loadGuild(UUID id, Consumer<Guild> consumer);
 
+    Guild loadGuildSync(UUID id);
+
     void loadGuildFromPlayer(UUID player, Consumer<Guild> consumer);
 
     void saveGuild(Guild guild);
