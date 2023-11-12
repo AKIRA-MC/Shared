@@ -97,13 +97,15 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public void saveProfile(Profile profile) {
         ClientProfile clientProfile = (ClientProfile) profile;
-        clientAPI.getExecutorService().execute(() -> this.playersCache.put(profile.getUniqueId(), clientProfile));
-
-        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
+        long ms = System.currentTimeMillis();
+        this.playersCache.putAsync(profile.getUniqueId(), clientProfile).thenAccept(aVoid ->
+                System.out.println("Saved profile " + clientProfile.getName() + " to HazelCast in " + (System.currentTimeMillis() - ms) + "ms"));
 
         if (!clientAPI.getServerHandler().isPlayerOnline(profile.getUniqueId())) {
             clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
         }
+
+        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
     }
 
     @Override
