@@ -24,6 +24,7 @@ import fr.akiramc.shared.protocol.packets.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.packets.link.ProfileLinkPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import fr.akiramc.shared.rank.ClientRankHandler;
+import fr.akiramc.shared.report.ClientReportHandler;
 import fr.akiramc.shared.server.ClientServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.ClientQueueHandler;
 import fr.akiramc.shared.server.protocol.network.NetworkUpdateListener;
@@ -63,6 +64,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientStatisticsHandler statisticsHandler;
     private final ClientQueueHandler queueHandler;
     private final ClientTwoFactorHandler twoFactorHandler;
+    private final ClientReportHandler reportHandler;
 
     private final ListeningScheduledExecutorService executorService;
 
@@ -88,6 +90,7 @@ public class ClientAPI implements API.Implementation {
         this.statisticsHandler = new ClientStatisticsHandler(this);
         this.queueHandler = new ClientQueueHandler(this);
         this.twoFactorHandler = new ClientTwoFactorHandler(this);
+        this.reportHandler = new ClientReportHandler(this);
 
         this.registerPackets();
     }
