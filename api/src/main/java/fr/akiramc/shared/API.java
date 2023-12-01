@@ -9,6 +9,7 @@ import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.punishment.PunishmentHandler;
 import fr.akiramc.shared.rank.RankHandler;
+import fr.akiramc.shared.report.ReportHandler;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.QueueHandler;
 import fr.akiramc.shared.statistics.StatisticsHandler;
@@ -78,6 +79,10 @@ public class API {
         return implementation.getTwoFactorHandler();
     }
 
+    public static ReportHandler getReportHandler() {
+        return implementation.getReportHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
@@ -104,5 +109,7 @@ public class API {
         QueueHandler getQueueHandler();
 
         TwoFactorHandler getTwoFactorHandler();
+
+        ReportHandler getReportHandler();
     }
 }
