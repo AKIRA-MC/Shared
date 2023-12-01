@@ -15,6 +15,8 @@ import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
 import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.akiramc.shared.server.bukkit.impl.practice.ClientPracticeServerData;
+import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
@@ -132,6 +134,12 @@ public class ClientServerHandler implements ServerHandler {
     public GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
                                                long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState) {
         return new ClientGameServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, gameMode, gameState);
+    }
+
+    @Override
+    public PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                               long firstUpdate, BukkitServerType bukkitServerType) {
+        return new ClientPracticeServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
     }
 
     @Override
