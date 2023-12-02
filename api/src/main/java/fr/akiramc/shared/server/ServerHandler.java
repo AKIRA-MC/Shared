@@ -5,6 +5,7 @@ import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
@@ -56,7 +57,7 @@ public interface ServerHandler {
     UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
                                       long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
                                       String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
-                                      int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players);
+                                      int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players, Map<UUID, UHCBlacklist> blacklists);
 
     GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate,
                                         BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState);

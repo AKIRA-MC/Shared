@@ -3,6 +3,7 @@ package fr.akiramc.shared.server.bukkit.impl.uhc;
 import fr.akiramc.shared.server.bukkit.BukkitServerData;
 
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 public interface UHCServerData extends BukkitServerData {
@@ -33,4 +34,6 @@ public interface UHCServerData extends BukkitServerData {
     List<String> getScenarios();
 
     List<UUID> getPlayers();
+
+    Map<UUID, UHCBlacklist> getBlacklist();
 }
