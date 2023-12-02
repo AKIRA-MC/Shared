@@ -5,6 +5,7 @@ import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
 import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
@@ -44,6 +45,9 @@ public interface ServerHandler {
     void sendPlayer(UUID uuid, String serverId);
 
     String getServerId(int port);
+
+    PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
+                                                long firstUpdate, BukkitServerType bukkitServerType);
 
     ServerUpdater getServerUpdater();
 
