@@ -15,10 +15,7 @@ import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
 import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
+import fr.akiramc.shared.server.bukkit.impl.uhc.*;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
 import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
@@ -123,9 +120,10 @@ public class ClientServerHandler implements ServerHandler {
     public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
                                              long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
                                              String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
-                                             int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players) {
+                                             int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players,
+                                             Map<UUID, UHCBlacklist> blacklists) {
         return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
-                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist, scenarios, players);
+                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist, scenarios, players, Collections.unmodifiableMap((Map<? extends UUID, ? extends ClientUHCBlacklist>) blacklists));
     }
 
     @Override
