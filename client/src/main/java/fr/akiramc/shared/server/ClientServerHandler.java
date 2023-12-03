@@ -128,8 +128,12 @@ public class ClientServerHandler implements ServerHandler {
                                              String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
                                              int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players,
                                              Map<UUID, UHCBlacklist> blacklists) {
+        Map<UUID, ClientUHCBlacklist> blacklistsMap = new HashMap<>();
+        blacklists.forEach((uuid, uhcBlacklist) -> blacklistsMap.put(uuid, (ClientUHCBlacklist) uhcBlacklist));
+
         return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
-                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist, scenarios, players, Collections.unmodifiableMap((Map<? extends UUID, ? extends ClientUHCBlacklist>) blacklists));
+                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist, scenarios,
+                players, blacklistsMap);
     }
 
     @Override
@@ -140,7 +144,7 @@ public class ClientServerHandler implements ServerHandler {
 
     @Override
     public PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
-                                               long firstUpdate, BukkitServerType bukkitServerType) {
+                                                       long firstUpdate, BukkitServerType bukkitServerType) {
         return new ClientPracticeServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
     }
 

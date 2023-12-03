@@ -2,6 +2,7 @@ package fr.akiramc.shared.server.bukkit.impl.uhc;
 
 import fr.akiramc.shared.server.bukkit.BukkitServerData;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -29,11 +30,11 @@ public interface UHCServerData extends BukkitServerData {
 
     boolean isWhitelisted();
 
-    List<String> getWhitelist();
+    Collection<String> getWhitelist();
 
-    List<String> getScenarios();
+    Collection<String> getScenarios();
 
-    List<UUID> getPlayers();
+    Collection<UUID> getPlayers();
 
     Map<UUID, UHCBlacklist> getBlacklist();
 }
