@@ -6,9 +6,7 @@ import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.ClientBukkitServerData;
 import lombok.Getter;
 
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 public class ClientUHCServerData extends ClientBukkitServerData implements UHCServerData {
@@ -77,5 +75,25 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
         this.scenarios = scenarios;
         this.players = players;
         this.blacklist = blacklist;
+    }
+
+    @Override
+    public Collection<UUID> getPlayers() {
+        return Collections.unmodifiableCollection(players);
+    }
+
+    @Override
+    public Collection<String> getWhitelist() {
+        return Collections.unmodifiableCollection(whitelist);
+    }
+
+    @Override
+    public Collection<String> getScenarios() {
+        return Collections.unmodifiableCollection(scenarios);
+    }
+
+    @Override
+    public Map<UUID, UHCBlacklist> getBlacklist() {
+        return Collections.unmodifiableMap(blacklist);
     }
 }
