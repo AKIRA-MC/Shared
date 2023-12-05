@@ -71,8 +71,6 @@ public class ClientAPI implements API.Implementation {
     public ClientAPI(Logger logger) {
         instance = this;
 
-        new ClientJJKStatisticData();
-
         this.logger = logger;
         this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
 
