@@ -1,24 +1,14 @@
 package fr.akiramc.shared.history.defaults;
 
 import fr.akiramc.shared.history.History;
+import fr.akiramc.shared.history.profile.defaults.UHCHistoryProfile;
 
 import java.util.Collection;
-import java.util.UUID;
 
 public interface UHCHistory extends History {
+    Collection<UHCHistoryProfile> getProfiles();
 
-    String getGameName();
+    void addProfile(UHCHistoryProfile profile);
 
-    void setGameName(String gameName);
-
-    UUID getHostId();
-
-    void setHostId(UUID hostId);
-
-    Collection<UUID> getCoHosts();
-
-    void addCoHost(UUID coHost);
-
-    void removeCoHost(UUID coHost);
-
+    void removeProfile(UHCHistoryProfile profile);
 }
