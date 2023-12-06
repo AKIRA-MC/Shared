@@ -3,24 +3,13 @@ package fr.akiramc.shared.history.profile.defaults;
 import fr.akiramc.shared.history.profile.HistoryProfile;
 
 public interface UHCHistoryProfile extends HistoryProfile {
-    int getKills();
 
-    void setKills(int kills);
+    int getGoldenAppleEaten();
 
-    int getAssists();
+    void setGoldenAppleEaten(int goldenAppleEaten);
 
-    void setAssists(int assists);
+    int getArrowShot();
 
-    long getDeathTime();
-
-    void setDeathTime(long deathTime);
-
-    int getMinedDiamonds();
-
-    void setMinedDiamonds(int minedDiamonds);
-
-    int getMinedGold();
-
-    void setMinedGold(int minedGold);
+    void setArrowShot(int arrowShot);
 
 }

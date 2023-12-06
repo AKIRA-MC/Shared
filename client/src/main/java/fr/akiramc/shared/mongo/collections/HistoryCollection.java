@@ -2,8 +2,8 @@ package fr.akiramc.shared.mongo.collections;
 
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.result.UpdateResult;
-import fr.akiramc.shared.history.ClientHistory;
-import fr.akiramc.shared.history.list.ClientUHCHistory;
+import com.mongodb.reactivestreams.client.FindPublisher;
+import fr.akiramc.shared.history.data.ClientHistoryData;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
 import org.bson.Document;
@@ -17,12 +17,13 @@ public class HistoryCollection extends MongoCollection {
         super("history", mongoHandler);
     }
 
-    public Mono<ClientUHCHistory> loadHistory(UUID uuid) {
-        return findOne(ClientUHCHistory.class, Filters.eq("_id", uuid.toString()));
+    public Mono<ClientHistoryData<?>> loadHistory(UUID id) {
+        FindPublisher<Document> req = collection.find(Filters.eq("_id", id.toString()));
+        return Mono.from(req.first()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), ClientHistoryData.class));
     }
 
-    public Mono<UpdateResult> saveHistory(ClientHistory clientHistory) {
-        return replace(Filters.eq("_id", clientHistory.getId().toString()), clientHistory, true);
+    public Mono<UpdateResult> saveHistory(ClientHistoryData<?> historyData) {
+        return replace(Filters.eq("_id", historyData.getId().toString()), historyData, true);
     }
 
     public Mono<Document> deleteHistory(UUID id) {
