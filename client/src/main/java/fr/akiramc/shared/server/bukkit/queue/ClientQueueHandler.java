@@ -20,7 +20,7 @@ public class ClientQueueHandler implements QueueHandler {
 
     @Override
     public List<ServerQueue> getQueues() {
-        return this.queueMap.values().stream().toList();
+        return new ArrayList<>(this.queueMap.values());
     }
 
     @Override
