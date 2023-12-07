@@ -2,7 +2,6 @@ package fr.akiramc.shared.mongo.collections;
 
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.result.UpdateResult;
-import com.mongodb.reactivestreams.client.FindPublisher;
 import fr.akiramc.shared.history.data.ClientHistoryData;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
@@ -17,9 +16,8 @@ public class HistoryCollection extends MongoCollection {
         super("history", mongoHandler);
     }
 
-    public Mono<ClientHistoryData<?>> loadHistory(UUID id) {
-        FindPublisher<Document> req = collection.find(Filters.eq("_id", id.toString()));
-        return Mono.from(req.first()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), ClientHistoryData.class));
+    public Mono<ClientHistoryData> loadHistory(UUID id) {
+        return findOne(ClientHistoryData.class, Filters.eq("_id", id.toString()));
     }
 
     public Mono<UpdateResult> saveHistory(ClientHistoryData<?> historyData) {
