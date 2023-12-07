@@ -1,6 +1,7 @@
 package fr.akiramc.shared.history;
 
-import fr.akiramc.shared.history.impl.ClientUHCHistory;
+import fr.akiramc.shared.history.impl.ClientHistoryJJK;
+import fr.akiramc.shared.history.impl.ClientHistoryJumpForce;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -8,7 +9,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum HistoryType {
 
-    UHC(ClientUHCHistory.class)
+    JJK(ClientHistoryJJK.class),
+    JUMP_FORCE(ClientHistoryJumpForce.class),
 
     ;
 
