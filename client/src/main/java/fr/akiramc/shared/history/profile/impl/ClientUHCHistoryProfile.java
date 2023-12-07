@@ -24,7 +24,6 @@ import java.util.UUID;
 public class ClientUHCHistoryProfile extends ClientHistoryProfile implements HistoryUHCProfile, DataSerializable {
 
     @Expose
-    @SerializedName("_id")
     private UUID uniqueId;
 
     @Expose
