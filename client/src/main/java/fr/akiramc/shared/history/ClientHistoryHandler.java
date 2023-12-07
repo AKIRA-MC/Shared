@@ -69,7 +69,7 @@ public class ClientHistoryHandler implements HistoryHandler {
 
         System.out.println("Loading from mongodb");
 
-        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).subscribe(clientHistory -> {
+        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace).subscribe(clientHistory -> {
             System.out.println("Subscribed!");
             if (clientHistory != null) {
                 System.out.println("Not null!");
