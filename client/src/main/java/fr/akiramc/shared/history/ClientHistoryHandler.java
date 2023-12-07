@@ -46,9 +46,9 @@ public class ClientHistoryHandler implements HistoryHandler {
         if (this.historyCache.containsKey(uniqueId)) {
             try {
                 System.out.println("Attempting hazelcast!");
-                this.historyCache.getAsync(uniqueId).thenAccept(clientHistory -> {
-                    consumer.accept(clientHistory);
-                    System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
+                this.historyCache.getAsync(uniqueId).thenAccept(clientHistoryData -> {
+                    consumer.accept(clientHistoryData);
+                    System.out.println("Loaded history " + clientHistoryData.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
                 }).exceptionally(throwable -> {
                     throwable.printStackTrace();
                     return null;
@@ -73,10 +73,8 @@ public class ClientHistoryHandler implements HistoryHandler {
             System.out.println("Subscribed!");
             if (clientHistory != null) {
                 System.out.println("Not null!");
-                this.historyCache.putAsync(uniqueId, clientHistory);
                 consumer.accept(clientHistory);
                 System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
-
                 this.historyCache.putAsync(uniqueId, clientHistory);
             } else {
                 System.out.println("Is null...");
