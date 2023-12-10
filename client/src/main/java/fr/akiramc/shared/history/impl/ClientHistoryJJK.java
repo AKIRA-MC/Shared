@@ -8,6 +8,7 @@ import fr.akiramc.shared.history.defaults.HistoryJJK;
 import fr.akiramc.shared.history.profile.defaults.HistoryJJKProfile;
 import fr.akiramc.shared.history.profile.impl.ClientHistoryJJKProfile;
 import fr.akiramc.shared.history.profile.impl.ClientUHCHistoryProfile;
+import fr.akiramc.shared.history.win.impl.ClientHistoryJJKWinData;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -25,6 +26,9 @@ public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, Da
     @Expose
     private final Map<UUID, ClientHistoryJJKProfile> profiles = new HashMap<>();
 
+    @Expose
+    private final ClientHistoryJJKWinData winData = new ClientHistoryJJKWinData();
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         super.writeData(output);
@@ -33,6 +37,8 @@ public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, Da
         for (ClientUHCHistoryProfile profile : profiles.values()) {
             profile.writeData(output);
         }
+
+        winData.writeData(output);
     }
 
     @Override
@@ -46,6 +52,8 @@ public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, Da
             profile.readData(input);
             profiles.put(profile.getUniqueId(), profile);
         }
+
+        winData.readData(input);
     }
 
     @Override
@@ -56,6 +64,11 @@ public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, Da
     @Override
     public void removeProfile(HistoryJJKProfile profile) {
         profiles.remove(profile.getUniqueId());
+    }
+
+    @Override
+    public HistoryJJKProfile createJJKProfile(UUID uniqueId) {
+        return new ClientHistoryJJKProfile(uniqueId);
     }
 
     @Override

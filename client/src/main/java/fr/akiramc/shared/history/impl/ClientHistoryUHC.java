@@ -6,6 +6,7 @@ import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistory;
 import fr.akiramc.shared.history.defaults.HistoryUHC;
+import fr.akiramc.shared.history.win.ClientHistoryWinData;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -39,6 +40,9 @@ public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataS
         output.writeLong(hostUniqueId.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, gameName);
+
+        output.writeLong(startTime);
+        output.writeLong(endTime);
     }
 
     @Override
@@ -46,6 +50,9 @@ public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataS
         hostUniqueId = new UUID(input.readLong(), input.readLong());
 
         gameName = ObjectDataHelper.readString(input);
+
+        startTime = input.readLong();
+        endTime = input.readLong();
     }
 
     @Override

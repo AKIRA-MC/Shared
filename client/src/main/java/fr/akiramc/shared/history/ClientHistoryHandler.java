@@ -6,6 +6,10 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.history.data.ClientHistoryData;
 import fr.akiramc.shared.history.data.HistoryData;
+import fr.akiramc.shared.history.defaults.HistoryJJK;
+import fr.akiramc.shared.history.defaults.HistoryJumpForce;
+import fr.akiramc.shared.history.impl.ClientHistoryJJK;
+import fr.akiramc.shared.history.impl.ClientHistoryJumpForce;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -87,5 +91,15 @@ public class ClientHistoryHandler implements HistoryHandler {
     public void saveHistory(HistoryData<?> historyData) {
         this.historyCache.putAsync(historyData.getId(), (ClientHistoryData<?>) historyData);
         this.clientAPI.getMongoHandler().getHistoryCollection().saveHistory((ClientHistoryData<?>) historyData).subscribe();
+    }
+
+    @Override
+    public HistoryData<HistoryJJK> createJJKHistory() {
+        return new ClientHistoryData(UUID.randomUUID(), HistoryType.JJK, new ClientHistoryJJK(), System.currentTimeMillis());
+    }
+
+    @Override
+    public HistoryData<HistoryJumpForce> createJumpForceHistory() {
+        return new ClientHistoryData(UUID.randomUUID(), HistoryType.JUMP_FORCE, new ClientHistoryJumpForce(), System.currentTimeMillis());
     }
 }
