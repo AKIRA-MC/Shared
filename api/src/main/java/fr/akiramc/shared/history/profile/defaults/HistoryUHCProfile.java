@@ -1,7 +1,6 @@
 package fr.akiramc.shared.history.profile.defaults;
 
 import fr.akiramc.shared.history.profile.HistoryProfile;
-import fr.akiramc.shared.history.profile.defaults.data.ProfileDeathData;
 
 public interface HistoryUHCProfile extends HistoryProfile {
     int getGoldenAppleEaten();
@@ -28,5 +27,15 @@ public interface HistoryUHCProfile extends HistoryProfile {
 
     void setKills(int kills);
 
-    ProfileDeathData getDeathData();
+    int getAssists();
+
+    void setAssists(int assists);
+
+    int getMinedDiamonds();
+
+    void setMinedDiamonds(int minedDiamonds);
+
+    int getMinedGold();
+
+    void setMinedGold(int minedGold);
 }

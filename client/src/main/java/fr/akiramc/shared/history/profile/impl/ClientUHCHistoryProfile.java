@@ -1,14 +1,11 @@
 package fr.akiramc.shared.history.profile.impl;
 
 import com.google.gson.annotations.Expose;
-import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.profile.ClientHistoryProfile;
 import fr.akiramc.shared.history.profile.defaults.HistoryUHCProfile;
-import fr.akiramc.shared.history.profile.impl.data.ClientProfileDeathData;
-import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,7 +42,13 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
     private int kills = 0;
 
     @Expose
-    private final ClientProfileDeathData deathData = new ClientProfileDeathData();
+    private int assists = 0;
+
+    @Expose
+    private int minedDiamonds = 0;
+
+    @Expose
+    private int minedGold = 0;
 
     public ClientUHCHistoryProfile(UUID uniqueId) {
         this.uniqueId = uniqueId;
@@ -62,8 +65,9 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
         output.writeDouble(damageTaken);
         output.writeDouble(damageDealt);
         output.writeInt(kills);
-
-        deathData.writeData(output);
+        output.writeInt(assists);
+        output.writeInt(minedDiamonds);
+        output.writeInt(minedGold);
     }
 
     @Override
@@ -76,7 +80,8 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
         damageTaken = input.readDouble();
         damageDealt = input.readDouble();
         kills = input.readInt();
-
-        deathData.readData(input);
+        assists = input.readInt();
+        minedDiamonds = input.readInt();
+        minedGold = input.readInt();
     }
 }
