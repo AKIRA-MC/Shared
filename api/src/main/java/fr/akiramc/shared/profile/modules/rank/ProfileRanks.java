@@ -20,4 +20,6 @@ public interface ProfileRanks {
     boolean isModerator();
 
     boolean hasUnlimitedHosts();
+
+    String getColor();
 }
