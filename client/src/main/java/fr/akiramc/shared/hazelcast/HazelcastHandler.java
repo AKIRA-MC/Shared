@@ -28,6 +28,7 @@ public class HazelcastHandler {
 
     public static final String STATISTICS_MAP = "statistics";
 
+    public static final String PRACTICE_PROFILES = "practice_profiles";
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
@@ -63,9 +64,19 @@ public class HazelcastHandler {
     }
 
     private void setupNearCache(ClientConfig config) {
-        // value must be removed 24 hours if not accessed
         config.addNearCacheConfig(new NearCacheConfig()
                 .setName(PROFILES_MAP)
+                .setInvalidateOnChange(true)
+                .setInMemoryFormat(InMemoryFormat.OBJECT)
+                .setTimeToLiveSeconds(24 * 60 * 60)
+                .setEvictionConfig(new EvictionConfig()
+                        .setEvictionPolicy(EvictionPolicy.LRU)
+                        .setMaxSizePolicy(MaxSizePolicy.ENTRY_COUNT)
+                        .setSize(10000)
+                ).setLocalUpdatePolicy(NearCacheConfig.LocalUpdatePolicy.INVALIDATE));
+
+        config.addNearCacheConfig(new NearCacheConfig()
+                .setName(PRACTICE_PROFILES)
                 .setInvalidateOnChange(true)
                 .setInMemoryFormat(InMemoryFormat.OBJECT)
                 .setTimeToLiveSeconds(24 * 60 * 60)

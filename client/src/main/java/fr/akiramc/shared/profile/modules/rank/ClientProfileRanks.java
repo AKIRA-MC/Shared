@@ -107,6 +107,11 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
     }
 
     @Override
+    public String getColor() {
+        return this.getActiveGrant().getRank().getPrefix().substring(0, 2);
+    }
+
+    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeInt(grants.size());
         for (ClientProfileGrant grant : grants) {
