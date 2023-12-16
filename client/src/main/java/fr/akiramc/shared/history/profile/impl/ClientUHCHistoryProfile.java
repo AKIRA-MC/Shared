@@ -4,6 +4,10 @@ import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.history.data.ClientHistoryDeathData;
+import fr.akiramc.shared.history.data.ClientHistoryKillData;
+import fr.akiramc.shared.history.data.HistoryDeathData;
+import fr.akiramc.shared.history.data.HistoryKillData;
 import fr.akiramc.shared.history.profile.ClientHistoryProfile;
 import fr.akiramc.shared.history.profile.defaults.HistoryUHCProfile;
 import lombok.AllArgsConstructor;
@@ -12,6 +16,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -50,6 +57,12 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
     @Expose
     private int minedGold = 0;
 
+    @Expose
+    private final List<ClientHistoryKillData> killsData = new ArrayList<>();
+
+    @Expose
+    private ClientHistoryDeathData deathData = new ClientHistoryDeathData();
+
     public ClientUHCHistoryProfile(UUID uniqueId) {
         this.uniqueId = uniqueId;
     }
@@ -68,6 +81,15 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
         output.writeInt(assists);
         output.writeInt(minedDiamonds);
         output.writeInt(minedGold);
+
+        output.writeInt(killsData.size());
+        for (ClientHistoryKillData killData : killsData) {
+            killData.writeData(output);
+        }
+
+        if (deathData != null) {
+            deathData.writeData(output);
+        }
     }
 
     @Override
@@ -83,5 +105,37 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
         assists = input.readInt();
         minedDiamonds = input.readInt();
         minedGold = input.readInt();
+
+        killsData.clear();
+        int size = input.readInt();
+        for (int i = 0; i < size; i++) {
+            ClientHistoryKillData killData = new ClientHistoryKillData();
+            killData.readData(input);
+            killsData.add(killData);
+        }
+
+        deathData = new ClientHistoryDeathData();
+        deathData.readData(input);
+    }
+
+    @Override
+    public List<HistoryKillData> getKillData() {
+        return Collections.unmodifiableList(this.killsData);
+    }
+
+    @Override
+    public void addKillData(UUID uniqueId, long time) {
+        this.killsData.add(new ClientHistoryKillData(uniqueId, time));
+    }
+
+    @Override
+    public void setDeathData(UUID uniqueId, long time) {
+        this.deathData.setTime(time);
+        this.deathData.setUniqueId(uniqueId);
+    }
+
+    @Override
+    public boolean isDead() {
+        return deathData.getTime() != -1;
     }
 }
