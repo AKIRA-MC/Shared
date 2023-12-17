@@ -29,6 +29,7 @@ public class HazelcastHandler {
     public static final String STATISTICS_MAP = "statistics";
 
     public static final String PRACTICE_PROFILES = "practice_profiles";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
