@@ -6,7 +6,6 @@ import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistory;
-import fr.akiramc.shared.history.History;
 import fr.akiramc.shared.history.HistoryType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

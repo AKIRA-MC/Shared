@@ -20,7 +20,7 @@ public class ClientHistoryWinData implements HistoryWinData, DataSerializable {
 
     @Override
     public void addWinner(UUID winner) {
-        if(!winners.contains(winner)) {
+        if (!winners.contains(winner)) {
             winners.add(winner);
         }
     }
@@ -38,7 +38,7 @@ public class ClientHistoryWinData implements HistoryWinData, DataSerializable {
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeInt(winners.size());
-        for(UUID winner : winners) {
+        for (UUID winner : winners) {
             output.writeLong(winner.getMostSignificantBits());
             output.writeLong(winner.getLeastSignificantBits());
         }
@@ -47,7 +47,7 @@ public class ClientHistoryWinData implements HistoryWinData, DataSerializable {
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         int size = input.readInt();
-        for(int i = 0; i < size; i++) {
+        for (int i = 0; i < size; i++) {
             winners.add(new UUID(input.readLong(), input.readLong()));
         }
     }

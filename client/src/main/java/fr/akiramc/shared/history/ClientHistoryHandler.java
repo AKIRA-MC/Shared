@@ -49,18 +49,13 @@ public class ClientHistoryHandler implements HistoryHandler {
         long startTime = System.currentTimeMillis();
         if (this.historyCache.containsKey(uniqueId)) {
             try {
-                System.out.println("Attempting hazelcast!");
-                this.historyCache.getAsync(uniqueId).thenAccept(clientHistoryData -> {
-                    consumer.accept(clientHistoryData);
-                    System.out.println("Loaded history " + clientHistoryData.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by HazelCast)");
-                }).exceptionally(throwable -> {
+                this.historyCache.getAsync(uniqueId).thenAccept(consumer).exceptionally(throwable -> {
                     throwable.printStackTrace();
                     return null;
                 });
                 return;
             } catch (Exception e) {
                 e.printStackTrace();
-                System.out.println("Failed to load history from HazelCast, removing it and loading from MongoDB");
                 this.historyCache.removeAsync(uniqueId);
             }
         }
@@ -69,22 +64,15 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     private void loadFromMongo(Consumer<HistoryData<?>> consumer, UUID uniqueId) {
-        long startTime = System.currentTimeMillis();
-
-        System.out.println("Loading from mongodb");
-
-        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace).subscribe(clientHistory -> {
-            System.out.println("Subscribed!");
-            if (clientHistory != null) {
-                System.out.println("Not null!");
-                consumer.accept(clientHistory);
-                System.out.println("Loaded history " + clientHistory.getId().toString() + " in " + (System.currentTimeMillis() - startTime) + "ms (by Mongo)");
-                this.historyCache.putAsync(uniqueId, clientHistory);
-            } else {
-                System.out.println("Is null...");
-                consumer.accept(null);
-            }
-        });
+        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace)
+                .subscribe(clientHistory -> {
+                    if (clientHistory != null) {
+                        consumer.accept(clientHistory);
+                        this.historyCache.putAsync(uniqueId, clientHistory);
+                    } else {
+                        consumer.accept(null);
+                    }
+                });
     }
 
     @Override

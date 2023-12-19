@@ -15,8 +15,9 @@ public class ClientGameServerData extends ClientBukkitServerData implements Game
     @Expose
     private final MiniGameGameState gameState;
 
-
-    public ClientGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState) {
+    public ClientGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
+                                MiniGameGameState gameState) {
         super(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
 
         this.gameMode = gameMode;

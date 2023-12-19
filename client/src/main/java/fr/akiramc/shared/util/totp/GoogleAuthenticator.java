@@ -407,7 +407,6 @@ public final class GoogleAuthenticator implements IGoogleAuthenticator {
         return calculateCode(secretKey, 0);
     }
 
-
     public int getTotpPassword(String secret) {
         return getTotpPassword(secret, new Date().getTime());
     }
@@ -513,7 +512,9 @@ public final class GoogleAuthenticator implements IGoogleAuthenticator {
      * if none is found.
      */
     public ICredentialRepository getCredentialRepository() {
-        if (this.credentialRepositorySearched) return this.credentialRepository;
+        if (this.credentialRepositorySearched) {
+            return this.credentialRepository;
+        }
 
         this.credentialRepositorySearched = true;
 

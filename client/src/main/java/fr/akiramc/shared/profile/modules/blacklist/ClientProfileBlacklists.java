@@ -53,7 +53,7 @@ public class ClientProfileBlacklists implements ProfileBlacklists, DataSerializa
     }
 
     @Override
-    public Collection<ProfileBlacklist> getBlacklistedPlayers()  {
+    public Collection<ProfileBlacklist> getBlacklistedPlayers() {
         return Collections.unmodifiableList(blacklists);
     }
 }

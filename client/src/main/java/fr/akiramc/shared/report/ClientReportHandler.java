@@ -28,8 +28,9 @@ public class ClientReportHandler implements ReportHandler {
 
     @Override
     public void removeReport(Report report) {
-        if(reportsMap.containsKey(report.getUniqueId()))
+        if (reportsMap.containsKey(report.getUniqueId())) {
             reportsMap.removeAsync(report.getUniqueId());
+        }
     }
 
     @Override

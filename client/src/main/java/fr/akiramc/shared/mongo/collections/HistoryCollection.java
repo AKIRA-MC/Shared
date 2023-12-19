@@ -7,7 +7,6 @@ import com.mongodb.reactivestreams.client.FindPublisher;
 import fr.akiramc.shared.history.ClientHistory;
 import fr.akiramc.shared.history.HistoryType;
 import fr.akiramc.shared.history.data.ClientHistoryData;
-import fr.akiramc.shared.history.impl.ClientHistoryJJK;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
 import org.bson.Document;

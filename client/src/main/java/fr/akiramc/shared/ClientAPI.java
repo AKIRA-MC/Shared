@@ -36,7 +36,6 @@ import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdateListener;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
-import fr.akiramc.shared.statistics.defaults.list.ClientJJKStatisticData;
 import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
 import fr.akiramc.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;

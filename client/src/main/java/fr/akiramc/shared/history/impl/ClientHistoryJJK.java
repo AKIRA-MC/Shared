@@ -19,15 +19,14 @@ import java.util.*;
 @NoArgsConstructor
 public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, DataSerializable {
 
+    @Expose
+    private final Map<UUID, ClientHistoryJJKProfile> profiles = new HashMap<>();
+    @Expose
+    private final ClientHistoryJJKWinData winData = new ClientHistoryJJKWinData();
+
     public ClientHistoryJJK(UUID hostUniqueId, String gameName) {
         super(hostUniqueId, gameName, -1, -1);
     }
-
-    @Expose
-    private final Map<UUID, ClientHistoryJJKProfile> profiles = new HashMap<>();
-
-    @Expose
-    private final ClientHistoryJJKWinData winData = new ClientHistoryJJKWinData();
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {

@@ -17,10 +17,6 @@ import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.ClientPracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.ClientUHCServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
 import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
@@ -117,35 +113,42 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
-                                                 long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank) {
-        return new ClientLobbyServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, playersRank);
+    public LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+                                                 long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
+                                                 Map<UUID, String> playersRank) {
+        return new ClientLobbyServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
+                bukkitServerType, playersRank);
     }
 
     @Override
-    public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
-                                             long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode, UHCStatus status,
-                                             String hostName, UUID hostUniqueId, boolean spectator, int gameDuration, int timeUntilPvP, int timeUntilBorder,
-                                             int borderSize, boolean whitelisted, List<String> whitelist, List<String> scenarios, List<UUID> players,
+    public UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+                                             long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
+                                             UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
+                                             int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
+                                             List<String> whitelist, List<String> scenarios, List<UUID> players,
                                              Map<UUID, UHCBlacklist> blacklists) {
         Map<UUID, ClientUHCBlacklist> blacklistsMap = new HashMap<>();
         blacklists.forEach((uuid, uhcBlacklist) -> blacklistsMap.put(uuid, (ClientUHCBlacklist) uhcBlacklist));
 
-        return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, customName, gameMode,
-                status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize, whitelisted, whitelist, scenarios,
-                players, blacklistsMap);
+        return new ClientUHCServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
+                customName, gameMode, status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize,
+                whitelisted, whitelist, scenarios, players, blacklistsMap);
     }
 
     @Override
-    public GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
-                                               long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode, MiniGameGameState gameState) {
-        return new ClientGameServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType, gameMode, gameState);
+    public GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+                                               long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
+                                               MiniGameGameMode gameMode, MiniGameGameState gameState) {
+        return new ClientGameServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
+                gameMode, gameState);
     }
 
     @Override
-    public PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,
-                                                       long firstUpdate, BukkitServerType bukkitServerType) {
-        return new ClientPracticeServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
+    public PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers,
+                                                       int maxPlayers, long lastUpdate, long firstUpdate,
+                                                       BukkitServerType bukkitServerType) {
+        return new ClientPracticeServerData(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate,
+                firstUpdate, bukkitServerType);
     }
 
     @Override

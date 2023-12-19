@@ -4,9 +4,7 @@ public enum IPType {
     NORMAL("Normal"),
     DATA_CENTER("Data Center"),
     PUBLIC_PROXY("Public Proxy"),
-    TOR_RELAY("Tor Exit Relay"),
-    ;
-
+    TOR_RELAY("Tor Exit Relay");
 
     public String displayName;
 

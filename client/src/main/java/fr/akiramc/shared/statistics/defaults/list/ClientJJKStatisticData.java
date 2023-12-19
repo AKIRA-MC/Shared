@@ -44,6 +44,6 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
 
     @Override
     public String getName() {
-        return "JJK UHC";
+        return "Jujutsu Kaisen UHC";
     }
 }

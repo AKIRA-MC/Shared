@@ -2,7 +2,6 @@ package fr.akiramc.shared.statistics.defaults;
 
 import fr.akiramc.shared.statistics.StatisticData;
 
-import java.io.DataOutput;
 import java.util.Collection;
 
 public interface RoleStatisticData extends StatisticData {
@@ -26,12 +25,12 @@ public interface RoleStatisticData extends StatisticData {
             return campName;
         }
 
-        public String getRoleName() {
-            return roleName;
-        }
-
         public void setCampName(String campName) {
             this.campName = campName;
+        }
+
+        public String getRoleName() {
+            return roleName;
         }
 
         public void setRoleName(String roleName) {
