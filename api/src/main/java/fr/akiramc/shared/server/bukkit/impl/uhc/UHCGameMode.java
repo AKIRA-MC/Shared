@@ -1,7 +1,10 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
 public enum UHCGameMode {
-    JJK("JJK UHC", "Jujutsu Kaisen", "JJK");
+    JJK("JJK UHC", "Jujutsu Kaisen", "JJK"),
+    FT("FT UHC", "Fairy Tail", "FT"),
+
+    ;
 
     private final String quickName;
     private final String customName;
