@@ -10,7 +10,6 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
-
 public class TimeUtil {
     public static final long PERMANENT = -1;
     public static final SimpleDateFormat FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
@@ -31,9 +30,11 @@ public class TimeUtil {
         return FORMAT.format(new Date(value));
     }
 
-
     public static String getDuration(long input) {
-        if (input == -2) return "§cIndéterminé";
+        if (input == -2) {
+            return "§cIndéterminé";
+        }
+
         return input == PERMANENT ? "Permanent" : formatDuration(input);
     }
 
@@ -107,7 +108,9 @@ public class TimeUtil {
     }
 
     public static String niceTime(long duration, boolean milliseconds, boolean trail) {
-        return milliseconds && duration < TimeUnit.MINUTES.toMillis(1) ? (trail ? TRAILING : SECONDS).get().format((double) duration * 0.001) + 's' : DurationFormatUtils.formatDuration(duration, (duration >= TimeUnit.HOURS.toMillis(1) ? "HH:" : "") + "mm:ss");
+        return milliseconds && duration < TimeUnit.MINUTES.toMillis(1) ? (trail ? TRAILING : SECONDS).get()
+                .format((double) duration * 0.001) + 's' : DurationFormatUtils.formatDuration(duration,
+                (duration >= TimeUnit.HOURS.toMillis(1) ? "HH:" : "") + "mm:ss");
     }
 
     public static String formatSimplifiedDateDiff(long date) {
@@ -196,83 +199,112 @@ public class TimeUtil {
     }
 
     public static String getReallyNiceTime(long duration) {
-        if (duration == -2) return "Indéterminé";
-        if (duration == -1) return "Permanent";
+        if (duration == -2) {
+            return "Indéterminé";
+        } else if (duration == -1) {
+            return "Permanent";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        return (days > 0 ? (days + " jour(s) ") : "") + (hours % 24 > 0 ? (hours % 24 + " heure(s) ") : "") + (minutes % 60 > 0 ? (minutes % 60 + " minute(s) ") : "") + (seconds % 60 > 0 ? (seconds % 60 + " seconde(s)") : "");
+        return (days > 0 ? (days + " jour(s) ") : "") + (hours % 24 > 0 ? (hours % 24 + " heure(s) ") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + " minute(s) ") : "") + (seconds % 60 > 0 ? (seconds % 60 + " seconde(s)") : "");
     }
 
     public static String getReallyNiceTime2(long duration) {
-        if (duration == -2) return "Indéterminé";
-        if (duration == -1) return "Permanent";
+        if (duration == -2) {
+            return "Indéterminé";
+        } else if (duration == -1) {
+            return "Permanent";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+        return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
     }
 
     public static String getReallyNiceTimeNoSec(long duration) {
-        if (duration == -2) return "Indéterminé";
-        if (duration == -1) return "Permanent";
+        if (duration == -2) {
+            return "Indéterminé";
+        } else if (duration == -1) {
+            return "Permanent";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "");
+        return (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + "m ") : "");
     }
 
     public static String compactedDuration(long duration) {
-        if (duration == -2) return "Indéterminé";
-        if (duration == -1) return "Permanent";
+        if (duration == -2) {
+            return "Indéterminé";
+        } else if (duration == -1) {
+            return "Permanent";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        String toReturn = (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+        String toReturn = (days > 0 ? (days + "j ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
 
         // Remove last space
-        if (toReturn.length() > 0) toReturn = toReturn.substring(0, toReturn.length() - 1);
+        if (!toReturn.isEmpty()) {
+            toReturn = toReturn.substring(0, toReturn.length() - 1);
+        }
 
         return toReturn;
     }
 
     public static String compactedDurationEnglish(long duration) {
-        if (duration == -2) return "unknown";
-        if (duration == -1) return "perm";
+        if (duration == -2) {
+            return "unknown";
+        } else if (duration == -1) {
+            return "perm";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        String toReturn = (days > 0 ? (days + "d ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
+        String toReturn = (days > 0 ? (days + "d ") : "") + (hours % 24 > 0 ? (hours % 24 + "h ") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + "m ") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s ") : "");
 
         // Remove last space
-        if (toReturn.length() > 0) toReturn = toReturn.substring(0, toReturn.length() - 1);
+        if (!toReturn.isEmpty()) {
+            toReturn = toReturn.substring(0, toReturn.length() - 1);
+        }
 
         return toReturn;
     }
 
     public static String formattedDuration(long duration) {
-        if (duration == -2) return "Indéterminé";
-        if (duration == -1) return "Permanent";
+        if (duration == -2) {
+            return "Indéterminé";
+        } else if (duration == -1) {
+            return "Permanent";
+        }
 
         long seconds = duration / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
         long days = hours / 24;
-        return (days > 0 ? (days + "d") : "") + (hours % 24 > 0 ? (hours % 24 + "h") : "") + (minutes % 60 > 0 ? (minutes % 60 + "m") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s") : "");
+        return (days > 0 ? (days + "d") : "") + (hours % 24 > 0 ? (hours % 24 + "h") : "") +
+                (minutes % 60 > 0 ? (minutes % 60 + "m") : "") + (seconds % 60 > 0 ? (seconds % 60 + "s") : "");
     }
 
     public static String millisToSmallRoundedTime(long millis) {
         ++millis;
+
         long seconds = millis / 1000L;
         long minutes = seconds / 60L;
         long hours = minutes / 60L;

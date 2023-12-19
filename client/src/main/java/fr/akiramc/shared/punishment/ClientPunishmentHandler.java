@@ -62,7 +62,8 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         clientAPI.getMongoHandler().getPunishmentsCollection().savePunishment((ClientPunishment) punishment).subscribe();
 
         String playerName = clientAPI.getProfileHandler().getUsername(punishment.getPlayer());
-        String issuerName = punishment.getExecutor().getLeastSignificantBits() == 0L ? "Console" : clientAPI.getProfileHandler().getUsername(punishment.getExecutor());
+        String issuerName = punishment.getExecutor().getLeastSignificantBits() == 0L ? "Console" :
+                clientAPI.getProfileHandler().getUsername(punishment.getExecutor());
 
         // discord embed
         DiscordMessagePacket packet = new DiscordMessagePacket(
@@ -76,7 +77,8 @@ public class ClientPunishmentHandler implements PunishmentHandler {
                         new Field("Date", TimeUtil.formatDate(System.currentTimeMillis()), true),
                         new Field("Type", punishment.getType().getName(), true),
                         new Field("Raison", punishment.getReason(), true),
-                        new Field("Durée", punishment.getDuration() == -1L ? "∞" : TimeUtil.compactedDuration(punishment.getDuration()), true)
+                        new Field("Durée", punishment.getDuration() == -1L ? "∞" :
+                                TimeUtil.compactedDuration(punishment.getDuration()), true)
                 ),
                 Color.GREEN
         );
@@ -128,7 +130,8 @@ public class ClientPunishmentHandler implements PunishmentHandler {
             }
         }
 
-        return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid()).findFirst().orElse(null);
+        return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid())
+                .findFirst().orElse(null);
     }
 
     @Override

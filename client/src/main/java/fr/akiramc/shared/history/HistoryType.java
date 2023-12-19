@@ -10,9 +10,7 @@ import lombok.RequiredArgsConstructor;
 public enum HistoryType {
 
     JJK(ClientHistoryJJK.class),
-    JUMP_FORCE(ClientHistoryJumpForce.class),
-
-    ;
+    JUMP_FORCE(ClientHistoryJumpForce.class);
 
     private final Class<? extends ClientHistory> clientHistoryClass;
 

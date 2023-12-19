@@ -17,7 +17,8 @@ import java.util.UUID;
 public class ClientLobbyServerData extends ClientBukkitServerData implements LobbyServerData {
     private Map<UUID, String> stringPlayersRank;
 
-    public ClientLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank) {
+    public ClientLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+                                 long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, Map<UUID, String> playersRank) {
         super(id, name, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
 
         this.stringPlayersRank = playersRank;

@@ -23,7 +23,6 @@ public class NumberUtils {
         SUFFIXES.put(1_000_000_000_000_000_000L, "QN");
     }
 
-
     public static String coolFormat(long n) {
         return format(n);
     }

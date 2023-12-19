@@ -6,7 +6,6 @@ import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.data.ClientHistoryDeathData;
 import fr.akiramc.shared.history.data.ClientHistoryKillData;
-import fr.akiramc.shared.history.data.HistoryDeathData;
 import fr.akiramc.shared.history.data.HistoryKillData;
 import fr.akiramc.shared.history.profile.ClientHistoryProfile;
 import fr.akiramc.shared.history.profile.defaults.HistoryUHCProfile;
@@ -28,38 +27,27 @@ import java.util.UUID;
 public class ClientUHCHistoryProfile extends ClientHistoryProfile implements HistoryUHCProfile, DataSerializable {
 
     @Expose
+    private final List<ClientHistoryKillData> killsData = new ArrayList<>();
+    @Expose
     private UUID uniqueId;
-
     @Expose
     private int goldenAppleEaten = 0;
-
     @Expose
     private int arrowShot = 0;
-
     @Expose
     private int arrowHit = 0;
-
     @Expose
     private double damageTaken = 0D;
-
     @Expose
     private double damageDealt = 0D;
-
     @Expose
     private int kills = 0;
-
     @Expose
     private int assists = 0;
-
     @Expose
     private int minedDiamonds = 0;
-
     @Expose
     private int minedGold = 0;
-
-    @Expose
-    private final List<ClientHistoryKillData> killsData = new ArrayList<>();
-
     @Expose
     private ClientHistoryDeathData deathData = new ClientHistoryDeathData();
 

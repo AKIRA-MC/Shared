@@ -77,7 +77,7 @@ public interface Profile {
 
     void setNewIp(String ip);
 
-    void setStaff(boolean staff);
-
     boolean isStaff();
+
+    void setStaff(boolean staff);
 }

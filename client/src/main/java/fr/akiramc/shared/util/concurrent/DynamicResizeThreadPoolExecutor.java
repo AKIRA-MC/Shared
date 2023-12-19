@@ -2,6 +2,7 @@ package fr.akiramc.shared.util.concurrent;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import fr.akiramc.shared.API;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicLong;
@@ -11,7 +12,7 @@ public class DynamicResizeThreadPoolExecutor extends ThreadPoolExecutor {
     private static final short MAX_THREAD_POOL_SIZE = 512;
     private static final short MIN_THREAD_POOL_SIZE = 4;
 
-    private static final ExecutorService burstExecutor = Executors.newCachedThreadPool(new ThreadFactoryBuilder()
+    private static final ExecutorService BURST_EXECUTOR = Executors.newCachedThreadPool(new ThreadFactoryBuilder()
             .setNameFormat(" Burst Thread #%1$d").build());
 
     private final AtomicLong lastCheck = new AtomicLong(0L);
@@ -22,7 +23,7 @@ public class DynamicResizeThreadPoolExecutor extends ThreadPoolExecutor {
     }
 
     @Override
-    public void execute(Runnable command) {
+    public void execute(@NotNull Runnable command) {
         long current = System.currentTimeMillis();
         if (current - lastCheck.get() > TimeUnit.SECONDS.toMillis(2L)) {
             if (getActiveCount() >= getCorePoolSize()) {
@@ -31,7 +32,7 @@ public class DynamicResizeThreadPoolExecutor extends ThreadPoolExecutor {
                 } else if (getQueue().size() > 25) {
                     API.getLogger().warning("Falling back to burst executor due to overload. Active threads: "
                             + getActiveCount() + ". Core threads: " + getCorePoolSize() + ". Queue Size: " + getQueue().size() + ".");
-                    burstExecutor.execute(command);
+                    BURST_EXECUTOR.execute(command);
                     return;
                 }
             } else if (getActiveCount() <= getCorePoolSize() - MIN_THREAD_POOL_SIZE && getCorePoolSize() > MIN_THREAD_POOL_SIZE) {

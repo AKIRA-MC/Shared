@@ -3,7 +3,6 @@ package fr.akiramc.shared.server.bukkit.impl.uhc;
 import fr.akiramc.shared.server.bukkit.BukkitServerData;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 

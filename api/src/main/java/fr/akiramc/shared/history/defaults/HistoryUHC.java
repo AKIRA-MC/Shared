@@ -1,7 +1,6 @@
 package fr.akiramc.shared.history.defaults;
 
 import fr.akiramc.shared.history.History;
-import fr.akiramc.shared.history.win.HistoryWinData;
 
 import java.util.UUID;
 
