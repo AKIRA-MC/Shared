@@ -14,16 +14,9 @@ import java.io.IOException;
 @Setter
 @NoArgsConstructor
 public class ClientJJKStatisticData extends ClientRoleStatisticData implements JJKStatisticData {
-    @Expose
     private int cursedSpiritsKills = 0;
-
-    @Expose
     private int extensionsReceived = 0;
-
-    @Expose
     private int extensionsGiven = 0;
-
-    @Expose
     private int corpsesReported = 0;
 
     @Override

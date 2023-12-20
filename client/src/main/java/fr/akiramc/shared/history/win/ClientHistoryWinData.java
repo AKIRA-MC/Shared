@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.win;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -9,8 +8,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class ClientHistoryWinData implements HistoryWinData, DataSerializable {
-
-    @Expose
     private final List<UUID> winners = new ArrayList<>();
 
     @Override

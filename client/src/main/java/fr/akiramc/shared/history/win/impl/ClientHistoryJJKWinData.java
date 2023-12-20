@@ -15,8 +15,6 @@ import java.io.IOException;
 @Getter
 @Setter
 public class ClientHistoryJJKWinData extends ClientHistoryWinData implements HistoryJJKWinData, DataSerializable {
-
-    @Expose
     private String campName = "Aucun";
 
     @Override

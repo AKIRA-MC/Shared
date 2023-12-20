@@ -25,30 +25,21 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientUHCHistoryProfile extends ClientHistoryProfile implements HistoryUHCProfile, DataSerializable {
-
-    @Expose
     private final List<ClientHistoryKillData> killsData = new ArrayList<>();
-    @Expose
     private UUID uniqueId;
-    @Expose
+
     private int goldenAppleEaten = 0;
-    @Expose
     private int arrowShot = 0;
-    @Expose
     private int arrowHit = 0;
-    @Expose
+
     private double damageTaken = 0D;
-    @Expose
     private double damageDealt = 0D;
-    @Expose
+
     private int kills = 0;
-    @Expose
     private int assists = 0;
-    @Expose
     private int minedDiamonds = 0;
-    @Expose
     private int minedGold = 0;
-    @Expose
+
     private ClientHistoryDeathData deathData = new ClientHistoryDeathData();
 
     public ClientUHCHistoryProfile(UUID uniqueId) {

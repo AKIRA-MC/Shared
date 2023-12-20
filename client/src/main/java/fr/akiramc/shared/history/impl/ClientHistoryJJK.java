@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.impl;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -18,10 +17,7 @@ import java.util.*;
 @Getter
 @NoArgsConstructor
 public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, DataSerializable {
-
-    @Expose
     private final Map<UUID, ClientHistoryJJKProfile> profiles = new HashMap<>();
-    @Expose
     private final ClientHistoryJJKWinData winData = new ClientHistoryJJKWinData();
 
     public ClientHistoryJJK(UUID hostUniqueId, String gameName) {

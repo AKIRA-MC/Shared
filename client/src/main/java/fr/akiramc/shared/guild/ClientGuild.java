@@ -19,26 +19,14 @@ import java.util.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientGuild implements Guild, DataSerializable {
-    @Expose
     @SerializedName("_id")
     private UUID id;
-
-    @Expose
     private String name;
 
-    @Expose
     private String tag;
-
-    @Expose
     private int experience;
-
-    @Expose
     private List<ClientGuildMember> members;
-
-    @Expose
     private List<UUID> invites;
-
-    @Expose
     private long creationDate;
 
     public ClientGuild(UUID holder, String name, String tag) {

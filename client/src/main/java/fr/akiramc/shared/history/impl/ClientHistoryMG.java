@@ -16,11 +16,7 @@ import java.io.IOException;
 @Setter
 @NoArgsConstructor
 public class ClientHistoryMG extends ClientHistory implements HistoryMG, DataSerializable {
-
-    @Expose
     private long startTime = -1;
-
-    @Expose
     private long endTime = -1;
 
     @Override

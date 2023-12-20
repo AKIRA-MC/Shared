@@ -11,13 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientUHCBlacklist implements UHCBlacklist {
-
-    @Expose
     private UUID uniqueId;
-
-    @Expose
     private String reason;
-
-    @Expose
     private long executedAt;
 }

@@ -16,34 +16,15 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public abstract class ClientStatisticData implements StatisticData {
-    @Expose
     private int deaths = 0;
-
-    @Expose
     private int matches = 0;
-
-    @Expose
     private int wins = 0;
-
-    @Expose
     private int killStreak = 0;
-
-    @Expose
     private int highestKills = 0;
-
-    @Expose
     private long fastestMatch = -1L;
-
-    @Expose
     private long longestMatch = -1L;
-
-    @Expose
     private long playTime = 0L;
-
-    @Expose
     private List<String> playerDeaths = new ArrayList<>();
-
-    @Expose
     private List<String> playerKills = new ArrayList<>();
 
     @Override

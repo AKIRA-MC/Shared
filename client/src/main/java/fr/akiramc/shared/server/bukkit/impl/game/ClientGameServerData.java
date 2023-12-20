@@ -8,11 +8,7 @@ import lombok.Getter;
 
 @Getter
 public class ClientGameServerData extends ClientBukkitServerData implements GameServerData {
-
-    @Expose
     private final MiniGameGameMode gameMode;
-
-    @Expose
     private final MiniGameGameState gameState;
 
     public ClientGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
