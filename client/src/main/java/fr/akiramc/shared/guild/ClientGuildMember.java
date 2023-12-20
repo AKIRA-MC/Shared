@@ -18,16 +18,9 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientGuildMember implements GuildMember, DataSerializable {
-    @Expose
     private UUID uniqueId;
-
-    @Expose
     private String tag;
-
-    @Expose
     private GuildRole role;
-
-    @Expose
     private long joinTime;
 
     public ClientGuildMember(UUID uniqueId) {

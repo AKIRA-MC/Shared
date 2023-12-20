@@ -15,11 +15,8 @@ import java.util.UUID;
 @Getter
 @NoArgsConstructor
 public class ClientStatisticModel implements StatisticModel, DataSerializable {
-    @Expose
     @SerializedName("_id")
     private UUID playerId;
-
-    @Expose
     private ClientJJKStatisticData roleJJKData;
 
     public ClientStatisticModel(UUID playerId) {

@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.profile.impl;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -18,23 +17,12 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 public class ClientHistoryJJKProfile extends ClientUHCHistoryProfile implements HistoryJJKProfile, HistoryRoleProfile, DataSerializable {
-
-    @Expose
     private int cursedSpiritsKills = 0;
-
-    @Expose
     private int extensionsReceived = 0;
-
-    @Expose
     private int extensionsGiven = 0;
-
-    @Expose
     private int corpsesReported = 0;
 
-    @Expose
     private String roleName = "Aucun";
-
-    @Expose
     private String campName = "Aucun";
 
     public ClientHistoryJJKProfile(UUID uniqueId) {

@@ -1,6 +1,5 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
-import com.google.gson.annotations.Expose;
 import fr.akiramc.shared.server.ServerType;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.ClientBukkitServerData;
@@ -10,49 +9,27 @@ import java.util.*;
 
 @Getter
 public class ClientUHCServerData extends ClientBukkitServerData implements UHCServerData {
-    @Expose
     private final String customName;
 
-    @Expose
     private final UHCGameMode gameMode;
-
-    @Expose
     private final UHCStatus status;
 
-    @Expose
     private final String hostName;
-
-    @Expose
     private final UUID hostUniqueId;
 
-    @Expose
     private final boolean spectator;
 
-    @Expose
     private final int gameDuration;
-
-    @Expose
     private final int timeUntilPvP;
-
-    @Expose
     private final int timeUntilBorder;
-
-    @Expose
     private final int borderSize;
 
-    @Expose
     private final boolean whitelisted;
 
-    @Expose
     private final List<String> whitelist;
-
-    @Expose
     private final List<String> scenarios;
-
-    @Expose
     private final List<UUID> players;
 
-    @Expose
     private final Map<UUID, ClientUHCBlacklist> blacklist;
 
     public ClientUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers, long lastUpdate,

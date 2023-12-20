@@ -1,6 +1,5 @@
 package fr.akiramc.shared.punishment;
 
-import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
@@ -24,29 +23,15 @@ import java.util.*;
 @Setter
 @NoArgsConstructor
 public class ClientPunishment implements Punishment, DataSerializable {
-    @Expose
     @SerializedName("_id")
     private UUID id = UUID.randomUUID();
-
-    @Expose
     private UUID player;
 
-    @Expose
     private UUID executor;
-
-    @Expose
     private PunishmentType type;
-
-    @Expose
     private String reason;
-
-    @Expose
     private long creationTime = System.currentTimeMillis();
-
-    @Expose
     private List<ClientPunishmentModification> modifications = new ArrayList<>();
-
-    @Expose
     private long duration;
 
     public ClientPunishment(UUID player, UUID executor, PunishmentType type, String reason, long duration) {

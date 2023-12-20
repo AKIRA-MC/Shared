@@ -1,6 +1,5 @@
 package fr.akiramc.shared.profile;
 
-import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
@@ -9,6 +8,7 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
+import fr.akiramc.shared.profile.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
@@ -36,68 +36,33 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientProfile implements Profile, DataSerializable {
-    @Expose
     @SerializedName("_id")
     private UUID uniqueId;
-
-    @Expose
     private String name;
 
-    @Expose
     private String currentIp = "";
-
-    @Expose
     private List<String> ips = new ArrayList<>();
 
-    @Expose
     private ClientProfileSettings settings = new ClientProfileSettings();
-
-    @Expose
     private ClientProfileRanks ranks = new ClientProfileRanks();
-
-    @Expose
     private ClientProfileFriends friends = new ClientProfileFriends();
-
-    @Expose
     private ClientProfileBlocks blocks = new ClientProfileBlocks();
-
-    @Expose
     private ClientProfileAlts alts = new ClientProfileAlts();
-
-    @Expose
     private ClientProfile2fa twoFactor = new ClientProfile2fa();
-
-    @Expose
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
-
-    @Expose
     private ClientProfileHistory history = new ClientProfileHistory();
-
-    @Expose
     private ClientProfileInventory inventory = new ClientProfileInventory();
+    private ClientProfileHeads heads = new ClientProfileHeads();
 
-    @Expose
     private long lastSeen = -1L;
-
-    @Expose
     private long firstSeen = -1L;
-
-    @Expose
     private long playTime = -1L;
 
-    @Expose
     private int coins = 2000;
-
-    @Expose
     private int hosts = 0;
-
-    @Expose
     private boolean staff = false;
 
-    @Expose
     private UUID guildId = null;
-
-    @Expose
     private String discordId = null;
 
     public ClientProfile(UUID uniqueId, String name) {
@@ -254,6 +219,10 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (inventory == null) {
             inventory = new ClientProfileInventory();
+        }
+
+        if (heads == null) {
+            heads = new ClientProfileHeads();
         }
     }
 

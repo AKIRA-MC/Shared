@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.impl;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -20,17 +19,10 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataSerializable {
-
-    @Expose
     private UUID hostUniqueId;
-
-    @Expose
     private String gameName = "UHC";
 
-    @Expose
     private long startTime = -1;
-
-    @Expose
     private long endTime = -1;
 
     @Override

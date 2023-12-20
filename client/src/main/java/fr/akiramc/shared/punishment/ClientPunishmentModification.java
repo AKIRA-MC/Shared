@@ -15,23 +15,13 @@ import java.util.UUID;
 @Getter
 @NoArgsConstructor
 public class ClientPunishmentModification implements PunishmentModification, DataSerializable {
-    @Expose
     @SerializedName("_id")
     private UUID id = UUID.randomUUID();
-
-    @Expose
     private UUID modifier;
 
-    @Expose
     private String reason;
-
-    @Expose
     private long creationTime = System.currentTimeMillis();
-
-    @Expose
     private long newDuration;
-
-    @Expose
     private long lastDuration;
 
     public ClientPunishmentModification(UUID modifier, String reason, long newDuration, long lastDuration) {

@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.data;
 
-import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
@@ -19,18 +18,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ClientHistoryData<T extends ClientHistory> implements HistoryData<T>, DataSerializable {
-
-    @Expose
     @SerializedName("_id")
     private UUID id;
 
-    @Expose
     private HistoryType type;
-
-    @Expose
     private T history;
-
-    @Expose
     private long time;
 
     @Override
