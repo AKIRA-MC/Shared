@@ -65,6 +65,8 @@ public class ClientProfile implements Profile, DataSerializable {
     private UUID guildId = null;
     private String discordId = null;
 
+    private int lastCreatedServerTime = -1;
+
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
         this.name = name;
@@ -162,6 +164,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         output.writeLong(guildId == null ? 0L : guildId.getMostSignificantBits());
         output.writeLong(guildId == null ? 0L : guildId.getLeastSignificantBits());
+
+        output.writeInt(lastCreatedServerTime);
     }
 
     @Override
@@ -206,6 +210,8 @@ public class ClientProfile implements Profile, DataSerializable {
         } else {
             this.guildId = guildId;
         }
+
+        lastCreatedServerTime = input.readInt();
     }
 
     public void postProcess() {

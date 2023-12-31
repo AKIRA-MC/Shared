@@ -5,7 +5,6 @@ import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
-import fr.akiramc.shared.profile.modules.heads.HeadData;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
@@ -84,4 +83,8 @@ public interface Profile {
     boolean isStaff();
 
     void setStaff(boolean staff);
+
+    int getLastCreatedServerTime();
+
+    void setLastCreatedServerTime(int lastCreatedServerTime);
 }
