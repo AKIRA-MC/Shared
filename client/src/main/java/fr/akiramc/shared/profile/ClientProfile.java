@@ -165,7 +165,7 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeLong(guildId == null ? 0L : guildId.getMostSignificantBits());
         output.writeLong(guildId == null ? 0L : guildId.getLeastSignificantBits());
 
-        output.writeInt(lastCreatedServerTime);
+//        output.writeInt(lastCreatedServerTime);
     }
 
     @Override
@@ -211,7 +211,7 @@ public class ClientProfile implements Profile, DataSerializable {
             this.guildId = guildId;
         }
 
-        lastCreatedServerTime = input.readInt();
+//        lastCreatedServerTime = input.readInt();
     }
 
     public void postProcess() {
