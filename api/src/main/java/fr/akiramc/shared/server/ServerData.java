@@ -5,6 +5,8 @@ public interface ServerData {
 
     String getName();
 
+    String getServerId();
+
     ServerType getServerType();
 
     int getPort();
