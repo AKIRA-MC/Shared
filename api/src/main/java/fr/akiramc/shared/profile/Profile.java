@@ -84,7 +84,11 @@ public interface Profile {
 
     void setStaff(boolean staff);
 
-    int getLastCreatedServerTime();
+    long getLastCreatedServerTime();
 
-    void setLastCreatedServerTime(int lastCreatedServerTime);
+    void setLastCreatedServerTime(long lastCreatedServerTime);
+
+    String getTexture();
+
+    void setTexture(String texture);
 }

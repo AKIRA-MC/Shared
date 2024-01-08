@@ -19,6 +19,10 @@ public interface ProfileHandler {
 
     void loadProfile(UUID uniqueId, Consumer<Profile> consumer);
 
+    void loadProfileTexture(String name, Consumer<String> consumer);
+
+    String getProfileTexture(String name);
+
     Profile createProfile(UUID uniqueId, String name, boolean online, String ip);
 
     boolean hasProfile(UUID uniqueId);
