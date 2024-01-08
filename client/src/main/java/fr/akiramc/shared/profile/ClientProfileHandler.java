@@ -23,6 +23,7 @@ public class ClientProfileHandler implements ProfileHandler {
     // Discord
     private final IMap<String, UUID> discordToUUIDCache;
     private final IMap<Integer, UUID> discordCodeToUUIDCache;
+    private final IMap<String, String> nameToTextureCache;
 
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -33,6 +34,7 @@ public class ClientProfileHandler implements ProfileHandler {
         this.uuidToNameCache = hazelcastInstance.getMap(HazelcastHandler.UUID_TO_NAME_MAP);
         this.discordToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
         this.discordCodeToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
+        this.nameToTextureCache = hazelcastInstance.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
     }
 
     @Override
@@ -72,6 +74,16 @@ public class ClientProfileHandler implements ProfileHandler {
         UUID uuid = discordToUUIDCache.get(discordId);
 
         return loadProfile(uuid);
+    }
+
+    @Override
+    public void loadProfileTexture(String name, Consumer<String> consumer) {
+        nameToTextureCache.getAsync(name.toLowerCase()).thenAccept(consumer);
+    }
+
+    @Override
+    public String getProfileTexture(String name) {
+        return nameToTextureCache.get(name.toLowerCase());
     }
 
     @Override
