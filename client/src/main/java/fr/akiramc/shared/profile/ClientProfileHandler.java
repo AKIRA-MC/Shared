@@ -126,7 +126,6 @@ public class ClientProfileHandler implements ProfileHandler {
 
             if (profile.getName().equalsIgnoreCase(name)) {
                 consumer.accept(profile);
-                System.out.println("Loaded profile " + name + " in " + (System.currentTimeMillis() - startTime) + "ms (by Cache)");
                 return;
             }
         }
