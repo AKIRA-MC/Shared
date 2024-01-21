@@ -20,19 +20,6 @@ public abstract class ClientServerData implements ServerData {
     protected long lastUpdate;
     protected long firstUpdate;
 
-    public ClientServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
-                            long lastUpdate, long firstUpdate) {
-        this.id = id;
-        this.name = name;
-        this.serverId = UUID.randomUUID().toString().substring(0, 8);
-        this.serverType = serverType;
-        this.port = port;
-        this.onlinePlayers = onlinePlayers;
-        this.maxPlayers = maxPlayers;
-        this.lastUpdate = lastUpdate;
-        this.firstUpdate = firstUpdate;
-    }
-
     @Override
     public boolean equals(Object o) {
         if (this == o) {
