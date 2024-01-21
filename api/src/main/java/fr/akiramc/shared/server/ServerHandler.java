@@ -46,7 +46,7 @@ public interface ServerHandler {
 
     String getServerId(int port);
 
-    PracticeServerData createPracticeServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                 long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType);
 
     ServerUpdater getServerUpdater();
@@ -55,18 +55,18 @@ public interface ServerHandler {
 
     void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer);
 
-    LobbyServerData createLobbyServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                           long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                           Map<UUID, String> playersRank);
 
-    UHCServerData createUHCServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                       long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                       UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                       int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
                                       List<String> whitelist, List<String> scenarios, List<UUID> players,
                                       Map<UUID, UHCBlacklist> blacklists);
 
-    GameServerData createGameServerData(String id, String name, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                         long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
                                         MiniGameGameState gameState);
 
