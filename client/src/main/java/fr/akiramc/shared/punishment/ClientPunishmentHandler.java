@@ -25,7 +25,7 @@ public class ClientPunishmentHandler implements PunishmentHandler {
     public ClientPunishmentHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        this.punishments = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.PUNISHMENTS_MAP);
+        this.punishments = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.PUNISHMENTS_MAP);
     }
 
     @Override

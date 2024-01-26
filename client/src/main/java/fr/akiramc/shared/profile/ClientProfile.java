@@ -63,7 +63,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private boolean staff = false;
 
     private UUID guildId = null;
-    private String discordId = null;
+    private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
 
     private long lastCreatedServerTime = -1;
 
