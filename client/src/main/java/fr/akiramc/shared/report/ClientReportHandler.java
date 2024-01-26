@@ -17,7 +17,7 @@ public class ClientReportHandler implements ReportHandler {
 
     public ClientReportHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
-        this.reportsMap = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.REPORTS_MAP);
+        this.reportsMap = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.REPORTS_MAP);
     }
 
     @Override

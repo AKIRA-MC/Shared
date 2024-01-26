@@ -51,7 +51,7 @@ public class MongoHandler {
             clientAPI.getLogger().log(Level.SEVERE, "Couldn't connect to MongoDB.");
             throw e;
         }
-        this.database = client.getDatabase("infrastructure");
+        this.database = client.getDatabase(ClientAPI.DEV ? "infrastructure_dev" : "infrastructure");
         clientAPI.getLogger().info("Connected to MongoDB with db " + this.database.getName());
 
         this.profileCollection = new ProfileCollection(this);

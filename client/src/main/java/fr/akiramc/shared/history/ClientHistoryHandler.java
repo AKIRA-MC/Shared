@@ -25,7 +25,7 @@ public class ClientHistoryHandler implements HistoryHandler {
 
     public ClientHistoryHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
-        this.historyCache = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.HISTORY_MAP);
+        this.historyCache = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.HISTORY_MAP);
     }
 
     @Override
