@@ -28,13 +28,13 @@ public class ClientProfileHandler implements ProfileHandler {
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        HazelcastInstance hazelcastInstance = clientAPI.getHazelcastHandler().getHzcInstance();
-        this.playersCache = hazelcastInstance.getMap(HazelcastHandler.PROFILES_MAP);
-        this.nameToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.NAME_TO_UUID_MAP);
-        this.uuidToNameCache = hazelcastInstance.getMap(HazelcastHandler.UUID_TO_NAME_MAP);
-        this.discordToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
-        this.discordCodeToUUIDCache = hazelcastInstance.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
-        this.nameToTextureCache = hazelcastInstance.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
+        HazelcastHandler hazelcastHandler = clientAPI.getHazelcastHandler();
+        this.playersCache = hazelcastHandler.getMap(HazelcastHandler.PROFILES_MAP);
+        this.nameToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.NAME_TO_UUID_MAP);
+        this.uuidToNameCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_NAME_MAP);
+        this.discordToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
+        this.discordCodeToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
+        this.nameToTextureCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
     }
 
     @Override

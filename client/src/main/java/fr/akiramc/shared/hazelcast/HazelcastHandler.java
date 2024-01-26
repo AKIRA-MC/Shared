@@ -7,8 +7,11 @@ import com.hazelcast.client.config.ClientNetworkConfig;
 import com.hazelcast.client.config.ConnectionRetryConfig;
 import com.hazelcast.config.*;
 import com.hazelcast.core.HazelcastInstance;
+import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import lombok.Getter;
+
+import javax.annotation.Nonnull;
 
 @Getter
 public class HazelcastHandler {
@@ -63,6 +66,14 @@ public class HazelcastHandler {
         this.setupNearCache(config);
 
         hzcInstance = HazelcastClient.newHazelcastClient(config);
+    }
+
+    public <K, V> IMap<K, V> getMap(@Nonnull String var1) {
+        if (ClientAPI.DEV) {
+            var1 += "_dev";
+        }
+
+        return hzcInstance.getMap(var1);
     }
 
     private void setupNearCache(ClientConfig config) {
