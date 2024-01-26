@@ -21,8 +21,8 @@ public class ClientGuildHandler implements GuildHandler {
     public ClientGuildHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        this.guilds = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.GUILDS_MAP);
-        this.nameToId = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.GUILDS_NAME_TO_UUID_MAP);
+        this.guilds = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.GUILDS_MAP);
+        this.nameToId = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.GUILDS_NAME_TO_UUID_MAP);
     }
 
     @Override

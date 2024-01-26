@@ -47,6 +47,8 @@ public class ClientAPI implements API.Implementation {
     @Getter
     private static ClientAPI instance;
 
+    public static final boolean DEV;
+
     private final Logger logger;
 
     private final MongoHandler mongoHandler;
@@ -113,5 +115,20 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
         protocolHandler.registerAdapter(StaffBroadcastPacket.class, null);
         protocolHandler.registerAdapter(ProfileLinkPacket.class, null);
+    }
+
+    static {
+        String devMode = System.getProperty("fr.akiramc.shared.dev");
+        if (devMode == null) {
+            System.out.println("Dev mode not specified, defaulting to false");
+            DEV = false;
+        } else {
+            try {
+                System.out.println("Dev mode specified, setting to " + devMode);
+                DEV = Boolean.parseBoolean(devMode);
+            } catch (Exception e) {
+                throw new RuntimeException("Invalid dev mode value: " + devMode);
+            }
+        }
     }
 }

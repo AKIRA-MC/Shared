@@ -19,7 +19,7 @@ public class ClientStatisticsHandler implements StatisticsHandler {
     public ClientStatisticsHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        this.statisticsMap = clientAPI.getHazelcastHandler().getHzcInstance().getMap(HazelcastHandler.STATISTICS_MAP);
+        this.statisticsMap = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.STATISTICS_MAP);
     }
 
     @Override

@@ -28,7 +28,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.clientAPI = clientAPI;
 
         this.client = Redisson.create();
-        this.topic = this.client.getTopic("shared-client");
+        this.topic = this.client.getTopic(ClientAPI.DEV ? "shared-client-dev" : "shared-client");
 
         this.topic.addListener(String.class, new MessagingListener());
     }
