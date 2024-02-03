@@ -10,6 +10,7 @@ import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
 
 import java.util.Collection;
@@ -46,6 +47,8 @@ public interface Profile {
 
     ProfileHeads getHeads();
 
+    ProfileStaff getStaff();
+
     long getLastSeen();
 
     void setLastSeen(long lastSeen);
@@ -79,10 +82,6 @@ public interface Profile {
     void setCurrentIP(String ip);
 
     void setNewIp(String ip);
-
-    boolean isStaff();
-
-    void setStaff(boolean staff);
 
     long getLastCreatedServerTime();
 

@@ -18,6 +18,7 @@ import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
+import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
 import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
@@ -53,6 +54,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileHistory history = new ClientProfileHistory();
     private ClientProfileInventory inventory = new ClientProfileInventory();
     private ClientProfileHeads heads = new ClientProfileHeads();
+    private ClientProfileStaff staff = new ClientProfileStaff();
 
     private long lastSeen = -1L;
     private long firstSeen = -1L;
@@ -60,7 +62,6 @@ public class ClientProfile implements Profile, DataSerializable {
 
     private int coins = 2000;
     private int hosts = 0;
-    private boolean staff = false;
 
     private UUID guildId = null;
     private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
@@ -154,13 +155,13 @@ public class ClientProfile implements Profile, DataSerializable {
         blacklists.writeData(output);
         history.writeData(output);
         inventory.writeData(output);
+        staff.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
         output.writeLong(playTime);
         output.writeInt(coins);
         output.writeInt(hosts);
-        output.writeBoolean(staff);
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
@@ -193,13 +194,13 @@ public class ClientProfile implements Profile, DataSerializable {
         blacklists.readData(input);
         history.readData(input);
         inventory.readData(input);
+        staff.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
         playTime = input.readLong();
         coins = input.readInt();
         hosts = input.readInt();
-        staff = input.readBoolean();
 
         String discordId = ObjectDataHelper.readString(input);
         if (discordId.equals("$undefined")) {
