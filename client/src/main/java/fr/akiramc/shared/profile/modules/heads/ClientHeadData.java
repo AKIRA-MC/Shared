@@ -1,4 +1,4 @@
-package fr.akiramc.shared.profile.heads;
+package fr.akiramc.shared.profile.modules.heads;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;

@@ -8,7 +8,7 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.profile.heads.ClientProfileHeads;
+import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;

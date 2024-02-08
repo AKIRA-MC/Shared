@@ -1,10 +1,8 @@
-package fr.akiramc.shared.profile.heads;
+package fr.akiramc.shared.profile.modules.heads;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.profile.modules.heads.HeadData;
-import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
