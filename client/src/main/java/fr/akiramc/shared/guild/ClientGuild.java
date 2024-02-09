@@ -1,10 +1,11 @@
 package fr.akiramc.shared.guild;
 
-import com.google.gson.annotations.Expose;
 import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.guild.banner.ClientGuildBanner;
+import fr.akiramc.shared.guild.banner.GuildBanner;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,6 +24,8 @@ public class ClientGuild implements Guild, DataSerializable {
     private UUID id;
     private String name;
 
+    private ClientGuildBanner banner;
+
     private String tag;
     private int experience;
     private List<ClientGuildMember> members;
@@ -32,6 +35,7 @@ public class ClientGuild implements Guild, DataSerializable {
     public ClientGuild(UUID holder, String name, String tag) {
         this.id = UUID.randomUUID();
         this.name = name;
+        this.banner = new ClientGuildBanner();
         this.tag = tag;
         this.experience = 0;
         this.members = new ArrayList<>();
@@ -134,6 +138,9 @@ public class ClientGuild implements Guild, DataSerializable {
         output.writeLong(id.getLeastSignificantBits());
         ObjectDataHelper.writeString(output, name);
         ObjectDataHelper.writeString(output, tag);
+
+        banner.writeData(output);
+
         output.writeInt(experience);
         output.writeLong(creationDate);
 
@@ -154,6 +161,10 @@ public class ClientGuild implements Guild, DataSerializable {
         id = new UUID(input.readLong(), input.readLong());
         name = ObjectDataHelper.readString(input);
         tag = ObjectDataHelper.readString(input);
+
+        banner = new ClientGuildBanner();
+        banner.readData(input);
+
         experience = input.readInt();
         creationDate = input.readLong();
 
