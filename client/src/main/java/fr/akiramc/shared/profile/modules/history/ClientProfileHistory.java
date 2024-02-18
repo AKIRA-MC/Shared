@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.util.*;
 
 public class ClientProfileHistory implements ProfileHistory, DataSerializable {
-
     private final List<UUID> historyIds = new ArrayList<>();
 
     @Override
