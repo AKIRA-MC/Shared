@@ -8,4 +8,6 @@ public interface ProfileHeads {
     void addFoundHead(String eventId, HeadData head);
 
     void removeFoundHead(String eventId, HeadData head);
+
+    HeadData getHead(String eventId, int headId);
 }
