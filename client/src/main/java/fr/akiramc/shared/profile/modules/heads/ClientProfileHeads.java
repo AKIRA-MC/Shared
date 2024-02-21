@@ -43,7 +43,7 @@ public class ClientProfileHeads implements ProfileHeads, DataSerializable {
 
     @Override
     public Collection<HeadData> getFoundHeads(String eventId) {
-        return null;
+        return Collections.unmodifiableCollection(foundHeads.getOrDefault(eventId, new ArrayList<>()));
     }
 
     @Override
@@ -64,5 +64,15 @@ public class ClientProfileHeads implements ProfileHeads, DataSerializable {
         if (foundHeads.containsKey(eventId)) {
             foundHeads.get(eventId).remove((ClientHeadData) head);
         }
+    }
+
+    @Override
+    public HeadData getHead(String eventId, int headId) {
+        for (ClientHeadData head : foundHeads.getOrDefault(eventId, new ArrayList<>())) {
+            if (head.getId() == headId) {
+                return head;
+            }
+        }
+        return null;
     }
 }
