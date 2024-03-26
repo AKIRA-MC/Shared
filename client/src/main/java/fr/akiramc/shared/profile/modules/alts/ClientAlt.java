@@ -10,4 +10,5 @@ import java.util.UUID;
 public class ClientAlt implements Alt {
     private final UUID uniqueId;
     private final String matchedIp;
+    private final long matchedTime;
 }
