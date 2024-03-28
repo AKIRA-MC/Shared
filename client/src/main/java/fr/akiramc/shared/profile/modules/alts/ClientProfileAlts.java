@@ -70,6 +70,7 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
             output.writeLong(alt.getUniqueId().getMostSignificantBits());
             output.writeLong(alt.getUniqueId().getLeastSignificantBits());
             ObjectDataHelper.writeString(output, alt.getMatchedIp());
+            output.writeLong(alt.getMatchedTime());
         }
     }
 
@@ -77,7 +78,7 @@ public class ClientProfileAlts implements ProfileAlts, DataSerializable {
     public void readData(ObjectDataInput input) throws IOException {
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
-            alts.add(new ClientAlt(new UUID(input.readLong(), input.readLong()), ObjectDataHelper.readString(input)));
+            alts.add(new ClientAlt(new UUID(input.readLong(), input.readLong()), ObjectDataHelper.readString(input), input.readLong()));
         }
     }
 
