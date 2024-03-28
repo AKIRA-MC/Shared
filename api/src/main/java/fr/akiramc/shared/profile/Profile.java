@@ -87,7 +87,11 @@ public interface Profile {
 
     void setLastCreatedServerTime(long lastCreatedServerTime);
 
-    String getTexture();
+    String getTextureValue();
 
-    void setTexture(String texture);
+    void setTextureValue(String texture);
+
+    String getTextureSignature();
+
+    void setTextureSignature(String textureSignature);
 }

@@ -8,12 +8,12 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
+import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
@@ -68,7 +68,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     private long lastCreatedServerTime = -1;
 
-    private String texture = null;
+    @SerializedName("texture")
+    private String textureValue = null;
+    private String textureSignature = null;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
@@ -170,7 +172,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         output.writeLong(lastCreatedServerTime);
 
-        ObjectDataHelper.writeString(output, texture == null ? "$undefined" : texture);
+        ObjectDataHelper.writeString(output, textureValue == null ? "$undefined" : textureValue);
+        ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
     }
 
     @Override
@@ -218,11 +221,18 @@ public class ClientProfile implements Profile, DataSerializable {
 
         lastCreatedServerTime = input.readLong();
 
-        String texture = ObjectDataHelper.readString(input);
-        if (texture.equals("$undefined")) {
-            this.texture = null;
+        String textureValue = ObjectDataHelper.readString(input);
+        if (textureValue.equals("$undefined")) {
+            this.textureValue = null;
         } else {
-            this.texture = texture;
+            this.textureValue = textureValue;
+        }
+
+        String textureSignature = ObjectDataHelper.readString(input);
+        if (textureSignature.equals("$undefined")) {
+            this.textureSignature = null;
+        } else {
+            this.textureSignature = textureSignature;
         }
     }
 
