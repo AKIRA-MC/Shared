@@ -1,4 +1,4 @@
-package fr.akiramc.shared.guild.banner;
+package fr.akiramc.shared.guild.modules.banner;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

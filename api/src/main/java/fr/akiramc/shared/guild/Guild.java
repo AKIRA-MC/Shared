@@ -1,6 +1,8 @@
 package fr.akiramc.shared.guild;
 
-import fr.akiramc.shared.guild.banner.GuildBanner;
+import fr.akiramc.shared.guild.modules.bank.GuildBank;
+import fr.akiramc.shared.guild.modules.banner.GuildBanner;
+import fr.akiramc.shared.guild.modules.upgrade.GuildUpgrade;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -16,13 +18,13 @@ public interface Guild {
 
     void setTag(String tag);
 
-    int getExperience();
-
-    void setExperience(int experience);
-
     long getCreationDate();
 
     GuildBanner getBanner();
+
+    GuildBank getBank();
+
+    GuildUpgrade getUpgrade();
 
     Collection<GuildMember> getMembers();
 

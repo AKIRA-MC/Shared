@@ -4,8 +4,9 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.guild.banner.ClientGuildBanner;
-import fr.akiramc.shared.guild.banner.GuildBanner;
+import fr.akiramc.shared.guild.modules.bank.ClientGuildBank;
+import fr.akiramc.shared.guild.modules.banner.ClientGuildBanner;
+import fr.akiramc.shared.guild.modules.upgrade.ClientGuildUpgrade;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -24,10 +25,12 @@ public class ClientGuild implements Guild, DataSerializable {
     private UUID id;
     private String name;
 
-    private ClientGuildBanner banner;
+    private ClientGuildBanner banner = new ClientGuildBanner();
+    private ClientGuildBank bank = new ClientGuildBank();
+    private ClientGuildUpgrade upgrade = new ClientGuildUpgrade();
 
     private String tag;
-    private int experience;
+    private int slot;
     private List<ClientGuildMember> members;
     private List<UUID> invites;
     private long creationDate;
@@ -35,9 +38,7 @@ public class ClientGuild implements Guild, DataSerializable {
     public ClientGuild(UUID holder, String name, String tag) {
         this.id = UUID.randomUUID();
         this.name = name;
-        this.banner = new ClientGuildBanner();
         this.tag = tag;
-        this.experience = 0;
         this.members = new ArrayList<>();
         this.invites = new ArrayList<>();
         this.creationDate = System.currentTimeMillis();
@@ -140,8 +141,9 @@ public class ClientGuild implements Guild, DataSerializable {
         ObjectDataHelper.writeString(output, tag);
 
         banner.writeData(output);
+        bank.writeData(output);
+        upgrade.writeData(output);
 
-        output.writeInt(experience);
         output.writeLong(creationDate);
 
         output.writeInt(members.size());
@@ -162,10 +164,10 @@ public class ClientGuild implements Guild, DataSerializable {
         name = ObjectDataHelper.readString(input);
         tag = ObjectDataHelper.readString(input);
 
-        banner = new ClientGuildBanner();
         banner.readData(input);
+        bank.readData(input);
+        upgrade.readData(input);
 
-        experience = input.readInt();
         creationDate = input.readLong();
 
         members = new ArrayList<>();
