@@ -102,7 +102,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (!currentIp.equals(hash)) {
             currentIp = hash;
-            ips.add(hash);
+            if(!ips.contains(hash)) {
+                ips.add(hash);
+            }
             this.updateAlts();
         }
     }
@@ -128,8 +130,9 @@ public class ClientProfile implements Profile, DataSerializable {
                 continue;
             }
 
-            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp));
-            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp));
+            long matchedTime = System.currentTimeMillis();
+            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp, matchedTime));
+            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp, matchedTime));
 
             clientAPI.getProfileHandler().saveProfile(profile);
         }

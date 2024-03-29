@@ -14,15 +14,11 @@ import java.util.UUID;
 
 @Getter
 @NoArgsConstructor
+@AllArgsConstructor
 public class ClientAlt implements Alt, DataSerializable {
     private UUID uniqueId;
     private String matchedIp;
     private long matchedTime = System.currentTimeMillis();
-
-    public ClientAlt(UUID uniqueId, String matchedIp) {
-        this.uniqueId = uniqueId;
-        this.matchedIp = matchedIp;
-    }
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
