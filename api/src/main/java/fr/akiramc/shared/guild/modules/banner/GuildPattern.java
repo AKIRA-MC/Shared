@@ -1,4 +1,4 @@
-package fr.akiramc.shared.guild.banner;
+package fr.akiramc.shared.guild.modules.banner;
 
 public interface GuildPattern {
     byte getDyeData();
