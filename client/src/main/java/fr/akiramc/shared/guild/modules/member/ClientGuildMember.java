@@ -1,9 +1,9 @@
-package fr.akiramc.shared.guild;
+package fr.akiramc.shared.guild.modules.member;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.guild.modules.member.prestige.ClientGuildPrestige;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,6 +23,8 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
     private GuildRole role;
     private long joinTime;
 
+    private ClientGuildPrestige prestige = new ClientGuildPrestige();
+
     public ClientGuildMember(UUID uniqueId) {
         this.uniqueId = uniqueId;
         this.tag = "";
@@ -34,17 +36,25 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
+
         ObjectDataHelper.writeString(output, tag);
+
         output.writeInt(role.ordinal());
         output.writeLong(joinTime);
+
+        prestige.writeData(output);
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         uniqueId = new UUID(input.readLong(), input.readLong());
+
         tag = ObjectDataHelper.readString(input);
+
         role = GuildRole.values()[input.readInt()];
         joinTime = input.readLong();
+
+        prestige.readData(input);
     }
 
     @Override

@@ -1,4 +1,6 @@
-package fr.akiramc.shared.guild;
+package fr.akiramc.shared.guild.modules.member;
+
+import fr.akiramc.shared.guild.modules.member.prestige.GuildPrestige;
 
 import java.util.UUID;
 
@@ -14,4 +16,6 @@ public interface GuildMember {
     void setRole(GuildRole role);
 
     long getJoinTime();
+
+    GuildPrestige getPrestige();
 }
