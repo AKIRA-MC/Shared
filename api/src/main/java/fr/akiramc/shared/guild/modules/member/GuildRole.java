@@ -1,4 +1,4 @@
-package fr.akiramc.shared.guild;
+package fr.akiramc.shared.guild.modules.member;
 
 public enum GuildRole {
     LEADER("Leader"),

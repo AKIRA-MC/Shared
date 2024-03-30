@@ -4,9 +4,12 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.guild.modules.bank.ClientGuildBank;
 import fr.akiramc.shared.guild.modules.banner.ClientGuildBanner;
-import fr.akiramc.shared.guild.modules.upgrade.ClientGuildUpgrade;
+import fr.akiramc.shared.guild.modules.data.ClientGuildData;
+import fr.akiramc.shared.guild.modules.member.ClientGuildMember;
+import fr.akiramc.shared.guild.modules.member.GuildMember;
+import fr.akiramc.shared.guild.modules.member.GuildRole;
+import fr.akiramc.shared.guild.modules.member.prestige.PrestigeType;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -26,8 +29,7 @@ public class ClientGuild implements Guild, DataSerializable {
     private String name;
 
     private ClientGuildBanner banner = new ClientGuildBanner();
-    private ClientGuildBank bank = new ClientGuildBank();
-    private ClientGuildUpgrade upgrade = new ClientGuildUpgrade();
+    private ClientGuildData data = new ClientGuildData();
 
     private String tag;
     private int slot;
@@ -103,26 +105,6 @@ public class ClientGuild implements Guild, DataSerializable {
     }
 
     @Override
-    public void setRole(UUID uniqueId, GuildRole role) {
-        for (ClientGuildMember m : this.members) {
-            if (m.getUniqueId().equals(uniqueId)) {
-                m.setRole(role);
-                break;
-            }
-        }
-    }
-
-    @Override
-    public void setTag(UUID uniqueId, String tag) {
-        for (ClientGuildMember m : this.members) {
-            if (m.getUniqueId().equals(uniqueId)) {
-                m.setTag(tag);
-                break;
-            }
-        }
-    }
-
-    @Override
     public GuildMember getLeader() {
         for (GuildMember member : this.members) {
             if (member.getRole() == GuildRole.LEADER) {
@@ -134,6 +116,17 @@ public class ClientGuild implements Guild, DataSerializable {
     }
 
     @Override
+    public PrestigeType getPrestigeType() {
+        int sum = 0;
+        for (GuildMember member : this.members) {
+            sum += member.getPrestige().getPrestigeExperience();
+        }
+
+        int averagePrestige = sum / this.members.size();
+        return PrestigeType.getFromExperience(averagePrestige);
+    }
+
+    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(id.getMostSignificantBits());
         output.writeLong(id.getLeastSignificantBits());
@@ -141,8 +134,7 @@ public class ClientGuild implements Guild, DataSerializable {
         ObjectDataHelper.writeString(output, tag);
 
         banner.writeData(output);
-        bank.writeData(output);
-        upgrade.writeData(output);
+        data.writeData(output);
 
         output.writeLong(creationDate);
 
@@ -165,8 +157,7 @@ public class ClientGuild implements Guild, DataSerializable {
         tag = ObjectDataHelper.readString(input);
 
         banner.readData(input);
-        bank.readData(input);
-        upgrade.readData(input);
+        data.readData(input);
 
         creationDate = input.readLong();
 
