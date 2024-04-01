@@ -4,10 +4,12 @@ import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
+import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
+import fr.akiramc.shared.profile.modules.prestige.ProfilePrestige;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -49,6 +51,10 @@ public interface Profile {
 
     ProfileStaff getStaff();
 
+    ProfilePrestige getPrestige();
+
+    ProfileCoins getCoins();
+
     long getLastSeen();
 
     void setLastSeen(long lastSeen);
@@ -60,10 +66,6 @@ public interface Profile {
     long getPlayTime();
 
     void setPlayTime(long playTime);
-
-    int getCoins();
-
-    void setCoins(int hosts);
 
     int getHosts();
 
