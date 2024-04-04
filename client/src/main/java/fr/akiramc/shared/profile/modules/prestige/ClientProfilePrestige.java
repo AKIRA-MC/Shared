@@ -20,12 +20,14 @@ public class ClientProfilePrestige implements ProfilePrestige, DataSerializable 
     private int level = 1;
     private int experience = 0;
     private int multiplier = 1;
+    private int experienceNeeded = calculateExperienceNeeded(1);
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeInt(level);
         output.writeInt(experience);
         output.writeInt(multiplier);
+        output.writeInt(experienceNeeded);
     }
 
     @Override
@@ -33,21 +35,21 @@ public class ClientProfilePrestige implements ProfilePrestige, DataSerializable 
         this.level = input.readInt();
         this.experience = input.readInt();
         this.multiplier = input.readInt();
+        this.experienceNeeded = input.readInt();
     }
 
     @Override
-    public int getExperienceNeeded() {
-        return (int) (BASE_EXPERIENCE_NEEDED * Math.pow(level, 2));
+    public void setLevel(int level) {
+        this.level = level;
+        this.experienceNeeded = calculateExperienceNeeded(level);
     }
 
     @Override
     public void addExperience(int experience, boolean multiplier) {
-        if(multiplier) {
-            double multiplierDecimal = 1 + (this.multiplier / 100.0);
-            double newCoins = experience * multiplierDecimal;
-            this.experience += (int) newCoins;
-        } else {
-            this.experience += experience;
-        }
+        this.experience += multiplier ? experience * this.multiplier : experience;
+    }
+
+    private int calculateExperienceNeeded(int level) {
+        return (int) (BASE_EXPERIENCE_NEEDED * Math.pow(level, 1.5));
     }
 }
