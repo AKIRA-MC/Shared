@@ -138,9 +138,10 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
-                                               MiniGameGameMode gameMode, MiniGameGameState gameState) {
+                                               MiniGameGameMode gameMode, MiniGameGameState gameState, String hostName, UUID hostUniqueId,
+                                                  List<String> whitelist) {
         return new ClientGameServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
-                gameMode, gameState);
+                gameMode, gameState, hostName, hostUniqueId, whitelist);
     }
 
     @Override
