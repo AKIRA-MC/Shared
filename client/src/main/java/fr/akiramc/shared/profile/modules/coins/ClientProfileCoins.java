@@ -33,12 +33,6 @@ public class ClientProfileCoins implements ProfileCoins, DataSerializable {
 
     @Override
     public void addCoins(int coins, boolean multiplier) {
-        if(multiplier) {
-            double multiplierDecimal = 1 + (this.multiplier / 100.0);
-            double newCoins = coins * multiplierDecimal;
-            this.coins += (int) newCoins;
-        } else {
-            this.coins += coins;
-        }
+        this.coins += multiplier ? coins * this.multiplier : coins;
     }
 }
