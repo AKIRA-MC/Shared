@@ -8,16 +8,19 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.profile.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
+import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
+import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
+import fr.akiramc.shared.profile.modules.prestige.ClientProfilePrestige;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
+import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
 import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
@@ -52,22 +55,25 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
     private ClientProfileHistory history = new ClientProfileHistory();
     private ClientProfileInventory inventory = new ClientProfileInventory();
+    private ClientProfilePrestige prestige = new ClientProfilePrestige();
+    private ClientProfileCoins coins = new ClientProfileCoins();
     private ClientProfileHeads heads = new ClientProfileHeads();
+    private ClientProfileStaff staff = new ClientProfileStaff();
 
     private long lastSeen = -1L;
     private long firstSeen = -1L;
     private long playTime = -1L;
 
-    private int coins = 2000;
     private int hosts = 0;
-    private boolean staff = false;
 
     private UUID guildId = null;
     private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
 
     private long lastCreatedServerTime = -1;
 
-    private String texture = null;
+    @SerializedName("texture")
+    private String textureValue = null;
+    private String textureSignature = null;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
@@ -99,7 +105,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (!currentIp.equals(hash)) {
             currentIp = hash;
-            ips.add(hash);
+            if(!ips.contains(hash)) {
+                ips.add(hash);
+            }
             this.updateAlts();
         }
     }
@@ -125,8 +133,9 @@ public class ClientProfile implements Profile, DataSerializable {
                 continue;
             }
 
-            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp));
-            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp));
+            long matchedTime = System.currentTimeMillis();
+            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp, matchedTime));
+            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp, matchedTime));
 
             clientAPI.getProfileHandler().saveProfile(profile);
         }
@@ -154,13 +163,14 @@ public class ClientProfile implements Profile, DataSerializable {
         blacklists.writeData(output);
         history.writeData(output);
         inventory.writeData(output);
+        prestige.writeData(output);
+        coins.writeData(output);
+        staff.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
         output.writeLong(playTime);
-        output.writeInt(coins);
         output.writeInt(hosts);
-        output.writeBoolean(staff);
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
@@ -169,7 +179,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         output.writeLong(lastCreatedServerTime);
 
-        ObjectDataHelper.writeString(output, texture == null ? "$undefined" : texture);
+        ObjectDataHelper.writeString(output, textureValue == null ? "$undefined" : textureValue);
+        ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
     }
 
     @Override
@@ -193,13 +204,14 @@ public class ClientProfile implements Profile, DataSerializable {
         blacklists.readData(input);
         history.readData(input);
         inventory.readData(input);
+        prestige.readData(input);
+        coins.readData(input);
+        staff.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
         playTime = input.readLong();
-        coins = input.readInt();
         hosts = input.readInt();
-        staff = input.readBoolean();
 
         String discordId = ObjectDataHelper.readString(input);
         if (discordId.equals("$undefined")) {
@@ -217,11 +229,18 @@ public class ClientProfile implements Profile, DataSerializable {
 
         lastCreatedServerTime = input.readLong();
 
-        String texture = ObjectDataHelper.readString(input);
-        if (texture.equals("$undefined")) {
-            this.texture = null;
+        String textureValue = ObjectDataHelper.readString(input);
+        if (textureValue.equals("$undefined")) {
+            this.textureValue = null;
         } else {
-            this.texture = texture;
+            this.textureValue = textureValue;
+        }
+
+        String textureSignature = ObjectDataHelper.readString(input);
+        if (textureSignature.equals("$undefined")) {
+            this.textureSignature = null;
+        } else {
+            this.textureSignature = textureSignature;
         }
     }
 

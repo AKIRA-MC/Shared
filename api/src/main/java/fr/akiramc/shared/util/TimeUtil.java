@@ -176,17 +176,17 @@ public class TimeUtil {
         long months = weeks / 4L;
         long years = months / 12L;
         if (years > 0L) {
-            return years + " year" + (years == 1L ? "" : "s");
+            return years + " année" + (years == 1L ? "" : "s");
         } else if (months > 0L) {
-            return months + " month" + (months == 1L ? "" : "s");
+            return months + " mois";
         } else if (weeks > 0L) {
-            return weeks + " week" + (weeks == 1L ? "" : "s");
+            return weeks + " semaine" + (weeks == 1L ? "" : "s");
         } else if (days > 0L) {
-            return days + " day" + (days == 1L ? "" : "s");
+            return days + " jour" + (days == 1L ? "" : "s");
         } else if (hours > 0L) {
-            return hours + " hour" + (hours == 1L ? "" : "s");
+            return hours + " heure" + (hours == 1L ? "" : "s");
         } else {
-            return minutes > 0L ? minutes + " minute" + (minutes == 1L ? "" : "s") : seconds + " second" + (seconds == 1L ? "" : "s");
+            return minutes > 0L ? minutes + " minute" + (minutes == 1L ? "" : "s") : seconds + " seconde" + (seconds == 1L ? "" : "s");
         }
     }
 

@@ -1,8 +1,11 @@
 package fr.akiramc.shared.server.bukkit.queue;
 
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.queue.impl.GameServerQueue;
 import fr.akiramc.shared.server.bukkit.queue.impl.UHCServerQueue;
+import fr.akiramc.shared.server.protocol.queue.AddPlayerGameQueuePacket;
+import fr.akiramc.shared.server.protocol.queue.AddPlayerUHCQueuePacket;
 import lombok.Getter;
 
 import java.util.*;
@@ -89,6 +92,16 @@ public class ClientQueueHandler implements QueueHandler {
     @Override
     public boolean isInGameQueue(UUID player) {
         return this.getGameQueue(player) != null;
+    }
+
+    @Override
+    public void addPlayerUHCQueue(UUID player, String serverId) {
+        api.getProtocolHandler().sendPacket(new AddPlayerUHCQueuePacket(player, serverId));
+    }
+
+    @Override
+    public void addPlayerGameQueue(UUID player, MiniGameGameMode gameMode) {
+        api.getProtocolHandler().sendPacket(new AddPlayerGameQueuePacket(player, gameMode.getServiceName()));
     }
 
     @Override

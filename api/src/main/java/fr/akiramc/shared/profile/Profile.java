@@ -4,12 +4,15 @@ import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
+import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
+import fr.akiramc.shared.profile.modules.prestige.ProfilePrestige;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
+import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
 
 import java.util.Collection;
@@ -46,6 +49,12 @@ public interface Profile {
 
     ProfileHeads getHeads();
 
+    ProfileStaff getStaff();
+
+    ProfilePrestige getPrestige();
+
+    ProfileCoins getCoins();
+
     long getLastSeen();
 
     void setLastSeen(long lastSeen);
@@ -57,10 +66,6 @@ public interface Profile {
     long getPlayTime();
 
     void setPlayTime(long playTime);
-
-    int getCoins();
-
-    void setCoins(int hosts);
 
     int getHosts();
 
@@ -80,15 +85,15 @@ public interface Profile {
 
     void setNewIp(String ip);
 
-    boolean isStaff();
-
-    void setStaff(boolean staff);
-
     long getLastCreatedServerTime();
 
     void setLastCreatedServerTime(long lastCreatedServerTime);
 
-    String getTexture();
+    String getTextureValue();
 
-    void setTexture(String texture);
+    void setTextureValue(String texture);
+
+    String getTextureSignature();
+
+    void setTextureSignature(String textureSignature);
 }

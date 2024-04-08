@@ -1,10 +1,8 @@
-package fr.akiramc.shared.profile.heads;
+package fr.akiramc.shared.profile.modules.heads;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.profile.modules.heads.HeadData;
-import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -45,7 +43,7 @@ public class ClientProfileHeads implements ProfileHeads, DataSerializable {
 
     @Override
     public Collection<HeadData> getFoundHeads(String eventId) {
-        return null;
+        return Collections.unmodifiableCollection(foundHeads.getOrDefault(eventId, new ArrayList<>()));
     }
 
     @Override
@@ -66,5 +64,15 @@ public class ClientProfileHeads implements ProfileHeads, DataSerializable {
         if (foundHeads.containsKey(eventId)) {
             foundHeads.get(eventId).remove((ClientHeadData) head);
         }
+    }
+
+    @Override
+    public HeadData getHead(String eventId, int headId) {
+        for (ClientHeadData head : foundHeads.getOrDefault(eventId, new ArrayList<>())) {
+            if (head.getId() == headId) {
+                return head;
+            }
+        }
+        return null;
     }
 }

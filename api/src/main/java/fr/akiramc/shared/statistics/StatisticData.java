@@ -41,6 +41,14 @@ public interface StatisticData {
 
     void setPlayTime(long playTime);
 
+    float getDamageDealt();
+
+    void setDamageDealt(float damageDealt);
+
+    float getDamageTaken();
+
+    void setDamageTaken(float damageTaken);
+
     Collection<String> getPlayerDeaths();
 
     void addPlayerDeath(String playerDeath);
