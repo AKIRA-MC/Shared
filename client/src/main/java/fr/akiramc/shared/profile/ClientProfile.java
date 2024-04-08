@@ -69,7 +69,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private UUID guildId = null;
     private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
 
-    private long lastCreatedServerTime = -1;
+    private long createdHostTime = -1;
 
     @SerializedName("texture")
     private String textureValue = null;
@@ -177,7 +177,7 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeLong(guildId == null ? 0L : guildId.getMostSignificantBits());
         output.writeLong(guildId == null ? 0L : guildId.getLeastSignificantBits());
 
-        output.writeLong(lastCreatedServerTime);
+        output.writeLong(createdHostTime);
 
         ObjectDataHelper.writeString(output, textureValue == null ? "$undefined" : textureValue);
         ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
@@ -227,7 +227,7 @@ public class ClientProfile implements Profile, DataSerializable {
             this.guildId = guildId;
         }
 
-        lastCreatedServerTime = input.readLong();
+        createdHostTime = input.readLong();
 
         String textureValue = ObjectDataHelper.readString(input);
         if (textureValue.equals("$undefined")) {
