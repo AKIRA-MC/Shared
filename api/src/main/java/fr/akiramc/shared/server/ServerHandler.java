@@ -68,7 +68,7 @@ public interface ServerHandler {
 
     GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                         long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
-                                        MiniGameGameState gameState);
+                                        MiniGameGameState gameState, String hostName, UUID hostUniqueId, List<String> whitelist);
 
     void deleteServer(String serverName) throws IllegalArgumentException;
 

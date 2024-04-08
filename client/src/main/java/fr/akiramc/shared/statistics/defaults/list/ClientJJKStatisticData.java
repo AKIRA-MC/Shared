@@ -18,6 +18,8 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
     private int extensionsReceived = 0;
     private int extensionsGiven = 0;
     private int corpsesReported = 0;
+    private float damageDealt = 0;
+    private float damageTaken = 0;
 
     @Override
     public void writeRolesData(DataOutput output) throws IOException {

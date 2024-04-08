@@ -1,5 +1,10 @@
 package fr.akiramc.shared.guild;
 
+import fr.akiramc.shared.guild.modules.banner.GuildBanner;
+import fr.akiramc.shared.guild.modules.data.GuildData;
+import fr.akiramc.shared.guild.modules.member.GuildMember;
+import fr.akiramc.shared.guild.modules.member.prestige.PrestigeType;
+
 import java.util.Collection;
 import java.util.UUID;
 
@@ -14,11 +19,11 @@ public interface Guild {
 
     void setTag(String tag);
 
-    int getExperience();
-
-    void setExperience(int experience);
-
     long getCreationDate();
+
+    GuildBanner getBanner();
+
+    GuildData getData();
 
     Collection<GuildMember> getMembers();
 
@@ -28,11 +33,9 @@ public interface Guild {
 
     void removeMember(UUID uniqueId);
 
-    void setRole(UUID uniqueId, GuildRole role);
-
-    void setTag(UUID uniqueId, String tag);
-
     GuildMember getLeader();
+
+    PrestigeType getPrestigeType();
 
     Collection<UUID> getInvites();
 

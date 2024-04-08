@@ -1,5 +1,6 @@
 package fr.akiramc.shared.server.bukkit.queue;
 
+import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
 import fr.akiramc.shared.server.bukkit.queue.impl.GameServerQueue;
 import fr.akiramc.shared.server.bukkit.queue.impl.UHCServerQueue;
 
@@ -25,6 +26,10 @@ public interface QueueHandler {
     boolean isInUHCQueue(UUID player);
 
     boolean isInGameQueue(UUID player);
+
+    void addPlayerUHCQueue(UUID player, String serverId);
+
+    void addPlayerGameQueue(UUID player, MiniGameGameMode gameMode);
 
     List<ServerQueue> getQueues(UUID player);
 

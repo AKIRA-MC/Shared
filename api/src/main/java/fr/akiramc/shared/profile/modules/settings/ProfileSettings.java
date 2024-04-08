@@ -20,4 +20,8 @@ public interface ProfileSettings {
     boolean isGameNotifications();
 
     void setGameNotifications(boolean gameNotifications);
+
+    VisibilitySettings getVisibilitySettings();
+
+    void setVisibilitySettings(VisibilitySettings visibilitySettings);
 }

@@ -46,7 +46,6 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     private void loadHistoryResult(Consumer<HistoryData<?>> consumer, UUID uniqueId) {
-        long startTime = System.currentTimeMillis();
         if (this.historyCache.containsKey(uniqueId)) {
             try {
                 this.historyCache.getAsync(uniqueId).thenAccept(consumer).exceptionally(throwable -> {
@@ -64,15 +63,14 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     private void loadFromMongo(Consumer<HistoryData<?>> consumer, UUID uniqueId) {
-        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace)
-                .subscribe(clientHistory -> {
-                    if (clientHistory != null) {
-                        consumer.accept(clientHistory);
-                        this.historyCache.putAsync(uniqueId, clientHistory);
-                    } else {
-                        consumer.accept(null);
-                    }
-                });
+        this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace).subscribe(clientHistory -> {
+            if (clientHistory != null) {
+                consumer.accept(clientHistory);
+                this.historyCache.putAsync(uniqueId, clientHistory);
+            } else {
+                consumer.accept(null);
+            }
+        });
     }
 
     @Override
