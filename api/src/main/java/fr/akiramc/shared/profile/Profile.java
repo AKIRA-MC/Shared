@@ -85,9 +85,9 @@ public interface Profile {
 
     void setNewIp(String ip);
 
-    long getLastCreatedServerTime();
+    long getCreatedHostTime();
 
-    void setLastCreatedServerTime(long lastCreatedServerTime);
+    void setCreatedHostTime(long createdHostTime);
 
     String getTextureValue();
 
