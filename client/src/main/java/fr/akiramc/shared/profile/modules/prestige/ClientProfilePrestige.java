@@ -15,7 +15,7 @@ import java.io.IOException;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ClientProfilePrestige implements ProfilePrestige, DataSerializable {
-    private static final int BASE_EXPERIENCE_NEEDED = 1000;
+    private static final int BASE_EXPERIENCE_NEEDED = 100;
 
     private int level = 1;
     private int experience = 0;
@@ -50,6 +50,10 @@ public class ClientProfilePrestige implements ProfilePrestige, DataSerializable 
     }
 
     private int calculateExperienceNeeded(int level) {
-        return (int) (BASE_EXPERIENCE_NEEDED * Math.pow(level, 1.5));
+        if(level >= 50){
+            return 600;
+        }
+
+        return BASE_EXPERIENCE_NEEDED + (level * 10);
     }
 }
