@@ -105,7 +105,7 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (!currentIp.equals(hash)) {
             currentIp = hash;
-            if(!ips.contains(hash)) {
+            if (!ips.contains(hash)) {
                 ips.add(hash);
             }
             this.updateAlts();
@@ -259,6 +259,18 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (heads == null) {
             heads = new ClientProfileHeads();
+        }
+
+        if (staff == null) {
+            staff = new ClientProfileStaff();
+        }
+
+        if (prestige == null) {
+            prestige = new ClientProfilePrestige();
+        }
+
+        if (coins == null) {
+            coins = new ClientProfileCoins();
         }
     }
 
