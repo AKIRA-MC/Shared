@@ -26,7 +26,7 @@ jobs:
 
   coding-style:
     name: Check Java Code Style
-    needs: [ setup-java, setup-maven ]
+    needs: [ setup-java ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
