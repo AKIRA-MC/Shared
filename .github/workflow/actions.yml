@@ -1,0 +1,91 @@
+name: 'AKIRA Actions'
+
+on:
+  push:
+    branches: [ '**' ]
+  pull_request:
+    branches: [ 'main' ]
+
+jobs:
+  setup-java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout
+      - name: Setup Java 17
+        uses: actions/setup-java@v2
+        with:
+          distribution: 'adopt'
+          java-version: '17'
+
+  coding-style:
+    name: Check Java Code Style
+    needs: [ setup-java ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+      - name: Run Checkstyle
+        run: |
+          wget https://github.com/checkstyle/checkstyle/releases/download/checkstyle-9.2/checkstyle-9.2-all.jar
+          wget http://37.60.240.160/coding-style.xml -O coding-style.xml
+          output=$(java -jar checkstyle-9.2-all.jar -c coding-style.xml .)
+          if [ $? -eq 0 ]; then
+            echo "Checkstyle passed."
+          else
+            echo "$output"
+            echo "::error::Checkstyle found errors."
+            exit 1
+          fi
+
+  build:
+    name: Build with Maven
+    needs: [ setup-java, coding-style ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with Maven
+        run: mvn package
+      - name: Check Build Status
+        run: |
+          if [ $? -eq 0 ]; then
+            echo "Build successful."
+          else
+            echo "::error::Build failed."
+            exit 1
+          fi  
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    name: Deploy to GitHub Pages
+    needs: [ build ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create and Configure settings.xml
+        run: |
+          cat << EOF > settings.xml
+          <settings>
+            <servers>
+              <server>
+                <id>akira-repos-api</id>
+                <username>${{ secrets.NEXUS_USER_NAME }}</username>
+                <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
+              </server>
+              <server>
+                <id>akira-repos-releases</id>
+                <username>${{ secrets.NEXUS_USER_NAME }}</username>
+                <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+      - name: Deploy to Nexus Repository
+        run: mvn deploy --settings settings.xml
+      - name: Check Deployment Status
+        run: |
+          if [ $? -eq 0 ]; then
+            echo "Deployment to Nexus Repository successful."
+          else
+            echo "::error::Deployment to Nexus Repository failed."
+            exit 1
+          fi
