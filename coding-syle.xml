@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+"https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+
+    <!-- Basic Checks -->
+    <module name="TreeWalker">
+        <!-- Checks for whitespace -->
+        <module name="WhitespaceAround"/>
+        <module name="NoWhitespaceAfter"/>
+        <module name="NoWhitespaceBefore"/>
+
+        <!-- Naming conventions -->
+        <module name="TypeName">
+            <property name="format" value="^[A-Z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="ParameterName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="LocalVariableName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="MemberName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$"/>
+        </module>
+        <module name="ConstantName">
+            <property name="format" value="^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$"/>
+        </module>
+
+        <!-- Size Violations -->
+        <module name="MethodLength">
+            <property name="max" value="200"/>
+        </module>
+
+        <!-- Misc -->
+        <module name="RedundantImport"/>
+        <module name="LeftCurly"/>
+        <module name="RightCurly"/>
+        <module name="JavadocMethod"/>
+
+        <!-- Prohibit multiple statements on the same line -->
+        <module name="OneStatementPerLine"/>
+    </module>
+
+    <module name="RegexpSingleline">
+        <property name="format" value="^\s*(if|while)\s*\([^;]*\)\s*.*;.*$"/>
+        <property name="message" value="Semicolon should not be on the same line as the control structure, except within parentheses"/>
+    </module>
+
+    <module name="RegexpSingleline">
+        <property name="format" value="^\s*for\s*\([^\)]*\)\s*[^{;].*;$"/>
+        <property name="message" value="Single-line 'for' loop bodies are not allowed on the same line as the control structure"/>
+    </module>
+
+    <module name="RegexpSingleline">
+        <property name="format" value="\s+$"/>
+        <property name="message" value="Trailing whitespace"/>
+    </module>
+
+    <module name="RegexpSingleline">
+        <property name="format" value="^\s*else\s+[^{].*$"/>
+        <property name="message" value="Else statement should not be on the same line as code"/>
+    </module>
+
+    <module name="RegexpMultiline">
+        <property name="format" value="^\s*\n(\s*\n)+"/>
+        <property name="message" value="Consecutive blank lines"/>
+    </module>
+
+    <module name="LineLength">
+        <property name="max" value="155"/>
+    </module>
+</module>
