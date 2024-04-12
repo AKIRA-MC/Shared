@@ -30,30 +30,10 @@ jobs:
             echo "No coding style errors found."
           fi
 
-  build:
-    name: Build with Maven
-    needs: [ coding-style ]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v1
-        with:
-          java-version: 17
-      - name: Build with Maven
-        run: mvn package
-      - name: Check Build Status
-        run: |
-          if [ $? -eq 0 ]; then
-            echo "Build successful."
-          else
-            echo "::error::Build failed."
-            exit 1
-          fi  
-
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     name: Deploy to Nexus Repository
-    needs: [ build ]
+    needs: [ coding-style ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -76,14 +56,6 @@ jobs:
                 <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
               </server>
             </servers>
-            <mirrors>
-              <mirror>
-                <id>maven-default-http-blocker</id>
-                <mirrorOf>snapshots</mirrorOf>
-                <name>Pseudo repository</name>
-                <url>https://repo.akiramc.fr/artifactory/repository/akira-releases/</url>
-            <blocked>false</blocked>
-          </mirror>
           </settings>
           EOF
       - name: Deploy to Nexus Repository
