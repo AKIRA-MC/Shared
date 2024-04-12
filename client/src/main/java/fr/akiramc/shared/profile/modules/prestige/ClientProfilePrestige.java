@@ -50,7 +50,7 @@ public class ClientProfilePrestige implements ProfilePrestige, DataSerializable 
     }
 
     private int calculateExperienceNeeded(int level) {
-        if(level >= 50){
+        if (level >= 50) {
             return 600;
         }
 

@@ -53,7 +53,7 @@ public class ClientGameServerQueue extends ClientServerQueue implements GameServ
                 continue;
             }
 
-            if (server.isHostedGame()){
+            if (server.isHostedGame()) {
                 continue;
             }
 

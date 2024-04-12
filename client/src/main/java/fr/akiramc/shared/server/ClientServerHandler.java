@@ -113,8 +113,8 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
-                                                 long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
+    public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+                                                 int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                  Map<UUID, String> playersRank) {
         return new ClientLobbyServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
                 bukkitServerType, playersRank);
@@ -139,7 +139,7 @@ public class ClientServerHandler implements ServerHandler {
     public GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                MiniGameGameMode gameMode, MiniGameGameState gameState, String hostName, UUID hostUniqueId,
-                                                  List<String> whitelist) {
+                                               List<String> whitelist) {
         return new ClientGameServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 gameMode, gameState, hostName, hostUniqueId, whitelist);
     }

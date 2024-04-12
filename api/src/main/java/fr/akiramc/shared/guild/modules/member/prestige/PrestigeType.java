@@ -1,6 +1,5 @@
 package fr.akiramc.shared.guild.modules.member.prestige;
 
-
 public enum PrestigeType {
     REDSTONE_IV("Redstone IV", "§c", 1000),
     REDSTONE_III("Redstone III", "§c", 2000),
@@ -33,9 +32,7 @@ public enum PrestigeType {
     OBSIDIAN_IV("Obsidian IV", "§5", 29000),
     OBSIDIAN_III("Obsidian III", "§5", 30000),
     OBSIDIAN_II("Obsidian II", "§5", 31000),
-    OBSIDIAN_I("Obsidian I", "§5", 32000),
-
-    ;
+    OBSIDIAN_I("Obsidian I", "§5", 32000);
 
     private final String name;
     private final String color;
