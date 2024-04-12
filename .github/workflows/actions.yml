@@ -55,9 +55,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build with Maven
-        uses: actions/setup-java@v4
-        with:
-          java-version: '17'
         run: mvn package
       - name: Check Build Status
         run: |
