@@ -8,6 +8,7 @@ on:
 
 jobs:
   setup-java:
+    name: Setup Java 17
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,11 +28,11 @@ jobs:
         run: |
           wget https://github.com/checkstyle/checkstyle/releases/download/checkstyle-9.2/checkstyle-9.2-all.jar
           wget http://37.60.240.160/coding-style.xml -O coding-style.xml
-          output=$(java -jar checkstyle-9.2-all.jar -c coding-style.xml .)
+          java -jar checkstyle-9.2-all.jar -c coding-style.xml . > checkstyle_output.txt 2>&1
           if [ $? -eq 0 ]; then
             echo "Checkstyle passed."
           else
-            echo "$output"
+            cat checkstyle_output.txt
             echo "::error::Checkstyle found errors."
             exit 1
           fi
