@@ -21,8 +21,22 @@ jobs:
         run: echo "JAVA_HOME=$(echo ${{ env.JAVA_HOME }})" >> $GITHUB_ENV
       - name: Print Java Version
         run: java -version
+
+  setup-maven:
+    name: Setup Maven
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Maven
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+      - name: Set up Maven
+        uses: apache/maven-setup@v4
+        with:
+          maven-version: '3.8.4'
       - name: Print Maven Version
-        run: mvn --version
+        run: mvn -version
+
 
   coding-style:
     name: Check Java Code Style
@@ -55,6 +69,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build with Maven
+        with:
+          java-version: '17'
         run: mvn package
       - name: Check Build Status
         run: |
