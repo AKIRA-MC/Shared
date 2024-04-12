@@ -20,7 +20,7 @@
     <repositories>
         <repository>
             <id>akira-repos-releases</id>
-            <url>https://repo.akiramc.fr/repository/akira-releases/</url>
+            <url>http://37.60.240.160:8081/repository/akira-releases/</url>
         </repository>
     </repositories>
 
