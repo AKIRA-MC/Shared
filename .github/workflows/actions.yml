@@ -32,8 +32,9 @@ jobs:
           if [ $? -eq 0 ]; then
             echo "Checkstyle passed."
           else
-            cat checkstyle_output.txt
-            echo "::error::Checkstyle found errors."
+            while IFS= read -r line; do
+              echo "::error::Checkstyle violation: $line"
+            done < checkstyle_output.txt
             exit 1
           fi
 
