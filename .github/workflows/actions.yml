@@ -15,7 +15,7 @@ jobs:
       - name: Run Checkstyle
         run: |
           wget https://github.com/checkstyle/checkstyle/releases/download/checkstyle-9.2/checkstyle-9.2-all.jar
-          wget http://37.60.240.160/coding-style.xml -O coding-style.xml
+          wget https://static.akiramc.fr/coding-style.xml -O coding-style.xml
           java -jar checkstyle-9.2-all.jar -c coding-style.xml . > output.txt || true
       - name: Check Coding Style Errors
         run: |
@@ -81,7 +81,7 @@ jobs:
                 <id>maven-default-http-blocker</id>
                 <mirrorOf>snapshots</mirrorOf>
                 <name>Pseudo repository</name>
-                <url>http://37.60.240.160:8081/artifactory/kb-libs-snapshot</url>
+                <url>https://repo.akiramc.fr/artifactory/repository/akira-releases/</url>
             <blocked>false</blocked>
           </mirror>
           </settings>
