@@ -75,6 +75,15 @@ jobs:
                 <username>${{ secrets.NEXUS_USER_NAME }}</username>
                 <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
               </server>
+              <mirrors>
+                <mirror>
+                  <id>maven-default-http-blocker</id>
+                  <mirrorOf>external:dont-match-anything-mate:*</mirrorOf>
+                  <name>Pseudo repository to mirror external repositories initially using HTTP.</name>
+                  <url>http://0.0.0.0/</url>
+                  <blocked>false</blocked>
+                </mirror>
+              </mirrors>
             </servers>
           </settings>
           EOF
