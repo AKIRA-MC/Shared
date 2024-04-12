@@ -15,12 +15,10 @@ import java.io.IOException;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ClientGuildData implements GuildData, DataSerializable {
-
     private static final int BASE_EXPERIENCE = 1000;
 
     private int level = 1;
     private int experience = 0;
-
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {

@@ -46,8 +46,8 @@ public interface ServerHandler {
 
     String getServerId(int port);
 
-    PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
-                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType);
+    PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+                                                int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType);
 
     ServerUpdater getServerUpdater();
 
