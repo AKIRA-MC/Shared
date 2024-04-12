@@ -40,7 +40,7 @@ jobs:
 
   coding-style:
     name: Check Java Code Style
-    needs: [ setup-java ]
+    needs: [ setup-java, setup-maven ]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -69,8 +69,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build with Maven
-        with:
-          java-version: '17'
         run: mvn package
       - name: Check Build Status
         run: |
