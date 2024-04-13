@@ -102,6 +102,8 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
         protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
 
+        if (true) return;
+
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
         protocolHandler.registerAdapter(GrantListMenuPacket.class, null);
