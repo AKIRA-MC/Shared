@@ -47,12 +47,12 @@ jobs:
           <settings>
             <servers>
               <server>
-                <id>akira-repos-api</id>
+                <id>akira-repos-api-mirror</id>
                 <username>${{ secrets.NEXUS_USER_NAME }}</username>
                 <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
               </server>
               <server>
-                <id>akira-repos-releases</id>
+                <id>akira-repos-releases-mirror</id>
                 <username>${{ secrets.NEXUS_USER_NAME }}</username>
                 <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
               </server>
