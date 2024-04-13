@@ -57,6 +57,32 @@ jobs:
                 <password>${{ secrets.NEXUS_USER_PASSWORD }}</password>
               </server>
             </servers>
+            <mirrors>
+              <mirror>
+                <id>akira-api-mirror</id>
+                <mirrorOf>akira-api</mirrorOf>
+                <url>http://repo.akiramc.fr/repository/akira-api/</url>
+                <blocked>false</blocked>
+                <releases>
+                  <enabled>true</enabled>
+                </releases>
+                <snapshots>
+                  <enabled>true</enabled>
+                </snapshots>
+              </mirror>
+              <mirror>
+                <id>akira-releases-mirror</id>
+                <mirrorOf>akira-releases</mirrorOf>
+                <url>http://repo.akiramc.fr/repository/akira-releases/</url>
+                <blocked>false</blocked>
+                <releases>
+                  <enabled>true</enabled>
+                </releases>
+                <snapshots>
+                  <enabled>true</enabled>
+                </snapshots>
+              </mirror>
+            </mirrors>
           </settings>
           EOF
       - name: Deploy to Nexus Repository
