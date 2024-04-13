@@ -59,8 +59,8 @@ jobs:
             </servers>
             <mirrors>
               <mirror>
-                <id>akira-api-mirror</id>
-                <mirrorOf>akira-api</mirrorOf>
+                <id>akira-repos-api-mirror</id>
+                <mirrorOf>akira-repos-api</mirrorOf>
                 <url>http://repo.akiramc.fr/repository/akira-api/</url>
                 <blocked>false</blocked>
                 <releases>
@@ -71,8 +71,8 @@ jobs:
                 </snapshots>
               </mirror>
               <mirror>
-                <id>akira-releases-mirror</id>
-                <mirrorOf>akira-releases</mirrorOf>
+                <id>akira-repos-releases-mirror</id>
+                <mirrorOf>akira-repos-releases</mirrorOf>
                 <url>http://repo.akiramc.fr/repository/akira-releases/</url>
                 <blocked>false</blocked>
                 <releases>
