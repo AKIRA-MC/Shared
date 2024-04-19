@@ -3,6 +3,7 @@ package fr.akiramc.shared.rank;
 public class RankWeight {
     public static final int PLAYER = 0;
     public static final int VIP = 1;
+    public static final int VIP_PLUS = 4;
     public static final int MOD_TEST = 25;
     public static final int MOD = 26;
     public static final int STAFF = 20;
