@@ -1,6 +1,5 @@
 package fr.akiramc.shared.profile;
 
-import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
@@ -24,6 +23,9 @@ public class ClientProfileHandler implements ProfileHandler {
     private final IMap<String, UUID> discordToUUIDCache;
     private final IMap<Integer, UUID> discordCodeToUUIDCache;
     private final IMap<String, String> nameToTextureCache;
+
+    private final Map<String, ClientProfile> disguiseFakeProfiles = new HashMap<>();
+    private final Map<UUID, ClientProfile> disguiseFakeProfilesUniqueId = new HashMap<>();
 
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -56,6 +58,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public Profile getProfile(String name) {
+        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
+            return disguiseFakeProfiles.get(name.toLowerCase());
+        }
+
         for (Profile value : onlineProfiles.values()) {
             if (value.getName().equalsIgnoreCase(name)) {
                 return value;
@@ -78,12 +84,22 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void loadProfileTexture(String name, Consumer<String> consumer) {
+        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
+            consumer.accept(disguiseFakeProfiles.get(name.toLowerCase()).getTextureValue());
+            return;
+        }
+
         nameToTextureCache.getAsync(name.toLowerCase()).thenAccept(consumer);
     }
 
     @Override
     public String getProfileTexture(String name) {
-        return nameToTextureCache.get(name.toLowerCase());
+        String lowerCaseName = name.toLowerCase();
+        if (disguiseFakeProfiles.containsKey(lowerCaseName)) {
+            return disguiseFakeProfiles.get(lowerCaseName).getTextureValue();
+        }
+
+        return nameToTextureCache.get(lowerCaseName);
     }
 
     @Override
@@ -108,7 +124,6 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public void saveProfile(Profile profile) {
         ClientProfile clientProfile = (ClientProfile) profile;
-        long ms = System.currentTimeMillis();
         this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
 
         if (!clientAPI.getServerHandler().isPlayerOnline(profile.getUniqueId())) {
@@ -120,7 +135,11 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void loadProfile(String name, Consumer<Profile> consumer) {
-        long startTime = System.currentTimeMillis();
+        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
+            consumer.accept(disguiseFakeProfiles.get(name.toLowerCase()));
+            return;
+        }
+
         for (Map.Entry<UUID, Profile> entry : onlineProfiles.entrySet()) {
             Profile profile = entry.getValue();
 
@@ -159,6 +178,10 @@ public class ClientProfileHandler implements ProfileHandler {
             return "Console";
         }
 
+        if (disguiseFakeProfilesUniqueId.containsKey(uuid)) {
+            return disguiseFakeProfilesUniqueId.get(uuid).getName();
+        }
+
         if (this.onlineProfiles.containsKey(uuid)) {
             return this.onlineProfiles.get(uuid).getName();
         }
@@ -168,6 +191,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public UUID getUniqueId(String name) {
+        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
+            return disguiseFakeProfiles.get(name.toLowerCase()).getUniqueId();
+        }
+
         return this.nameToUUIDCache.get(name.toLowerCase());
     }
 
@@ -185,6 +212,11 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void loadProfile(UUID uniqueId, Consumer<Profile> consumer) {
+        if (disguiseFakeProfilesUniqueId.containsKey(uniqueId)) {
+            consumer.accept(disguiseFakeProfilesUniqueId.get(uniqueId));
+            return;
+        }
+
         if (this.onlineProfiles.containsKey(uniqueId)) {
             consumer.accept(this.onlineProfiles.get(uniqueId));
             return;
@@ -195,6 +227,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public ClientProfile loadProfile(UUID uniqueId) {
+        if (disguiseFakeProfilesUniqueId.containsKey(uniqueId)) {
+            return disguiseFakeProfilesUniqueId.get(uniqueId);
+        }
+
         if (this.onlineProfiles.containsKey(uniqueId)) {
             return (ClientProfile) this.onlineProfiles.get(uniqueId);
         }
@@ -217,6 +253,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public Profile loadProfile(String name) {
+        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
+            return disguiseFakeProfiles.get(name.toLowerCase());
+        }
+
         UUID uniqueId = this.nameToUUIDCache.get(name.toLowerCase());
         if (uniqueId != null) {
             return this.loadProfile(uniqueId);

@@ -5,6 +5,7 @@ import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
+import fr.akiramc.shared.profile.modules.disguise.ProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ProfileHistory;
@@ -14,6 +15,7 @@ import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
+import fr.akiramc.shared.rank.Rank;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -24,6 +26,8 @@ public interface Profile {
     String getName();
 
     void setName(String name);
+
+    String getDisplayName();
 
     String getCurrentIp();
 
@@ -54,6 +58,8 @@ public interface Profile {
     ProfilePrestige getPrestige();
 
     ProfileCoins getCoins();
+
+    ProfileDisguise getDisguise();
 
     long getLastSeen();
 
@@ -96,4 +102,12 @@ public interface Profile {
     String getTextureSignature();
 
     void setTextureSignature(String textureSignature);
+
+    String getDisplayPrefix();
+
+    Rank getDisplayRank();
+
+    String getDisplayTextureValue();
+
+    String getDisplayTextureSignature();
 }

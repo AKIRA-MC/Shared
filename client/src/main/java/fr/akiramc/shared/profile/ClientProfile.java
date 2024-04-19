@@ -13,6 +13,7 @@ import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
+import fr.akiramc.shared.profile.modules.disguise.ClientProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
@@ -22,6 +23,7 @@ import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
+import fr.akiramc.shared.rank.Rank;
 import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
@@ -59,6 +61,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileCoins coins = new ClientProfileCoins();
     private ClientProfileHeads heads = new ClientProfileHeads();
     private ClientProfileStaff staff = new ClientProfileStaff();
+    private ClientProfileDisguise disguise = new ClientProfileDisguise();
 
     private long lastSeen = -1L;
     private long firstSeen = -1L;
@@ -166,6 +169,7 @@ public class ClientProfile implements Profile, DataSerializable {
         prestige.writeData(output);
         coins.writeData(output);
         staff.writeData(output);
+        disguise.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -207,6 +211,7 @@ public class ClientProfile implements Profile, DataSerializable {
         prestige.readData(input);
         coins.readData(input);
         staff.readData(input);
+        disguise.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
@@ -284,8 +289,48 @@ public class ClientProfile implements Profile, DataSerializable {
         }
 
         ClientProfile that = (ClientProfile) o;
-
         return uniqueId.equals(that.uniqueId);
+    }
+
+    @Override
+    public String getDisplayName() {
+        return disguise.isDisguised() ? disguise.getName() : name;
+    }
+
+    @Override
+    public String getDisplayPrefix() {
+        if (disguise.isDisguised()) {
+            return API.getRankHandler().getDefaultGrant().getRank().getPrefix();
+        }
+
+        return ranks.getActiveGrant().getRank().getPrefix();
+    }
+
+    @Override
+    public Rank getDisplayRank() {
+        if (disguise.isDisguised()) {
+            return API.getRankHandler().getDefaultGrant().getRank();
+        }
+
+        return ranks.getActiveGrant().getRank();
+    }
+
+    @Override
+    public String getDisplayTextureSignature() {
+        if (disguise.isDisguised()) {
+            return disguise.getTextureSignature();
+        }
+
+        return textureSignature;
+    }
+
+    @Override
+    public String getDisplayTextureValue() {
+        if (disguise.isDisguised()) {
+            return disguise.getTextureValue();
+        }
+
+        return textureValue;
     }
 
     @Override
