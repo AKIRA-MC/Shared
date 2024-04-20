@@ -26,6 +26,7 @@ public class ClientProfileHandler implements ProfileHandler {
 
     private final Map<String, ClientProfile> disguiseFakeProfiles = new HashMap<>();
     private final Map<UUID, ClientProfile> disguiseFakeProfilesUniqueId = new HashMap<>();
+    private final Map<UUID, UUID> disguiseToRealProfile = new HashMap<>();
 
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
