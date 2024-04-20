@@ -27,8 +27,10 @@ public class ClientTranslationHandler implements TranslationHandler {
     public void registerTranslation(Translatable translatable) {
         for (TranslatableLang lang : TranslatableLang.values()) {
             File translatedFile = new File(TRANSLATIONS_FOLDER, lang.getIdentifier() + File.separator + translatable.id());
-            if (lang == TranslatableLang.FR) continue;
-            if (!translatedFile.exists()) continue;
+            if (lang == TranslatableLang.FR)
+                continue;
+            if (!translatedFile.exists())
+                continue;
 
             FileReader reader = new FileReader(translatedFile);
             Translatable translated = MongoCollection.GSON.fromJson(reader, translatable.getClass());
