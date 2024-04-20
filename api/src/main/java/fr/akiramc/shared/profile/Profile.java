@@ -1,6 +1,7 @@
 package fr.akiramc.shared.profile;
 
 import fr.akiramc.shared.guild.Guild;
+import fr.akiramc.shared.i18n.TranslatableLang;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
@@ -112,4 +113,6 @@ public interface Profile {
     String getDisplayTextureSignature();
 
     boolean isDisguiseProfile();
+
+    TranslatableLang getLang();
 }

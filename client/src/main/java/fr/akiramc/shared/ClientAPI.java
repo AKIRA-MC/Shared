@@ -10,6 +10,8 @@ import fr.akiramc.shared.guild.protocol.update.GuildUpdateListener;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.history.ClientHistoryHandler;
+import fr.akiramc.shared.i18n.ClientTranslationHandler;
+import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.ClientProfileHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
@@ -71,6 +73,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientReportHandler reportHandler;
 
     private final ListeningScheduledExecutorService executorService;
+    private final TranslationHandler translationHandler;
 
     public ClientAPI(Logger logger) {
         instance = this;
@@ -78,6 +81,7 @@ public class ClientAPI implements API.Implementation {
         this.logger = logger;
         this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
 
+        this.translationHandler = new ClientTranslationHandler();
         this.mongoHandler = new MongoHandler(this);
         this.hazelcastHandler = new HazelcastHandler(this);
 

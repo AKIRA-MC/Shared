@@ -8,6 +8,7 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
+import fr.akiramc.shared.i18n.TranslatableLang;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
@@ -77,6 +78,8 @@ public class ClientProfile implements Profile, DataSerializable {
     @SerializedName("texture")
     private String textureValue = null;
     private String textureSignature = null;
+
+    private TranslatableLang lang = TranslatableLang.FR;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
@@ -185,6 +188,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         ObjectDataHelper.writeString(output, textureValue == null ? "$undefined" : textureValue);
         ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
+
+        ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.getIdentifier());
     }
 
     @Override
@@ -247,6 +252,9 @@ public class ClientProfile implements Profile, DataSerializable {
         } else {
             this.textureSignature = textureSignature;
         }
+
+        String langId = ObjectDataHelper.readString(input);
+        lang = TranslatableLang.getFromIdentifier(langId);
     }
 
     public void postProcess() {
@@ -276,6 +284,10 @@ public class ClientProfile implements Profile, DataSerializable {
 
         if (coins == null) {
             coins = new ClientProfileCoins();
+        }
+
+        if (lang == null) {
+            lang = TranslatableLang.FR;
         }
     }
 

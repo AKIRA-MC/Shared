@@ -4,6 +4,9 @@ import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.antivpn.AntiVPNHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.history.HistoryHandler;
+import fr.akiramc.shared.i18n.Translatable;
+import fr.akiramc.shared.i18n.TranslatableLang;
+import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -83,6 +86,14 @@ public class API {
         return implementation.getReportHandler();
     }
 
+    public static <T extends Translatable> T translation(Class<T> clazz, TranslatableLang lang) {
+        return implementation.getTranslationHandler().translation(clazz, lang);
+    }
+
+    public static TranslationHandler getTranslationHandler() {
+        return implementation.getTranslationHandler();
+    }
+
     public interface Implementation {
         Logger getLogger();
 
@@ -111,5 +122,7 @@ public class API {
         TwoFactorHandler getTwoFactorHandler();
 
         ReportHandler getReportHandler();
+
+        TranslationHandler getTranslationHandler();
     }
 }
