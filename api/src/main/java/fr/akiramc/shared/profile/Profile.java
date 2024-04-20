@@ -110,4 +110,6 @@ public interface Profile {
     String getDisplayTextureValue();
 
     String getDisplayTextureSignature();
+
+    boolean isDisguiseProfile();
 }

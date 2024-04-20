@@ -334,6 +334,11 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     @Override
+    public boolean isDisguiseProfile() {
+        return ClientAPI.getInstance().getProfileHandler().getDisguiseFakeProfilesUniqueId().containsKey(this.uniqueId);
+    }
+
+    @Override
     public int hashCode() {
         return uniqueId.hashCode();
     }

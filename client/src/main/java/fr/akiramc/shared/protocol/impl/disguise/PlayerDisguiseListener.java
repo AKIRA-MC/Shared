@@ -31,5 +31,6 @@ public class PlayerDisguiseListener implements PacketListener {
 
         profileHandler.getDisguiseFakeProfiles().put(fakeProfile.getName().toLowerCase(), fakeProfile);
         profileHandler.getDisguiseFakeProfilesUniqueId().put(fakeProfile.getUniqueId(), fakeProfile);
+        profileHandler.getDisguiseToRealProfile().put(fakeProfile.getUniqueId(), packet.getPlayerId());
     }
 }
