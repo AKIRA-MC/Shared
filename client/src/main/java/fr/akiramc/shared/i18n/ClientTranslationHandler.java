@@ -1,7 +1,9 @@
 package fr.akiramc.shared.i18n;
 
+import com.google.common.base.Charsets;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
+import com.google.common.io.Files;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.profile.Profile;
 import lombok.SneakyThrows;
@@ -25,8 +27,15 @@ public class ClientTranslationHandler implements TranslationHandler {
     @Override
     @SneakyThrows
     public void registerTranslation(Translatable translatable) {
+        String updated = MongoCollection.GSON.toJson(translatable);
+        File file = new File(TRANSLATIONS_FOLDER, TranslatableLang.FR + File.separator + translatable.id() + ".json");
+        if (!file.exists())
+            file.createNewFile();
+
+        Files.write(updated, file, Charsets.UTF_8);
+
         for (TranslatableLang lang : TranslatableLang.values()) {
-            File translatedFile = new File(TRANSLATIONS_FOLDER, lang.getIdentifier() + File.separator + translatable.id());
+            File translatedFile = new File(TRANSLATIONS_FOLDER, lang.getIdentifier() + File.separator + translatable.id() + ".json");
             if (lang == TranslatableLang.FR)
                 continue;
             if (!translatedFile.exists())

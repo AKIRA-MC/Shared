@@ -7,6 +7,7 @@ import fr.akiramc.shared.history.HistoryHandler;
 import fr.akiramc.shared.i18n.Translatable;
 import fr.akiramc.shared.i18n.TranslatableLang;
 import fr.akiramc.shared.i18n.TranslationHandler;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -88,6 +89,10 @@ public class API {
 
     public static <T extends Translatable> T translation(Class<T> clazz, TranslatableLang lang) {
         return implementation.getTranslationHandler().translation(clazz, lang);
+    }
+
+    public static <T extends Translatable> T translation(Class<T> clazz, Profile profile) {
+        return implementation.getTranslationHandler().translation(clazz, profile);
     }
 
     public static TranslationHandler getTranslationHandler() {
