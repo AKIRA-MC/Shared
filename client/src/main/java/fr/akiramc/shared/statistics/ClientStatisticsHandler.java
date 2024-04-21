@@ -12,6 +12,8 @@ import java.util.function.Consumer;
 
 @Getter
 public class ClientStatisticsHandler implements StatisticsHandler {
+    public static final StatisticModel EMPTY_MODEL = new ClientStatisticModel(UUID.randomUUID());
+
     private final ClientAPI clientAPI;
 
     private final IMap<UUID, ClientStatisticModel> statisticsMap;
@@ -24,6 +26,11 @@ public class ClientStatisticsHandler implements StatisticsHandler {
 
     @Override
     public void loadModel(UUID playerId, Consumer<StatisticModel> consumer) {
+        if (clientAPI.getProfileHandler().getDisguiseFakeProfilesUniqueId().containsKey(playerId)) {
+            consumer.accept(EMPTY_MODEL);
+            return;
+        }
+
         if (!statisticsMap.containsKey(playerId)) {
             clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).toFuture().thenAccept(model -> {
                 if (model == null) {
