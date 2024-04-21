@@ -15,26 +15,11 @@ import java.util.List;
 
 @SuppressWarnings("unchecked")
 public class ClientTranslationHandler implements TranslationHandler {
-    private static final File TRANSLATIONS_FOLDER_NO = new File(".config/i18n");
-    private static final File TRANSLATIONS_FOLDER;
+    private static final File TRANSLATIONS_FOLDER = new File(".config/i18n");
     private final List<Translatable> translatables = new ArrayList<>();
     private final Table<String, TranslatableLang, Translatable> translations = HashBasedTable.create();
 
-    static {
-        if (!TRANSLATIONS_FOLDER_NO.exists()) {
-            TRANSLATIONS_FOLDER_NO.mkdirs();
-            TRANSLATIONS_FOLDER_NO.mkdir();
-        }
-
-        TRANSLATIONS_FOLDER = new File(TRANSLATIONS_FOLDER_NO
-                .getParentFile()
-                .getParentFile()
-                .getParentFile()
-                .getParentFile()
-                .getParentFile()
-                .getParentFile(),
-                "i18n");
-
+    public ClientTranslationHandler() {
         if (!TRANSLATIONS_FOLDER.exists()) {
             TRANSLATIONS_FOLDER.mkdirs();
             TRANSLATIONS_FOLDER.mkdir();
