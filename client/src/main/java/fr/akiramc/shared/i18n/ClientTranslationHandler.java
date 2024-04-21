@@ -26,6 +26,7 @@ import java.util.concurrent.Executors;
 public class ClientTranslationHandler implements TranslationHandler {
     private static final String BACKEND_URL = "http://localhost:9669/";
     private static final Gson GSON = new GsonBuilder()
+            .setPrettyPrinting()
             .registerTypeAdapterFactory(new PostProcessAdapterFactory())
             .create();
     private static final HttpClient CLIENT = HttpClient.newBuilder()
