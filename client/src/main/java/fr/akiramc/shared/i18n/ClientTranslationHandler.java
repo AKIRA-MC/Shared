@@ -33,6 +33,7 @@ public class ClientTranslationHandler implements TranslationHandler {
         File file = new File(TRANSLATIONS_FOLDER, TranslatableLang.FR.getIdentifier() + File.separator + translatable.id() + ".json");
 
         if (!file.exists()) {
+            file.getParentFile().mkdirs();
             file.createNewFile();
             Files.write(updated, file, Charsets.UTF_8);
         }
