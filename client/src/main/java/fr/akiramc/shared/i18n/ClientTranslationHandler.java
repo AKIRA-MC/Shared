@@ -20,15 +20,17 @@ public class ClientTranslationHandler implements TranslationHandler {
     private final Table<String, TranslatableLang, Translatable> translations = HashBasedTable.create();
 
     public ClientTranslationHandler() {
-        if (!TRANSLATIONS_FOLDER.exists())
+        if (!TRANSLATIONS_FOLDER.exists()) {
             TRANSLATIONS_FOLDER.mkdirs();
+            TRANSLATIONS_FOLDER.mkdir();
+        }
     }
 
     @Override
     @SneakyThrows
     public void registerTranslation(Translatable translatable) {
         String updated = MongoCollection.GSON.toJson(translatable);
-        File file = new File(TRANSLATIONS_FOLDER, TranslatableLang.FR + File.separator + translatable.id() + ".json");
+        File file = new File(TRANSLATIONS_FOLDER, TranslatableLang.FR.getIdentifier() + File.separator + translatable.id() + ".json");
 
         if (!file.exists()) {
             file.createNewFile();
