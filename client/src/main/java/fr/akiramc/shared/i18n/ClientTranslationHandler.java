@@ -1,54 +1,94 @@
 package fr.akiramc.shared.i18n;
 
-import com.google.common.base.Charsets;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
-import com.google.common.io.Files;
+import com.google.gson.*;
+import fr.akiramc.shared.i18n.model.GetLangTranslationModel;
+import fr.akiramc.shared.i18n.model.PostTranslationsModel;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.util.json.PostProcessAdapterFactory;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import lombok.SneakyThrows;
 
-import java.io.File;
-import java.io.FileReader;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executors;
 
 @SuppressWarnings("unchecked")
 public class ClientTranslationHandler implements TranslationHandler {
-    private static final File TRANSLATIONS_FOLDER = new File(".config/i18n");
+    private static final String BACKEND_URL = "http://localhost:9669/";
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapterFactory(new PostProcessAdapterFactory())
+            .create();
+    private static final HttpClient CLIENT = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .followRedirects(HttpClient.Redirect.ALWAYS)
+            .executor(Executors.newSingleThreadExecutor())
+            .build();
+
     private final List<Translatable> translatables = new ArrayList<>();
     private final Table<String, TranslatableLang, Translatable> translations = HashBasedTable.create();
 
-    public ClientTranslationHandler() {
-        if (!TRANSLATIONS_FOLDER.exists()) {
-            TRANSLATIONS_FOLDER.mkdirs();
-            TRANSLATIONS_FOLDER.mkdir();
-        }
-    }
+    public ClientTranslationHandler() { }
 
     @Override
     @SneakyThrows
     public void registerTranslation(Translatable translatable) {
-        String updated = MongoCollection.GSON.toJson(translatable);
-        File file = new File(TRANSLATIONS_FOLDER, TranslatableLang.FR.getIdentifier() + File.separator + translatable.id() + ".json");
+        String updated = GSON.toJson(translatable);
+        System.out.println(updated);
+        HttpRequest updateRequest = HttpRequest.newBuilder()
+                .uri(new URI(BACKEND_URL + translatable.id()))
+                .timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(updated))
+                .build();
 
-        if (!file.exists()) {
-            file.getParentFile().mkdirs();
-            file.createNewFile();
-            Files.write(updated, file, Charsets.UTF_8);
+        HttpResponse<String> updateResponse = CLIENT.send(updateRequest, HttpResponse.BodyHandlers.ofString());
+        if (updateResponse.statusCode() > 250) {
+            throw new RuntimeException("failed to call i18n backend");
         }
 
+        var update = GSON.fromJson(updateResponse.body(), PostTranslationsModel.class);
+        if (update == null) {
+            throw new RuntimeException("response body was null");
+        }
+
+        if (!update.found())
+            System.out.println(update.message());
+
         for (TranslatableLang lang : TranslatableLang.values()) {
-            File translatedFile = new File(TRANSLATIONS_FOLDER, lang.getIdentifier() + File.separator + translatable.id() + ".json");
             if (lang == TranslatableLang.FR)
                 continue;
-            if (!translatedFile.exists())
+
+            HttpRequest translationRequest = HttpRequest.newBuilder()
+                    .uri(new URI(BACKEND_URL + lang.identifier() + "/" + translatable.id()))
+                    .timeout(Duration.ofSeconds(5))
+                    .GET().build();
+
+            HttpResponse<String> translationResponse = CLIENT.send(translationRequest, HttpResponse.BodyHandlers.ofString());
+            if (translationResponse.statusCode() > 250) {
+                throw new RuntimeException("failed to call i18n backend");
+            }
+
+            var translation = GSON.fromJson(translationResponse.body(), GetLangTranslationModel.class);
+            if (translation == null) {
+                throw new RuntimeException("response body was null");
+            }
+
+            if (!translation.found()) {
+                System.out.println(translation.message());
                 continue;
+            }
 
-            FileReader reader = new FileReader(translatedFile);
-            Translatable translated = MongoCollection.GSON.fromJson(reader, translatable.getClass());
-            reader.close();
-
+            Translatable translated = GSON.fromJson(translation.data(), translatable.getClass());
             translations.put(translatable.id(), lang, translated);
         }
         this.translatables.add(translatable);
@@ -71,8 +111,7 @@ public class ClientTranslationHandler implements TranslationHandler {
 
     @Override
     public <T extends Translatable> T translation(Class<T> clazz, Profile profile) {
-        TranslatableLang lang = profile.getLang();
-        return translation(clazz, lang);
+        return translation(clazz, profile.getLang());
     }
 
     @Override
@@ -97,5 +136,4 @@ public class ClientTranslationHandler implements TranslationHandler {
 
         return translatable;
     }
-
 }

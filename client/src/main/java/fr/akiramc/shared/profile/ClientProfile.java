@@ -189,7 +189,7 @@ public class ClientProfile implements Profile, DataSerializable {
         ObjectDataHelper.writeString(output, textureValue == null ? "$undefined" : textureValue);
         ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
 
-        ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.getIdentifier());
+        ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.identifier());
     }
 
     @Override
