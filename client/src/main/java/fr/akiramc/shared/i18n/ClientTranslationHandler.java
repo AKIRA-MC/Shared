@@ -15,7 +15,7 @@ import java.util.List;
 
 @SuppressWarnings("unchecked")
 public class ClientTranslationHandler implements TranslationHandler {
-    private static final File TRANSLATIONS_FOLDER = new File("/home/Infrastructure/i18n");
+    private static final File TRANSLATIONS_FOLDER = new File("../../../../../i18n");
     private final List<Translatable> translatables = new ArrayList<>();
     private final Table<String, TranslatableLang, Translatable> translations = HashBasedTable.create();
 
