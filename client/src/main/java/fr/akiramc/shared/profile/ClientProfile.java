@@ -69,6 +69,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private long playTime = -1L;
 
     private int hosts = 0;
+    private int asHosts = 0;
 
     private UUID guildId = null;
     private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
@@ -178,6 +179,7 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeLong(firstSeen);
         output.writeLong(playTime);
         output.writeInt(hosts);
+        output.writeInt(asHosts);
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
@@ -222,6 +224,7 @@ public class ClientProfile implements Profile, DataSerializable {
         firstSeen = input.readLong();
         playTime = input.readLong();
         hosts = input.readInt();
+        asHosts = input.readInt();
 
         String discordId = ObjectDataHelper.readString(input);
         if (discordId.equals("$undefined")) {

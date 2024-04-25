@@ -53,7 +53,7 @@ public interface ServerHandler {
 
     void setServerUpdater(ServerUpdater serverUpdater);
 
-    void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer);
+    void createServer(String templateName, boolean privateServer, BiConsumer<Integer, String> portAndNameConsumer);
 
     LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                           long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
@@ -63,7 +63,7 @@ public interface ServerHandler {
                                       long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                       UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                       int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
-                                      List<String> whitelist, List<String> scenarios, List<UUID> players,
+                                      boolean privateServer, List<String> whitelist, List<String> scenarios, List<UUID> players,
                                       Map<UUID, UHCBlacklist> blacklists);
 
     GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
@@ -75,4 +75,10 @@ public interface ServerHandler {
     boolean isStopped();
 
     void setStopped(boolean stopped);
+
+    boolean isPrivateServer(int port);
+
+    boolean isPrivateServer(ServerData serverData);
+
+    void removeFromPrivateServers(int port);
 }

@@ -25,6 +25,7 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     private final int borderSize;
 
     private final boolean whitelisted;
+    private final boolean privateServer;
 
     private final List<String> whitelist;
     private final List<String> scenarios;
@@ -35,8 +36,8 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     public ClientUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode,
                                UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator, int gameDuration,
-                               int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, List<String> whitelist,
-                               List<String> scenarios, List<UUID> players, Map<UUID, ClientUHCBlacklist> blacklist) {
+                               int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, boolean privateServer,
+                               List<String> whitelist, List<String> scenarios, List<UUID> players, Map<UUID, ClientUHCBlacklist> blacklist) {
         super(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
         this.customName = customName;
         this.gameMode = gameMode;
@@ -49,6 +50,7 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
         this.timeUntilBorder = timeUntilBorder;
         this.borderSize = borderSize;
         this.whitelisted = whitelisted;
+        this.privateServer = privateServer;
         this.whitelist = whitelist;
         this.scenarios = scenarios;
         this.players = players;

@@ -4,8 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.statistics.defaults.list.ClientJJKStatisticData;
-import fr.akiramc.shared.statistics.defaults.list.JJKStatisticData;
+import fr.akiramc.shared.statistics.defaults.list.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -21,9 +20,12 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     private UUID playerId;
 
     // todo rename on database (maybe, this is season 0)
+    // update: do not rename unless you want to break the db
     private ClientJJKStatisticData roleJJKData;
 
     private final Map<Integer, ClientJJKStatisticData> roleJJKSeasonData = new HashMap<>();
+    private final Map<Integer, ClientWanoStatisticData> roleWanoSeasonData = new HashMap<>();
+    private final Map<Integer, ClientAllStarsStatisticData> roleAllStarsSeasonData = new HashMap<>();
 
     public ClientStatisticModel(UUID playerId) {
         this.playerId = playerId;
@@ -50,6 +52,34 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     }
 
     @Override
+    public WanoStatisticData getRoleWanoData(int season) {
+        if (season == 0) {
+            return null;
+        }
+
+        ClientWanoStatisticData data = roleWanoSeasonData.get(season);
+        if (data == null) {
+            data = new ClientWanoStatisticData();
+            roleWanoSeasonData.put(season, data);
+        }
+        return data;
+    }
+
+    @Override
+    public AllStarsStatisticData getRoleAllStarsData(int season) {
+        if (season == 0) {
+            return null;
+        }
+
+        ClientAllStarsStatisticData data = roleAllStarsSeasonData.get(season);
+        if (data == null) {
+            data = new ClientAllStarsStatisticData();
+            roleAllStarsSeasonData.put(season, data);
+        }
+        return data;
+    }
+
+    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(playerId.getMostSignificantBits());
         output.writeLong(playerId.getLeastSignificantBits());
@@ -58,6 +88,18 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
 
         output.writeInt(roleJJKSeasonData.size());
         for (Map.Entry<Integer, ClientJJKStatisticData> entry : roleJJKSeasonData.entrySet()) {
+            output.writeInt(entry.getKey());
+            entry.getValue().writeData(output);
+        }
+
+        output.writeInt(roleWanoSeasonData.size());
+        for (Map.Entry<Integer, ClientWanoStatisticData> entry : roleWanoSeasonData.entrySet()) {
+            output.writeInt(entry.getKey());
+            entry.getValue().writeData(output);
+        }
+
+        output.writeInt(roleAllStarsSeasonData.size());
+        for (Map.Entry<Integer, ClientAllStarsStatisticData> entry : roleAllStarsSeasonData.entrySet()) {
             output.writeInt(entry.getKey());
             entry.getValue().writeData(output);
         }
@@ -76,6 +118,22 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
             ClientJJKStatisticData value = new ClientJJKStatisticData();
             value.readData(objectDataInput);
             roleJJKSeasonData.put(key, value);
+        }
+
+        size = objectDataInput.readInt();
+        for (int i = 0; i < size; i++) {
+            int key = objectDataInput.readInt();
+            ClientWanoStatisticData value = new ClientWanoStatisticData();
+            value.readData(objectDataInput);
+            roleWanoSeasonData.put(key, value);
+        }
+
+        size = objectDataInput.readInt();
+        for (int i = 0; i < size; i++) {
+            int key = objectDataInput.readInt();
+            ClientAllStarsStatisticData value = new ClientAllStarsStatisticData();
+            value.readData(objectDataInput);
+            roleAllStarsSeasonData.put(key, value);
         }
     }
 }

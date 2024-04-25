@@ -1,6 +1,7 @@
 package fr.akiramc.shared.server;
 
 import com.google.common.collect.Sets;
+import com.hazelcast.map.IMap;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
 import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
@@ -34,6 +35,8 @@ public class ClientServerHandler implements ServerHandler {
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
+    private final IMap<Integer, Boolean> rawPrivateServers;
+
     private final ServerUpdaterThread thread;
     private final ClientAPI clientAPI;
     private ServerUpdater serverUpdater;
@@ -43,6 +46,8 @@ public class ClientServerHandler implements ServerHandler {
     public ClientServerHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
+
+        this.rawPrivateServers = clientAPI.getHazelcastHandler().getMap("privateServers");
 
         this.testCloudNet();
     }
@@ -75,7 +80,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer) {
+    public void createServer(String templateName, boolean privateServer, BiConsumer<Integer, String> portAndNameConsumer) {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot create server.");
         }
@@ -87,11 +92,13 @@ public class ClientServerHandler implements ServerHandler {
         }
 
         ServiceConfiguration.builder(serviceTask).build().createNewServiceAsync().whenComplete((serviceCreateResult, throwable) -> {
-            serviceCreateResult.serviceInfo().provider().startAsync();
-
             ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
+            serviceInfo.provider().startAsync();
+
             int port = serviceInfo.address().port();
             String serverName = serviceInfo.name();
+
+            rawPrivateServers.putAsync(port, true);
 
             portAndNameConsumer.accept(port, serverName);
         });
@@ -113,6 +120,21 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
+    public boolean isPrivateServer(int port) {
+        return rawPrivateServers.containsKey(port);
+    }
+
+    @Override
+    public boolean isPrivateServer(ServerData serverData) {
+        return isPrivateServer(serverData.getPort());
+    }
+
+    @Override
+    public void removeFromPrivateServers(int port) {
+        rawPrivateServers.removeAsync(port);
+    }
+
+    @Override
     public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                  int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                  Map<UUID, String> playersRank) {
@@ -125,14 +147,14 @@ public class ClientServerHandler implements ServerHandler {
                                              long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                              UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                              int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
-                                             List<String> whitelist, List<String> scenarios, List<UUID> players,
+                                             boolean privateServer, List<String> whitelist, List<String> scenarios, List<UUID> players,
                                              Map<UUID, UHCBlacklist> blacklists) {
         Map<UUID, ClientUHCBlacklist> blacklistsMap = new HashMap<>();
         blacklists.forEach((uuid, uhcBlacklist) -> blacklistsMap.put(uuid, (ClientUHCBlacklist) uhcBlacklist));
 
         return new ClientUHCServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 customName, gameMode, status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize,
-                whitelisted, whitelist, scenarios, players, blacklistsMap);
+                whitelisted, privateServer, whitelist, scenarios, players, blacklistsMap);
     }
 
     @Override

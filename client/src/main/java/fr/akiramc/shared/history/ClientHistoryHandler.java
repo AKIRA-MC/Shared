@@ -6,10 +6,12 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.history.data.ClientHistoryData;
 import fr.akiramc.shared.history.data.HistoryData;
+import fr.akiramc.shared.history.defaults.HistoryAllStars;
 import fr.akiramc.shared.history.defaults.HistoryJJK;
-import fr.akiramc.shared.history.defaults.HistoryJumpForce;
+import fr.akiramc.shared.history.defaults.HistoryWano;
+import fr.akiramc.shared.history.impl.ClientHistoryAllStars;
 import fr.akiramc.shared.history.impl.ClientHistoryJJK;
-import fr.akiramc.shared.history.impl.ClientHistoryJumpForce;
+import fr.akiramc.shared.history.impl.ClientHistoryWano;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -85,7 +87,12 @@ public class ClientHistoryHandler implements HistoryHandler {
     }
 
     @Override
-    public HistoryData<HistoryJumpForce> createJumpForceHistory() {
-        return new ClientHistoryData(UUID.randomUUID(), HistoryType.JUMP_FORCE, new ClientHistoryJumpForce(), System.currentTimeMillis());
+    public HistoryData<HistoryWano> createWanoHistory() {
+        return new ClientHistoryData(UUID.randomUUID(), HistoryType.WANO, new ClientHistoryWano(), System.currentTimeMillis());
+    }
+
+    @Override
+    public HistoryData<HistoryAllStars> createAllStarsHistory() {
+        return new ClientHistoryData(UUID.randomUUID(), HistoryType.ALL_STARS, new ClientHistoryAllStars(), System.currentTimeMillis());
     }
 }

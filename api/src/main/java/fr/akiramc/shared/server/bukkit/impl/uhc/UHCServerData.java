@@ -29,6 +29,8 @@ public interface UHCServerData extends BukkitServerData {
 
     boolean isWhitelisted();
 
+    boolean isPrivateServer();
+
     Collection<String> getWhitelist();
 
     Collection<String> getScenarios();

@@ -1,6 +1,5 @@
 package fr.akiramc.shared.statistics.defaults.list;
 
-import com.google.gson.annotations.Expose;
 import fr.akiramc.shared.statistics.defaults.ClientRoleStatisticData;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,6 +26,8 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
         output.writeInt(extensionsReceived);
         output.writeInt(extensionsGiven);
         output.writeInt(corpsesReported);
+        output.writeFloat(damageDealt);
+        output.writeFloat(damageTaken);
     }
 
     @Override
@@ -35,6 +36,8 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
         extensionsReceived = input.readInt();
         extensionsGiven = input.readInt();
         corpsesReported = input.readInt();
+        damageDealt = input.readFloat();
+        damageTaken = input.readFloat();
     }
 
     @Override

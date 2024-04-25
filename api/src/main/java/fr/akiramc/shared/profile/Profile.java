@@ -78,6 +78,10 @@ public interface Profile {
 
     void setHosts(int hosts);
 
+    int getAsHosts();
+
+    void setAsHosts(int asHosts);
+
     UUID getGuildId();
 
     void setGuildId(UUID guildId);
