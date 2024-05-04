@@ -107,7 +107,7 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     @Override
-    public void setNewIp(String ip) {
+    public boolean setNewIp(String ip) {
         String hash = HashUtils.hash(ip);
 
         if (!currentIp.equals(hash)) {
@@ -116,27 +116,24 @@ public class ClientProfile implements Profile, DataSerializable {
                 ips.add(hash);
             }
             this.updateAlts();
+            return true;
         }
+        return false;
     }
 
-    private void updateAlts() {
+    public void updateAlts() {
         ClientAPI clientAPI = ClientAPI.getInstance();
 
         List<ClientProfile> profiles = clientAPI.getMongoHandler().getProfileCollection()
                 .find(ClientProfile.class, Filters.eq("currentIp", this.currentIp))
-                .collectList()
-                .block();
+                .collectList().block();
 
         if (profiles == null) {
             return;
         }
 
         for (ClientProfile profile : profiles) {
-            if (profile.getUniqueId().equals(uniqueId)) {
-                continue;
-            }
-
-            if (profile.getAlts().isAlt(uniqueId)) {
+            if (profile.getUniqueId().equals(uniqueId) || profile.getAlts().isAlt(uniqueId)) {
                 continue;
             }
 

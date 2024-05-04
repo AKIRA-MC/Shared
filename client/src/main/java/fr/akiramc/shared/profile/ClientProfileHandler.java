@@ -118,6 +118,7 @@ public class ClientProfileHandler implements ProfileHandler {
         if (online) {
             this.onlineProfiles.put(uniqueId, newProfile);
         }
+        clientAPI.getMongoHandler().getProfileCollection().saveProfile(newProfile).subscribe();
 
         return newProfile;
     }
@@ -131,6 +132,15 @@ public class ClientProfileHandler implements ProfileHandler {
             clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
         }
 
+        clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
+    }
+
+    @Override
+    public void forceSaveProfile(Profile profile) {
+        ClientProfile clientProfile = (ClientProfile) profile;
+        this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
+
+        clientAPI.getMongoHandler().getProfileCollection().saveProfile(clientProfile).subscribe();
         clientAPI.getProtocolHandler().sendPacket(new ProfileUpdatePacket(clientProfile));
     }
 

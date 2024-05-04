@@ -36,7 +36,18 @@ public class ClientPunishmentHandler implements PunishmentHandler {
             playerPunishments.addAll(punishments.get(uuid));
         }
 
-        Profile profile = clientAPI.getProfileHandler().getProfile(uuid);
+        return playerPunishments;
+    }
+
+    @Override
+    public Collection<Punishment> getAllPunishments(UUID uuid) {
+        List<Punishment> playerPunishments = new ArrayList<>();
+
+        if (punishments.containsKey(uuid)) {
+            playerPunishments.addAll(punishments.get(uuid));
+        }
+
+        Profile profile = clientAPI.getProfileHandler().loadProfile(uuid);
 
         if (profile != null) {
             for (Alt alt : profile.getAlts().getAlts()) {
@@ -120,7 +131,19 @@ public class ClientPunishmentHandler implements PunishmentHandler {
             playerPunishments.addAll(punishments.get(uuid));
         }
 
-        Profile profile = clientAPI.getProfileHandler().getProfile(uuid);
+        return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid())
+                .findFirst().orElse(null);
+    }
+
+    @Override
+    public Punishment getActivePunishmentWithAlts(UUID uuid, PunishmentType type) {
+        List<ClientPunishment> playerPunishments = new ArrayList<>();
+
+        if (punishments.containsKey(uuid)) {
+            playerPunishments.addAll(punishments.get(uuid));
+        }
+
+        Profile profile = clientAPI.getProfileHandler().loadProfile(uuid);
 
         if (profile != null) {
             for (Alt alt : profile.getAlts().getAlts()) {

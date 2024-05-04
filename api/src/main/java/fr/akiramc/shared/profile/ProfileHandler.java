@@ -35,6 +35,8 @@ public interface ProfileHandler {
 
     UUID getUniqueId(String name);
 
+    void forceSaveProfile(Profile profile);
+
     void loadProfile(String name, Consumer<Profile> consumer);
 
     Profile loadProfile(UUID uniqueId);

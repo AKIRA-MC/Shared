@@ -6,6 +6,8 @@ import java.util.UUID;
 public interface PunishmentHandler {
     Collection<Punishment> getPunishments(UUID uuid);
 
+    Collection<Punishment> getAllPunishments(UUID uuid);
+
     void addPunishment(Punishment punishment);
 
     void removePunishment(Punishment punishment);
@@ -13,6 +15,8 @@ public interface PunishmentHandler {
     void updatePunishment(Punishment punishment);
 
     Punishment getActivePunishment(UUID uuid, PunishmentType type);
+
+    Punishment getActivePunishmentWithAlts(UUID uuid, PunishmentType type);
 
     Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason);
 

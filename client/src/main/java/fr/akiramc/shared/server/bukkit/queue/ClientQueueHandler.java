@@ -23,6 +23,10 @@ public class ClientQueueHandler implements QueueHandler {
 
     @Override
     public List<ServerQueue> getQueues() {
+        if (this.queueMap.isEmpty()) {
+            return new ArrayList<>();
+        }
+
         return new ArrayList<>(this.queueMap.values());
     }
 

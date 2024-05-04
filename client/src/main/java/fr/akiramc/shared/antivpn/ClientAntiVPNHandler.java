@@ -20,7 +20,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     private final ClientAPI clientAPI;
     private final OkHttpClient httpclient;
 
-    private final List<String> whitelistedIps = new ArrayList<>();
+    private final Map<String, Boolean> whitelistedIps = new HashMap<>();
     private final List<UUID> whitelistedPlayers = new ArrayList<>();
 
     private final Map<String, ClientVPNResult> cache = new HashMap<>();
@@ -42,7 +42,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
     @Override
     public void checkIp(UUID player, String ip, Consumer<VPNResult> consumer) {
-        if (this.whitelistedIps.contains(ip)) {
+        if (this.whitelistedIps.containsKey(ip)) {
             consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
             return;
         }
@@ -81,7 +81,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
     @Override
     public boolean isWhitelisted(String ip) {
-        return this.whitelistedIps.contains(ip);
+        return this.whitelistedIps.containsKey(ip);
     }
 
     @Override
@@ -91,7 +91,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
     @Override
     public void addWhitelist(String ip) {
-        this.whitelistedIps.add(ip);
+        this.whitelistedIps.put(ip, true);
 
         clientAPI.getMongoHandler().getWhitelistedIPsCollection().saveAddress(ip).subscribe();
     }

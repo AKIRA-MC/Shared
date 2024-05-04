@@ -94,7 +94,7 @@ public interface Profile {
 
     void setCurrentIP(String ip);
 
-    void setNewIp(String ip);
+    boolean setNewIp(String ip);
 
     long getCreatedHostTime();
 
