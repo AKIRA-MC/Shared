@@ -26,6 +26,7 @@ public class PlayerDisguiseListener implements PacketListener {
         ClientProfile fakeProfile = new ClientProfile(packet.getFakeUniqueId(), packet.getName());
         fakeProfile.setFirstSeen(packet.getFirstConnection());
         fakeProfile.setLastSeen(System.currentTimeMillis() - (24 * 1210));
+        fakeProfile.setPlayTime(packet.getPlayTime());
         fakeProfile.setTextureValue(packet.getTextureValue());
         fakeProfile.setTextureSignature(packet.getTextureSignature());
 

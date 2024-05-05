@@ -16,4 +16,5 @@ public class PlayerDisguisePacket implements Packet {
     private final String textureValue;
     private final String textureSignature;
     private final long firstConnection;
+    private final long playTime;
 }
