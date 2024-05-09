@@ -125,6 +125,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void saveProfile(Profile profile) {
+        if (profile.isDisguiseProfile()) {
+            return;
+        }
+
         ClientProfile clientProfile = (ClientProfile) profile;
         this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
 
@@ -137,6 +141,10 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public void forceSaveProfile(Profile profile) {
+        if (profile.isDisguiseProfile()) {
+            return;
+        }
+
         ClientProfile clientProfile = (ClientProfile) profile;
         this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
 
