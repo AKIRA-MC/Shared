@@ -10,13 +10,13 @@ public enum TranslatableLang {
         this.identifier = identifier;
     }
 
-    public String getIdentifier() {
+    public String identifier() {
         return identifier;
     }
 
     public static TranslatableLang getFromIdentifier(String identifier) {
         for (TranslatableLang lang : values()) {
-            if (lang.getIdentifier().equalsIgnoreCase(identifier))
+            if (lang.identifier().equalsIgnoreCase(identifier))
                 return lang;
         }
 
