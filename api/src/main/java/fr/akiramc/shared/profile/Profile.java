@@ -119,4 +119,6 @@ public interface Profile {
     boolean isDisguiseProfile();
 
     TranslatableLang getLang();
+
+    void setLang(TranslatableLang lang);
 }

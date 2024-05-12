@@ -76,7 +76,7 @@ public class ClientTranslationHandler implements TranslationHandler {
 
             HttpResponse<String> translationResponse = CLIENT.send(translationRequest, HttpResponse.BodyHandlers.ofString());
             if (translationResponse.statusCode() > 250) {
-                throw new RuntimeException("failed to call i18n backend");
+                throw new RuntimeException("failed to call i18n backend: code " + translationResponse.statusCode() + " for " + translationRequest.uri());
             }
 
             var translation = GSON.fromJson(translationResponse.body(), GetLangTranslationModel.class);

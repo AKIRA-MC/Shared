@@ -1,5 +1,6 @@
 package fr.akiramc.shared.i18n.model;
 
+import com.google.gson.JsonObject;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
@@ -8,5 +9,5 @@ import lombok.experimental.Accessors;
 public class GetLangTranslationModel {
     private boolean found;
     private String message;
-    private String data;
+    private JsonObject data;
 }
