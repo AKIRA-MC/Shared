@@ -210,11 +210,12 @@ public class ClientProfileHandler implements ProfileHandler {
 
     @Override
     public UUID getUniqueId(String name) {
-        if (disguiseFakeProfiles.containsKey(name.toLowerCase())) {
-            return disguiseFakeProfiles.get(name.toLowerCase()).getUniqueId();
+        String lowerCaseName = name.toLowerCase();
+        if (disguiseFakeProfiles.containsKey(lowerCaseName)) {
+            return disguiseFakeProfiles.get(lowerCaseName).getUniqueId();
         }
 
-        return this.nameToUUIDCache.get(name.toLowerCase());
+        return this.nameToUUIDCache.get(lowerCaseName);
     }
 
     @Override

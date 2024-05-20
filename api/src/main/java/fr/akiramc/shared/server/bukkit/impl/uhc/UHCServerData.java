@@ -38,4 +38,6 @@ public interface UHCServerData extends BukkitServerData {
     Collection<UUID> getPlayers();
 
     Map<UUID, UHCBlacklist> getBlacklist();
+
+    boolean isWhitelisted(String name);
 }

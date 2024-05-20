@@ -76,4 +76,14 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     public Map<UUID, UHCBlacklist> getBlacklist() {
         return Collections.unmodifiableMap(blacklist);
     }
+
+    @Override
+    public boolean isWhitelisted(String name) {
+        for (String whitelist : this.whitelist) {
+            if (whitelist.equalsIgnoreCase(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

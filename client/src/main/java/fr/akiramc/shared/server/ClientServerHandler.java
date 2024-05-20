@@ -123,7 +123,8 @@ public class ClientServerHandler implements ServerHandler {
     public boolean isPrivateServer(int port) {
         for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
             if (runningService.address().port() == port) {
-                return rawPrivateServers.containsKey(runningService.serviceId().uniqueId());
+                return rawPrivateServers.containsKey(runningService.serviceId().uniqueId()) &&
+                        rawPrivateServers.get(runningService.serviceId().uniqueId());
             }
         }
 
