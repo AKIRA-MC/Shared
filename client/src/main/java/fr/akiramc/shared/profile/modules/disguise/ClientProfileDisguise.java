@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 public class ClientProfileDisguise implements ProfileDisguise, DataSerializable {
     private boolean disguised = false;
-    private boolean disguiseOnUpdate = false;
+
     private String name = "";
     private UUID uniqueId = new UUID(0, 0);
     private String textureValue = "";
@@ -25,7 +25,6 @@ public class ClientProfileDisguise implements ProfileDisguise, DataSerializable 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeBoolean(disguised);
-        output.writeBoolean(disguiseOnUpdate);
         ObjectDataHelper.writeString(output, name);
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
@@ -36,7 +35,6 @@ public class ClientProfileDisguise implements ProfileDisguise, DataSerializable 
     @Override
     public void readData(ObjectDataInput objectDataInput) throws IOException {
         disguised = objectDataInput.readBoolean();
-        disguiseOnUpdate = objectDataInput.readBoolean();
         name = ObjectDataHelper.readString(objectDataInput);
         uniqueId = new UUID(objectDataInput.readLong(), objectDataInput.readLong());
         textureValue = ObjectDataHelper.readString(objectDataInput);

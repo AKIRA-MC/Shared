@@ -17,4 +17,14 @@ public class PlayerDisguisePacket implements Packet {
     private final String textureSignature;
     private final long firstConnection;
     private final long playTime;
+
+    public PlayerDisguisePacket(UUID playerId, String name, UUID fakeUniqueId) {
+        this.playerId = playerId;
+        this.name = name;
+        this.fakeUniqueId = fakeUniqueId;
+        this.textureValue = null;
+        this.textureSignature = null;
+        this.firstConnection = -1;
+        this.playTime = -1;
+    }
 }

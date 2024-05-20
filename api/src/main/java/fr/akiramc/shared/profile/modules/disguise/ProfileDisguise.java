@@ -7,10 +7,6 @@ public interface ProfileDisguise {
 
     void setDisguised(boolean disguise);
 
-    boolean isDisguiseOnUpdate();
-
-    void setDisguiseOnUpdate(boolean disguiseOnUpdate);
-
     String getName();
 
     void setName(String name);
