@@ -35,7 +35,7 @@ public class ClientServerHandler implements ServerHandler {
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
-    private final IMap<Integer, Boolean> rawPrivateServers;
+    private final IMap<UUID, Boolean> rawPrivateServers;
 
     private final ServerUpdaterThread thread;
     private final ClientAPI clientAPI;
@@ -98,7 +98,7 @@ public class ClientServerHandler implements ServerHandler {
             int port = serviceInfo.address().port();
             String serverName = serviceInfo.name();
 
-            rawPrivateServers.putAsync(port, true);
+            rawPrivateServers.putAsync(serviceInfo.serviceId().uniqueId(), privateServer);
 
             portAndNameConsumer.accept(port, serverName);
         });
@@ -121,7 +121,13 @@ public class ClientServerHandler implements ServerHandler {
 
     @Override
     public boolean isPrivateServer(int port) {
-        return rawPrivateServers.containsKey(port);
+        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
+            if (runningService.address().port() == port) {
+                return rawPrivateServers.containsKey(runningService.serviceId().uniqueId());
+            }
+        }
+
+        return false;
     }
 
     @Override
@@ -131,7 +137,12 @@ public class ClientServerHandler implements ServerHandler {
 
     @Override
     public void removeFromPrivateServers(int port) {
-        rawPrivateServers.removeAsync(port);
+        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
+            if (runningService.address().port() == port) {
+                rawPrivateServers.removeAsync(runningService.serviceId().uniqueId());
+                return;
+            }
+        }
     }
 
     @Override
