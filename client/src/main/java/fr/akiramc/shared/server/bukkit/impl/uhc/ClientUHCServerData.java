@@ -79,6 +79,9 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
 
     @Override
     public boolean isWhitelisted(String name) {
+        if (hostName.equalsIgnoreCase(name)) {
+            return true;
+        }
         for (String whitelist : this.whitelist) {
             if (whitelist.equalsIgnoreCase(name)) {
                 return true;
