@@ -1,4 +1,4 @@
-package fr.akiramc.shared.antivpn;
+package fr.akiramc.shared.connection;
 
 import com.google.gson.JsonObject;
 import lombok.Getter;
@@ -6,38 +6,37 @@ import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
-public class ClientVPNResult implements VPNResult {
-
+public class ClientConnectionResult implements ConnectionResult {
     private final String ip;
     private final String country;
     private final int asn;
     private final String org;
-    private final IPType ipType;
+    private final AddressType addressType;
 
-    public ClientVPNResult(JsonObject object) {
+    public ClientConnectionResult(JsonObject object) {
         this.ip = object.get("ip").getAsString();
         this.country = object.get("country_name").getAsString();
         this.asn = object.get("autonomous_system_number").getAsInt();
         this.org = object.get("autonomous_system_organization").getAsString();
-        this.ipType = getFromRequest(object);
+        this.addressType = getFromRequest(object);
     }
 
     @Override
     public boolean isVPN() {
-        return ipType.is();
+        return addressType.is();
     }
 
-    private IPType getFromRequest(JsonObject object) {
+    private AddressType getFromRequest(JsonObject object) {
         if (object.get("data_center").getAsBoolean()) {
-            return IPType.DATA_CENTER;
+            return AddressType.DATA_CENTER;
         }
         if (object.get("public_proxy").getAsBoolean()) {
-            return IPType.PUBLIC_PROXY;
+            return AddressType.PUBLIC_PROXY;
         }
         if (object.get("tor_exit_relay").getAsBoolean()) {
-            return IPType.TOR_RELAY;
+            return AddressType.TOR_RELAY;
         }
-        return IPType.NORMAL;
+        return AddressType.NORMAL;
     }
 
     @Override
@@ -49,7 +48,7 @@ public class ClientVPNResult implements VPNResult {
             return false;
         }
 
-        ClientVPNResult that = (ClientVPNResult) o;
+        ClientConnectionResult that = (ClientConnectionResult) o;
 
         return ip.equals(that.ip);
     }

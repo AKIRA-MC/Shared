@@ -7,5 +7,8 @@ import java.util.Map;
 import java.util.UUID;
 
 public interface LobbyServerData extends BukkitServerData {
+    /**
+     * @return The current players online and their ranks
+     */
     Map<UUID, Rank> getPlayersRank();
 }

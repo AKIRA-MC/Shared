@@ -1,4 +1,4 @@
-package fr.akiramc.shared.antivpn;
+package fr.akiramc.shared.connection;
 
 import com.google.gson.JsonObject;
 import fr.akiramc.shared.ClientAPI;
@@ -13,7 +13,7 @@ import java.util.*;
 import java.util.function.Consumer;
 
 @Getter
-public class ClientAntiVPNHandler implements AntiVPNHandler {
+public class ClientConnectionHandler implements ConnectionHandler {
     public final static String BYPASS_KEY = "BYPASS";
     public final static String REQUEST_ERROR_KEY = "REQUEST_ERROR";
 
@@ -23,9 +23,9 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
     private final Map<String, Boolean> whitelistedIps = new HashMap<>();
     private final List<UUID> whitelistedPlayers = new ArrayList<>();
 
-    private final Map<String, ClientVPNResult> cache = new HashMap<>();
+    private final Map<String, ClientConnectionResult> cache = new HashMap<>();
 
-    public ClientAntiVPNHandler(ClientAPI clientAPI) {
+    public ClientConnectionHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         this.httpclient = new OkHttpClient.Builder()
@@ -33,22 +33,22 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
                 .readTimeout(Duration.ofSeconds(5))
                 .build();
 
-        clientAPI.getMongoHandler().getIpInfoCollection().findAll(ClientVPNResult.class).collectList().subscribe(results -> {
-            for (ClientVPNResult result : results) {
+        clientAPI.getMongoHandler().getIpInfoCollection().findAll(ClientConnectionResult.class).collectList().subscribe(results -> {
+            for (ClientConnectionResult result : results) {
                 this.cache.put(result.getIp(), result);
             }
         });
     }
 
     @Override
-    public void checkIp(UUID player, String ip, Consumer<VPNResult> consumer) {
+    public void checkIp(UUID player, String ip, Consumer<ConnectionResult> consumer) {
         if (this.whitelistedIps.containsKey(ip)) {
-            consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
+            consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
             return;
         }
 
         if (this.whitelistedPlayers.contains(player)) {
-            consumer.accept(new ClientVPNResult(ip, BYPASS_KEY, -1, BYPASS_KEY, IPType.NORMAL));
+            consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
             return;
         }
 
@@ -63,11 +63,11 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
 
         try (Response response = httpclient.newCall(request.build()).execute()) {
             if (response.code() != 200 || response.body() == null) {
-                consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
+                consumer.accept(new ClientConnectionResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, AddressType.NORMAL));
                 return;
             }
 
-            ClientVPNResult result = new ClientVPNResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
+            ClientConnectionResult result = new ClientConnectionResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
 
             this.cache.put(ip, result);
             clientAPI.getMongoHandler().getIpInfoCollection().saveIpInfo(result).subscribe();
@@ -75,7 +75,7 @@ public class ClientAntiVPNHandler implements AntiVPNHandler {
             consumer.accept(result);
         } catch (Exception e) {
             e.printStackTrace();
-            consumer.accept(new ClientVPNResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, IPType.NORMAL));
+            consumer.accept(new ClientConnectionResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, AddressType.NORMAL));
         }
     }
 

@@ -1,9 +1,9 @@
 package fr.akiramc.shared.server;
 
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.protocol.packets.discord.Channel;
-import fr.akiramc.shared.protocol.packets.discord.DiscordMessagePacket;
-import fr.akiramc.shared.protocol.packets.discord.Field;
+import fr.akiramc.shared.protocol.discord.Channel;
+import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
+import fr.akiramc.shared.protocol.discord.Field;
 import fr.akiramc.shared.util.TimeUtil;
 
 import java.awt.*;

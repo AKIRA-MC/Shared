@@ -1,4 +1,4 @@
-package fr.akiramc.shared.protocol.packets.discord;
+package fr.akiramc.shared.protocol.discord;
 
 public enum Channel {
     SERVERS(1143596334440529981L),

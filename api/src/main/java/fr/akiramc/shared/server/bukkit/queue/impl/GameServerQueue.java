@@ -6,8 +6,13 @@ import fr.akiramc.shared.server.bukkit.queue.ServerQueue;
 import java.util.List;
 
 public interface GameServerQueue extends ServerQueue {
-
+    /**
+     * @return The list of mini-game servers with a queue
+     */
     List<GameServerData> getServers();
 
+    /**
+     * @return If a server should be created
+     */
     boolean shouldCreateServer();
 }

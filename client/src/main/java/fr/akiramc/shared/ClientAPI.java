@@ -2,7 +2,7 @@ package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
-import fr.akiramc.shared.antivpn.ClientAntiVPNHandler;
+import fr.akiramc.shared.connection.ClientConnectionHandler;
 import fr.akiramc.shared.guild.ClientGuildHandler;
 import fr.akiramc.shared.guild.protocol.delete.GuildDeleteListener;
 import fr.akiramc.shared.guild.protocol.delete.GuildDeletePacket;
@@ -25,8 +25,8 @@ import fr.akiramc.shared.protocol.impl.disguise.BukkitDisguisePacket;
 import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguiseListener;
 import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguisePacket;
 import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
-import fr.akiramc.shared.protocol.packets.discord.DiscordMessagePacket;
-import fr.akiramc.shared.protocol.packets.link.ProfileLinkPacket;
+import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
+import fr.akiramc.shared.protocol.impl.link.ProfileLinkPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import fr.akiramc.shared.rank.ClientRankHandler;
 import fr.akiramc.shared.report.ClientReportHandler;
@@ -65,7 +65,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
     private final ClientHistoryHandler historyHandler;
-    private final ClientAntiVPNHandler antiVPNHandler;
+    private final ClientConnectionHandler antiVPNHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
     private final ClientQueueHandler queueHandler;
@@ -91,7 +91,7 @@ public class ClientAPI implements API.Implementation {
         this.serverHandler = new ClientServerHandler(this);
         this.guildHandler = new ClientGuildHandler(this);
         this.historyHandler = new ClientHistoryHandler(this);
-        this.antiVPNHandler = new ClientAntiVPNHandler(this);
+        this.antiVPNHandler = new ClientConnectionHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
         this.queueHandler = new ClientQueueHandler(this);

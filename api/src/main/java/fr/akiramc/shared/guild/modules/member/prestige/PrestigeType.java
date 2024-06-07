@@ -38,24 +38,42 @@ public enum PrestigeType {
     private final String color;
     private final int experienceNeeded;
 
+    /**
+     * @param name             The name of the prestige
+     * @param color            The color of the prestige
+     * @param experienceNeeded The experience needed to reach the prestige
+     */
     PrestigeType(String name, String color, int experienceNeeded) {
         this.name = name;
         this.color = color;
         this.experienceNeeded = experienceNeeded;
     }
 
+    /**
+     * @return The name of the prestige
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * @return The color of the prestige
+     */
     public String getColor() {
         return color;
     }
 
+    /**
+     * @return The experience needed to reach the prestige
+     */
     public int getExperienceNeeded() {
         return experienceNeeded;
     }
 
+    /**
+     * @param experience The experience to check
+     * @return The prestige type from the experience
+     */
     public static PrestigeType getFromExperience(int experience) {
         for (PrestigeType prestigeType : values()) {
             if (experience < prestigeType.getExperienceNeeded()) {

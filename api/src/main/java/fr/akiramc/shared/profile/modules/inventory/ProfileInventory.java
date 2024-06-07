@@ -3,5 +3,10 @@ package fr.akiramc.shared.profile.modules.inventory;
 import java.util.Map;
 
 public interface ProfileInventory {
+    /**
+     * @return The inventory of the player
+     * @deprecated
+     */
+    @Deprecated
     Map<Integer, Integer> getJumpForceInventory();
 }

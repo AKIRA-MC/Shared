@@ -41,6 +41,11 @@ public enum UHCGameMode {
     private final UHCCustomCurrency customHostCurrency;
     private final boolean onlyPrivate;
 
+    /**
+     * @param quickName   The quick name of the game mode.
+     * @param customName  The custom name of the game mode.
+     * @param serviceName The service name of the game mode.
+     */
     UHCGameMode(String quickName, String customName, String serviceName) {
         this.quickName = quickName;
         this.customName = customName;
@@ -77,6 +82,13 @@ public enum UHCGameMode {
         };
     }
 
+    /**
+     * @param quickName          The quick name of the game mode.
+     * @param customName         The custom name of the game mode.
+     * @param serviceName        The service name of the game mode.
+     * @param onlyPrivate        If the game mode is only available for private games.
+     * @param customHostCurrency The custom host currency of the game mode.
+     */
     UHCGameMode(String quickName, String customName, String serviceName, boolean onlyPrivate, UHCCustomCurrency customHostCurrency) {
         this.quickName = quickName;
         this.customName = customName;
@@ -85,22 +97,37 @@ public enum UHCGameMode {
         this.customHostCurrency = customHostCurrency;
     }
 
+    /**
+     * @return The quick name of the game mode.
+     */
     public String getQuickName() {
         return quickName;
     }
 
+    /**
+     * @return The custom name of the game mode.
+     */
     public String getCustomName() {
         return customName;
     }
 
+    /**
+     * @return The service name of the game mode.
+     */
     public String getServiceName() {
         return serviceName;
     }
 
+    /**
+     * @return If the game mode is only available for private games.
+     */
     public boolean isOnlyPrivate() {
         return onlyPrivate;
     }
 
+    /**
+     * @return The custom host currency of the game mode.
+     */
     public UHCCustomCurrency getCustomHostCurrency() {
         return customHostCurrency;
     }

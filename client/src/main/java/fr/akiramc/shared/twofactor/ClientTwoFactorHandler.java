@@ -23,7 +23,7 @@ public class ClientTwoFactorHandler implements TwoFactorHandler {
     }
 
     @Override
-    public boolean tryAuthentification(String ip, UUID uuid, int code) {
+    public boolean tryAuthentication(String ip, UUID uuid, int code) {
         if (code < 0) {
             return false;
         }

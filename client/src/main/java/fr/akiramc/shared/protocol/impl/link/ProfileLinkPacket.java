@@ -1,4 +1,4 @@
-package fr.akiramc.shared.protocol.packets.link;
+package fr.akiramc.shared.protocol.impl.link;
 
 import fr.akiramc.shared.protocol.Packet;
 
