@@ -2,6 +2,9 @@ package fr.akiramc.shared.profile.modules.block;
 
 import java.util.Collection;
 
+/**
+ * Represents the block list of a profile
+ */
 public interface ProfileBlocks {
     /**
      * Returns the names of the blocked profiles, the collection is unmodifiable and should be modified using the

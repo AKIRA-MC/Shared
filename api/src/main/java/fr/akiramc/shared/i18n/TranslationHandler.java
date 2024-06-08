@@ -4,6 +4,8 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 
 /**
+ * This interface is used to manage the translation of the plugin.
+ *
  * @see API#getTranslationHandler()
  */
 public interface TranslationHandler {

@@ -1,5 +1,8 @@
 package fr.akiramc.shared.guild.modules.member;
 
+/**
+ * This enum represents the role of a guild member. The role of a guild member is the rank of the member in the guild.
+ */
 public enum GuildRole {
     /**
      * The leader of the guild
@@ -25,6 +28,8 @@ public enum GuildRole {
     private final String name;
 
     /**
+     * Creates a new role with the given name
+     *
      * @param name The name of the role
      */
     GuildRole(String name) {
@@ -32,6 +37,8 @@ public enum GuildRole {
     }
 
     /**
+     * Returns the name of the role
+     *
      * @return The name of the role
      */
     public String getName() {

@@ -1,13 +1,16 @@
 package fr.akiramc.shared.protocol.discord;
 
+/**
+ * Class for the field of a discord message
+ */
 public class Field {
     private final String name;
     private final String value;
     private final boolean inline;
 
     /**
-     * @param name The name of the field
-     * @param value The value of the field
+     * @param name   The name of the field
+     * @param value  The value of the field
      * @param inline If the field should be inline
      */
     public Field(String name, String value, boolean inline) {
@@ -17,6 +20,8 @@ public class Field {
     }
 
     /**
+     * Returns the name of the field
+     *
      * @return The name of the field
      */
     public String getName() {
@@ -24,6 +29,8 @@ public class Field {
     }
 
     /**
+     * Returns the value of the field
+     *
      * @return The value of the field
      */
     public String getValue() {
@@ -31,6 +38,8 @@ public class Field {
     }
 
     /**
+     * Returns if the field should be inline
+     *
      * @return If the field should be inline
      */
     public boolean isInline() {

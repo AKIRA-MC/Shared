@@ -1,5 +1,8 @@
 package fr.akiramc.shared.profile.modules.settings;
 
+/**
+ * This enum is used to define the visibility settings of a profile.
+ */
 public enum VisibilitySettings {
     /**
      * The profile sees everyone on lobbies

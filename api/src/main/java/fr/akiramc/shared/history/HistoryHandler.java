@@ -10,6 +10,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
+ * The history handler is used to load and save the history data of a player
+ *
  * @see API#getHistoryHandler()
  */
 public interface HistoryHandler {

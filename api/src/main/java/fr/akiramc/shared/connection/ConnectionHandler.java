@@ -6,6 +6,9 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
+ * This class is used to manage the connection between the server and the clients. It is mainly used
+ * to check if the player's IP address is a VPN, proxy, or Tor exit relay.
+ *
  * @see API#getConnectionHandler()
  */
 public interface ConnectionHandler {

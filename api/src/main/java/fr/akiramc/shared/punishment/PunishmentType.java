@@ -1,5 +1,8 @@
 package fr.akiramc.shared.punishment;
 
+/**
+ * Represents the type of a punishment.
+ */
 public enum PunishmentType {
     /**
      * Warns the player. A warn typically does not have a duration and
@@ -43,6 +46,8 @@ public enum PunishmentType {
     }
 
     /**
+     * Returns the command that is used to execute the punishment.
+     *
      * @return The command that is used to execute the punishment.
      */
     public String getCommand() {
@@ -50,6 +55,8 @@ public enum PunishmentType {
     }
 
     /**
+     * Returns the name of the punishment.
+     *
      * @return The name of the punishment.
      */
     public String getName() {
@@ -57,6 +64,8 @@ public enum PunishmentType {
     }
 
     /**
+     * Returns if the punishment kicks the player from the server.
+     *
      * @return If the punishment kicks the player from the server.
      */
     public boolean isKick() {
@@ -64,6 +73,8 @@ public enum PunishmentType {
     }
 
     /**
+     * Returns if the punishment has a duration.
+     *
      * @return If the punishment has a duration.
      */
     public boolean isDuration() {

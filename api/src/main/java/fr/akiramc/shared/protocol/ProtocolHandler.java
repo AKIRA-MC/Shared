@@ -3,6 +3,8 @@ package fr.akiramc.shared.protocol;
 import fr.akiramc.shared.API;
 
 /**
+ * Represents a protocol handler that can be used to send and receive packets.
+ *
  * @see API#getProtocolHandler()
  */
 public interface ProtocolHandler {
