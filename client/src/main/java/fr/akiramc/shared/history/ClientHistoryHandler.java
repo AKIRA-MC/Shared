@@ -93,8 +93,11 @@ public class ClientHistoryHandler implements HistoryHandler {
         for (UUID uniqueId : uniqueIds) {
             if (this.historyCache.containsKey(uniqueId)) {
                 loaded.add(this.historyCache.get(uniqueId));
-                uniqueIds.remove(uniqueId);
             }
+        }
+
+        for (HistoryData<?> data : loaded) {
+            uniqueIds.remove(data.getId());
         }
 
         return this.loadFromMongoSync(uniqueIds, loaded);
