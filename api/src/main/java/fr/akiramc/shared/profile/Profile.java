@@ -22,8 +22,13 @@ import java.util.Collection;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+/**
+ * This interface represents the profile of a player
+ */
 public interface Profile {
     /**
+     * Returns the unique id of the player
+     *
      * @return The unique id of the player
      */
     UUID getUniqueId();
@@ -36,6 +41,8 @@ public interface Profile {
     String getName();
 
     /**
+     * Sets the name of the player
+     *
      * @param name The name to set
      */
     void setName(String name);
@@ -63,131 +70,183 @@ public interface Profile {
     Collection<String> getIps();
 
     /**
+     * The settings of the player
+     *
      * @return The settings of the player
      */
     ProfileSettings getSettings();
 
     /**
+     * The ranks of the player
+     *
      * @return The ranks of the player
      */
     ProfileRanks getRanks();
 
     /**
+     * The friends of the player
+     *
      * @return The friends of the player
      */
     ProfileFriends getFriends();
 
     /**
+     * The blocks of the player
+     *
      * @return The blocks of the player
      */
     ProfileBlocks getBlocks();
 
     /**
+     * The alts of the player
+     *
      * @return The alts of the player
      */
     ProfileAlts getAlts();
 
     /**
+     * The two factor authentication of the player
+     *
      * @return The two factor authentication of the player
      */
     Profile2fa getTwoFactor();
 
     /**
+     * The blacklists of the player
+     *
      * @return The blacklists of the player
      */
     ProfileBlacklists getBlacklists();
 
     /**
+     * The history of the player
+     *
      * @return The history of the player
      */
     ProfileHistory getHistory();
 
     /**
+     * The inventory of the player
+     *
      * @return The inventory of the player
      */
     ProfileInventory getInventory();
 
     /**
+     * The heads of the player
+     *
      * @return The heads of the player
      */
     ProfileHeads getHeads();
 
     /**
+     * The staff of the player
+     *
      * @return The staff of the player
      */
     ProfileStaff getStaff();
 
     /**
+     * The prestige of the player
+     *
      * @return The prestige of the player
      */
     ProfilePrestige getPrestige();
 
     /**
+     * The coins of the player
+     *
      * @return The coins of the player
      */
     ProfileCoins getCoins();
 
     /**
+     * The current disguise of the player (not null even if the player is not disguised)
+     *
      * @return The current disguise of the player (not null even if the player is not disguised)
      */
     ProfileDisguise getDisguise();
 
     /**
+     * The last time the player was seen
+     *
      * @return The last time the player was seen
      */
     long getLastSeen();
 
     /**
+     * The last seen to set
+     *
      * @param lastSeen The last seen to set
      */
     void setLastSeen(long lastSeen);
 
     /**
+     * The first time the player was seen
+     *
      * @return The first time the player was seen
      */
     long getFirstSeen();
 
     /**
+     * The first seen to set
+     *
      * @param firstSeen The first seen to set
      */
     void setFirstSeen(long firstSeen);
 
     /**
+     * The play time of the player
+     *
      * @return The play time of the player
      */
     long getPlayTime();
 
     /**
+     * The play time to set
+     *
      * @param playTime The play time to set
      */
     void setPlayTime(long playTime);
 
     /**
+     * The total hosts of the player
+     *
      * @return The total hosts of the player
      */
     int getHosts();
 
     /**
+     * The total hosts to set
+     *
      * @param hosts The total hosts to set
      */
     void setHosts(int hosts);
 
     /**
+     * The all-stars hosts of the player
+     *
      * @return The all-stars hosts of the player
      */
     int getAsHosts();
 
     /**
+     * The all-stars hosts to set
+     *
      * @param asHosts The all-stars hosts to set
      */
     void setAsHosts(int asHosts);
 
     /**
+     * The guild id of the player (may be null)
+     *
      * @return The guild id of the player (may be null)
      */
     UUID getGuildId();
 
     /**
+     * The guild id to set
+     *
      * @param guildId The guild id to set
      */
     void setGuildId(UUID guildId);
@@ -210,47 +269,65 @@ public interface Profile {
     String getDiscordId();
 
     /**
+     * The discord id to set
+     *
      * @param discordId The discord id to set
      */
     void setDiscordId(String discordId);
 
     /**
+     * The (non-hashed) ip to add
+     *
      * @param ip The (non-hashed) ip to add
      */
     void setCurrentIP(String ip);
 
     /**
+     * Returns if the ip was added and if it the alts should be checked
+     *
      * @param ip The (non-hashed) ip to add
      * @return If the ip was added and if it the alts should be checked
      */
     boolean setNewIp(String ip);
 
     /**
+     * The last time the profile created a server
+     *
      * @return The last time the profile created a server
      */
     long getCreatedHostTime();
 
     /**
+     * The last time the profile created a server
+     *
      * @param createdHostTime The last time the profile created a server
      */
     void setCreatedHostTime(long createdHostTime);
 
     /**
+     * The skin texture value of the player
+     *
      * @return The skin texture value of the player
      */
     String getTextureValue();
 
     /**
+     * The texture value to set
+     *
      * @param texture The texture value to set
      */
     void setTextureValue(String texture);
 
     /**
+     * The skin texture signature of the player
+     *
      * @return The skin texture signature of the player
      */
     String getTextureSignature();
 
     /**
+     * The texture signature to set
+     *
      * @param textureSignature The texture signature to set
      */
     void setTextureSignature(String textureSignature);
@@ -296,11 +373,15 @@ public interface Profile {
     boolean isDisguiseProfile();
 
     /**
+     * The lang of the player
+     *
      * @return The lang of the player
      */
     TranslatableLang getLang();
 
     /**
+     * The lang to set
+     *
      * @param lang The lang to set
      */
     void setLang(TranslatableLang lang);

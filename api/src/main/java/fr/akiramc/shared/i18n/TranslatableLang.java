@@ -1,12 +1,15 @@
 package fr.akiramc.shared.i18n;
 
+/**
+ * Represents the languages that can be translated
+ */
 public enum TranslatableLang {
     /**
-     * English
+     * English translation
      */
     EN("en"),
     /**
-     * French
+     * French translation
      */
     FR("fr");
 

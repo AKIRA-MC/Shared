@@ -6,6 +6,8 @@ import java.util.Collection;
 import java.util.UUID;
 
 /**
+ * The punishment handler is used to manage the punishments of the players.
+ *
  * @see API#getPunishmentHandler()
  */
 public interface PunishmentHandler {
@@ -44,11 +46,15 @@ public interface PunishmentHandler {
     void addPunishment(Punishment punishment);
 
     /**
+     * Remove a punishment from the punishment handler.
+     *
      * @param punishment The punishment to remove
      */
     void removePunishment(Punishment punishment);
 
     /**
+     * Update a punishment in the punishment handler.
+     *
      * @param punishment The punishment to update
      */
     void updatePunishment(Punishment punishment);
@@ -79,6 +85,8 @@ public interface PunishmentHandler {
     Punishment getActivePunishmentWithAlts(UUID uuid, PunishmentType type);
 
     /**
+     * Create a punishment for a player without a duration.
+     *
      * @param type     The type of punishment
      * @param player   The UUID of the player
      * @param executor The UUID of the executor
@@ -88,6 +96,8 @@ public interface PunishmentHandler {
     Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason);
 
     /**
+     * Create a punishment for a player.
+     *
      * @param type     The type of punishment
      * @param player   The UUID of the player
      * @param executor The UUID of the executor

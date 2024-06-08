@@ -7,6 +7,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
+ * This class is used to manage the guilds. It is mainly used to load, save, and delete guilds.
+ *
  * @see API#getGuildHandler()
  */
 public interface GuildHandler {

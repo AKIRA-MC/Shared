@@ -3,18 +3,27 @@ package fr.akiramc.shared.profile.modules.blacklist;
 import java.util.Collection;
 import java.util.UUID;
 
+/**
+ * Represents the blacklists of a profile.
+ */
 public interface ProfileBlacklists {
     /**
+     * Returns the blacklisted players.
+     *
      * @return The blacklisted players
      */
     Collection<ProfileBlacklist> getBlacklistedPlayers();
 
     /**
+     * Add a profile blacklist to the blacklists.
+     *
      * @param profileBlacklist The profile blacklist to add
      */
     void addBlacklist(ProfileBlacklist profileBlacklist);
 
     /**
+     * Remove a profile blacklist from the blacklists.
+     *
      * @param profileBlacklist The profile blacklist to delete
      */
     void deleteBlacklist(ProfileBlacklist profileBlacklist);

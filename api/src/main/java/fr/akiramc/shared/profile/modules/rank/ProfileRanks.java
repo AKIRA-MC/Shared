@@ -12,26 +12,36 @@ public interface ProfileRanks {
     Collection<ProfileGrant> getAllGrants();
 
     /**
+     * Returns the active grant of the player
+     *
      * @return The active grant of the player
      */
     ProfileGrant getActiveGrant();
 
     /**
+     * Returns the active grants of the player
+     *
      * @return The active grants of the player
      */
     Collection<ProfileGrant> getActiveGrants();
 
     /**
+     * Deletes a grant
+     *
      * @param grant The grant to delete
      */
     void deleteGrant(ProfileGrant grant);
 
     /**
+     * Adds a grant
+     *
      * @param grant The grant to add
      */
     void addGrant(ProfileGrant grant);
 
     /**
+     * Returns a grant by its id
+     *
      * @param id The id of the grant
      * @return The grant
      */

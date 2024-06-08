@@ -9,6 +9,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
+ * This interface is used to manage the profiles of the players.
+ *
  * @see API#getProfileHandler()
  */
 public interface ProfileHandler {

@@ -24,7 +24,7 @@ import java.util.function.BiConsumer;
 public interface ServerHandler {
     /**
      * Returns the list of the online servers
-     * The list is not modifiable, use {@link #addServer(ServerData)} and {@link #removeServer(ServerData)]}
+     * The list is not modifiable, use {@link #addServer(ServerData)} and {@link #removeServer(ServerData)}
      * or {@link #updateServer(ServerData)} to modify the list
      *
      * @return The list of servers
@@ -33,7 +33,7 @@ public interface ServerHandler {
 
     /**
      * Returns the list of the online servers of the specified type
-     * The list is not modifiable, use {@link #addServer(ServerData)} and {@link #removeServer(ServerData)]}
+     * The list is not modifiable, use {@link #addServer(ServerData)} and {@link #removeServer(ServerData)}
      * or {@link #updateServer(ServerData)} to modify the list
      *
      * @param serverType The type of the server

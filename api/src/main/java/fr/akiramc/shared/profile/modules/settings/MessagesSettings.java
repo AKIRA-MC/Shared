@@ -1,5 +1,8 @@
 package fr.akiramc.shared.profile.modules.settings;
 
+/**
+ * This enum is used to define the messages settings of a profile.
+ */
 public enum MessagesSettings {
     /**
      * Everyone can send messages to the profile

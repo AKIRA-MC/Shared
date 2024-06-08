@@ -1,5 +1,8 @@
 package fr.akiramc.shared.guild.modules.member.prestige;
 
+/**
+ * This enum represents the prestige type. The prestige type is the type of the prestige and the experience needed to reach the prestige.
+ */
 public enum PrestigeType {
     REDSTONE_IV("Redstone IV", "§c", 1000),
     REDSTONE_III("Redstone III", "§c", 2000),

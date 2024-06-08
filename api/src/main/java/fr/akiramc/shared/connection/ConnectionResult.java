@@ -1,7 +1,12 @@
 package fr.akiramc.shared.connection;
 
+/**
+ * Represents the result of the connection check
+ */
 public interface ConnectionResult {
     /**
+     * Returns if the IP address is a VPN, proxy, or Tor exit relay
+     *
      * @return If the IP address is a VPN, proxy, or Tor exit relay
      */
     boolean isVPN();
@@ -18,16 +23,22 @@ public interface ConnectionResult {
     String getIp();
 
     /**
+     * Returns the country of the IP address
+     *
      * @return The country of the IP address
      */
     String getCountry();
 
     /**
+     * Returns the ASN of the IP address
+     *
      * @return The ASN of the IP address
      */
     int getAsn();
 
     /**
+     * Returns the organization of the IP address
+     *
      * @return The organization of the IP address
      */
     String getOrg();

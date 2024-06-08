@@ -5,6 +5,9 @@ import fr.akiramc.shared.protocol.Packet;
 import java.awt.*;
 import java.util.List;
 
+/**
+ * Packet for sending a message to discord
+ */
 public class DiscordMessagePacket implements Packet {
     private final Channel channel;
 
@@ -32,6 +35,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the channel to send the message to
+     *
      * @return The channel to send the message to
      */
     public Channel getChannel() {
@@ -39,6 +44,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the title of the message
+     *
      * @return The title of the message
      */
     public String getTitle() {
@@ -46,6 +53,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the description of the message
+     *
      * @return The description of the message
      */
     public String getDescription() {
@@ -53,6 +62,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the thumbnail of the message
+     *
      * @return The thumbnail of the message
      */
     public String getThumbnail() {
@@ -60,6 +71,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the fields of the message
+     *
      * @return The fields of the message
      */
     public List<Field> getFields() {
@@ -67,6 +80,8 @@ public class DiscordMessagePacket implements Packet {
     }
 
     /**
+     * Returns the color of the message
+     *
      * @return The color of the message
      */
     public int getColor() {

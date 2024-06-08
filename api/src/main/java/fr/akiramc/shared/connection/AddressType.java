@@ -1,5 +1,8 @@
 package fr.akiramc.shared.connection;
 
+/**
+ * Represents the type of the IP address
+ */
 public enum AddressType {
     /**
      * Normal IP address
@@ -36,6 +39,8 @@ public enum AddressType {
     }
 
     /**
+     * Returns the display name of the address type
+     *
      * @return The display name of the address type
      */
     public String getDisplayName() {
@@ -43,10 +48,10 @@ public enum AddressType {
     }
 
     /**
-     * @return If the address type is not normal
-     * <p>
      * The main purpose of the {@link ConnectionHandler} is to prevent non-normal IP addresses from connecting to the server.
      * This is done by checking the IP address of the player and determining if it is a VPN, proxy, or Tor exit relay.
+     *
+     * @return If the address type is not normal
      */
     public boolean is() {
         return this != NORMAL;
