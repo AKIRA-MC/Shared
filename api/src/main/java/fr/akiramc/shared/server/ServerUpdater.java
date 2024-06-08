@@ -4,6 +4,10 @@ import fr.akiramc.shared.API;
 
 import java.util.UUID;
 
+/**
+ * This interface is used to update the server data. The returned value will be used across
+ * the network to display the server data.
+ */
 public interface ServerUpdater {
     long FIRST_UPDATE = System.currentTimeMillis();
     String SERVER_ID = UUID.randomUUID().toString().substring(0, 8);
@@ -17,6 +21,8 @@ public interface ServerUpdater {
     ServerData updateServer();
 
     /**
+     * Get the server id of the server with the given port
+     *
      * @param port The port of the server
      * @return The server id
      */

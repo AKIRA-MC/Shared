@@ -20,6 +20,8 @@ public enum ServerType {
     }
 
     /**
+     * Get the name of the server type
+     *
      * @return The name of the server type
      */
     public String getName() {

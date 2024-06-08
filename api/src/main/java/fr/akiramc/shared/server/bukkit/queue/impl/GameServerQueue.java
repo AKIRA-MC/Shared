@@ -7,11 +7,15 @@ import java.util.List;
 
 public interface GameServerQueue extends ServerQueue {
     /**
+     * Get the list of mini-game servers with a queue
+     *
      * @return The list of mini-game servers with a queue
      */
     List<GameServerData> getServers();
 
     /**
+     * Get if a server should be created
+     *
      * @return If a server should be created
      */
     boolean shouldCreateServer();

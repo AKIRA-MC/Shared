@@ -1,8 +1,13 @@
 package fr.akiramc.shared.report;
 
+import fr.akiramc.shared.API;
+
 import java.util.Collection;
 import java.util.UUID;
 
+/**
+ * @see API#getReportHandler()
+ */
 public interface ReportHandler {
     /**
      * Create a report for a player.
@@ -22,11 +27,15 @@ public interface ReportHandler {
     Collection<Report> getReports();
 
     /**
+     * Remove a report from the unmodifiable collection of reports.
+     *
      * @param report The report to remove
      */
     void removeReport(Report report);
 
     /**
+     * Get a report with the unique identifier.
+     *
      * @param uniqueId The unique identifier of the report
      * @return The report with the unique identifier
      */

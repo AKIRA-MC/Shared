@@ -1,5 +1,6 @@
 package fr.akiramc.shared.server;
 
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
@@ -17,6 +18,9 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 
+/**
+ * @see API#getServerHandler()
+ */
 public interface ServerHandler {
     /**
      * Returns the list of the online servers
@@ -92,16 +96,22 @@ public interface ServerHandler {
     void addServer(ServerData serverData);
 
     /**
+     * This method remove the server with the specified unique identifier
+     *
      * @param id The unique identifier of the server to remove
      */
     void removeServer(String id);
 
     /**
+     * This method remove the server with the specified port
+     *
      * @param port The port of the server to remove
      */
     void removeServer(int port);
 
     /**
+     * This method remove the server with the specified server data
+     *
      * @param serverData The server to remove
      */
     void removeServer(ServerData serverData);
@@ -131,6 +141,8 @@ public interface ServerHandler {
     String getServerId(int port);
 
     /**
+     * This method is used to create a new practice server data object
+     *
      * @param id               The unique identifier of the server
      * @param name             The name of the server
      * @param serverId         The server string id
@@ -162,6 +174,8 @@ public interface ServerHandler {
     void setServerUpdater(ServerUpdater serverUpdater);
 
     /**
+     * This method will create a new server with the specified template
+     *
      * @param templateName        The name of the template
      * @param privateServer       If the server is private
      * @param portAndNameConsumer The port and the name of the server
@@ -169,6 +183,8 @@ public interface ServerHandler {
     void createServer(String templateName, boolean privateServer, BiConsumer<Integer, String> portAndNameConsumer);
 
     /**
+     * This method is used to create a new lobby server data object
+     *
      * @param id               The unique identifier of the server
      * @param name             The name of the server
      * @param serverId         The server string id
@@ -187,6 +203,8 @@ public interface ServerHandler {
                                           Map<UUID, String> playersRank);
 
     /**
+     * This method is used to create a new uhc server data object
+     *
      * @param id               The unique identifier of the server
      * @param name             The name of the server
      * @param serverId         The server string id
@@ -223,6 +241,8 @@ public interface ServerHandler {
                                       Map<UUID, UHCBlacklist> blacklists);
 
     /**
+     * This method is used to create a new game server data object
+     *
      * @param id               The unique identifier of the server
      * @param name             The name of the server
      * @param serverId         The server string id
@@ -245,28 +265,39 @@ public interface ServerHandler {
                                         MiniGameGameState gameState, String hostName, UUID hostUniqueId, List<String> whitelist);
 
     /**
+     * This method is used to delete the server with the specified name
+     *
      * @param serverName The name of the server
      * @throws IllegalArgumentException If the server handler isn't supported on this instance (e.g. Discord Bot)
      */
     void deleteServer(String serverName) throws IllegalArgumentException;
 
     /**
+     * Get if the current server is stopped
+     *
      * @return If the current server is stopped
      */
     boolean isStopped();
 
     /**
+     * Set if the current server is stopped
+     *
      * @param stopped If the current server is stopped
      */
     void setStopped(boolean stopped);
 
     /**
+     * Get if the server is private with the specified port
+     *
      * @param port The port of the server
      * @return If the server is private
      */
     boolean isPrivateServer(int port);
 
     /**
+     *
+     * Get if the server is private with the specified server data
+     *
      * @param serverData The server data
      * @return If the server is private
      */
