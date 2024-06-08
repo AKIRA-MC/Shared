@@ -4,6 +4,9 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Base64;
 
+/**
+ * Utility class for hashing strings
+ */
 public class HashUtils {
     /**
      * Hashes the input using SHA-256, then encodes it to Base64

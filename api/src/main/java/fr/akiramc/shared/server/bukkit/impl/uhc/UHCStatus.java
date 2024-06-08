@@ -1,5 +1,8 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
+/**
+ * The different states of a UHC game.
+ */
 public enum UHCStatus {
     /**
      * The game is waiting for players to join.

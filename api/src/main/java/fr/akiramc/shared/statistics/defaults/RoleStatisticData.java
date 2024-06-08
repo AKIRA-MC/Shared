@@ -4,6 +4,9 @@ import fr.akiramc.shared.statistics.StatisticData;
 
 import java.util.Collection;
 
+/**
+ * Represents the role statistic data for a player.
+ */
 public interface RoleStatisticData extends StatisticData {
     /**
      * This method returns an unmodifiable collection of the roles of the player.
@@ -14,6 +17,8 @@ public interface RoleStatisticData extends StatisticData {
     Collection<RoleInfo> getRoles();
 
     /**
+     * Adds a role to the role statistic data
+     *
      * @param role The role to add
      */
     void addRole(RoleInfo role);
@@ -38,6 +43,8 @@ public interface RoleStatisticData extends StatisticData {
         }
 
         /**
+         * Returns the camp name
+         *
          * @return The camp name
          */
         public String getCampName() {
@@ -45,6 +52,8 @@ public interface RoleStatisticData extends StatisticData {
         }
 
         /**
+         * Sets the camp name
+         *
          * @param campName The camp name
          */
         public void setCampName(String campName) {
@@ -52,6 +61,8 @@ public interface RoleStatisticData extends StatisticData {
         }
 
         /**
+         * Returns the role name
+         *
          * @return The role name
          */
         public String getRoleName() {
@@ -59,6 +70,8 @@ public interface RoleStatisticData extends StatisticData {
         }
 
         /**
+         * Sets the role name
+         *
          * @param roleName The role name
          */
         public void setRoleName(String roleName) {
@@ -66,6 +79,8 @@ public interface RoleStatisticData extends StatisticData {
         }
 
         /**
+         * Returns the hash code of the object
+         *
          * @param obj The object to compare
          * @return If the object is equal to this object
          */

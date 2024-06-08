@@ -1,5 +1,8 @@
 package fr.akiramc.shared.server;
 
+/**
+ * Represents the type of a global server
+ */
 public enum ServerType {
     /**
      * A Velocity server (Proxy)

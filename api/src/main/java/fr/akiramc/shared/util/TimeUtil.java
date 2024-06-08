@@ -10,6 +10,9 @@ import java.util.GregorianCalendar;
 import java.util.TimeZone;
 import java.util.concurrent.TimeUnit;
 
+/**
+ * This class contains utility methods for time.
+ */
 public class TimeUtil {
     public static final long PERMANENT = -1;
     public static final SimpleDateFormat FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");

@@ -30,6 +30,9 @@
 
 package fr.akiramc.shared.util.totp;
 
+/**
+ * This enumeration represents the hash function used by the HMAC algorithm.
+ */
 public enum KeyRepresentation {
     BASE32,
     BASE64

@@ -4,10 +4,25 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.rank.RankWeight;
 
+/**
+ * The different UHC game modes.
+ */
 public enum UHCGameMode {
+    /**
+     * Represents the Jujutsu Kaisen UHC game mode.
+     */
     JJK("JJK UHC", "Jujutsu Kaisen", "JJK"),
+    /**
+     * Represents the Loup-Garou UHC game mode.
+     */
     LG("LG UHC", "Loup Garou", "LG"),
+    /**
+     * Represents the Wano UHC game mode.
+     */
     WANO("Wano", "Wano", "Wano"),
+    /**
+     * Represents the All Stars UHC game mode.
+     */
     ALL_STARS("All Stars UHC", "AllStars", "AllStars", true, new UHCCustomCurrency() {
         @Override
         public String hasEnoughCredit(Profile profile) {
@@ -98,6 +113,8 @@ public enum UHCGameMode {
     }
 
     /**
+     * Returns the quick name of the game mode.
+     *
      * @return The quick name of the game mode.
      */
     public String getQuickName() {
@@ -105,6 +122,8 @@ public enum UHCGameMode {
     }
 
     /**
+     * Returns the custom name of the game mode.
+     *
      * @return The custom name of the game mode.
      */
     public String getCustomName() {
@@ -112,6 +131,8 @@ public enum UHCGameMode {
     }
 
     /**
+     * Returns the service name of the game mode.
+     *
      * @return The service name of the game mode.
      */
     public String getServiceName() {
@@ -119,6 +140,8 @@ public enum UHCGameMode {
     }
 
     /**
+     * Returns if the game mode is only available for private games.
+     *
      * @return If the game mode is only available for private games.
      */
     public boolean isOnlyPrivate() {
@@ -126,6 +149,8 @@ public enum UHCGameMode {
     }
 
     /**
+     * Returns the custom host currency of the game mode.
+     *
      * @return The custom host currency of the game mode.
      */
     public UHCCustomCurrency getCustomHostCurrency() {

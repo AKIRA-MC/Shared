@@ -7,6 +7,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
+ * This interface is used to handle the statistics of the server.
+ *
  * @see API#getStatisticsHandler()
  */
 public interface StatisticsHandler {

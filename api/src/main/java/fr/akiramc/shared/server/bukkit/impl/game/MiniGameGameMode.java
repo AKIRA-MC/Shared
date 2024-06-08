@@ -1,7 +1,16 @@
 package fr.akiramc.shared.server.bukkit.impl.game;
 
+/**
+ * Represents the different game modes that a mini-game can have.
+ */
 public enum MiniGameGameMode {
+    /**
+     * OneShot game mode.
+     */
     ONE_SHOT("One Shot", "OneShot"),
+    /**
+     * An unknown game mode. This value should never be used.
+     */
     UNKNOWN("Unknown", "Unknown");
 
     private final String customName;
@@ -17,6 +26,8 @@ public enum MiniGameGameMode {
     }
 
     /**
+     * Get the game mode that has the given service name.
+     *
      * @param serviceName The service name of the game mode.
      * @return The game mode that has the given service name.
      */
@@ -31,6 +42,8 @@ public enum MiniGameGameMode {
     }
 
     /**
+     * Returns the custom name of the game mode.
+     *
      * @return The custom name of the game mode.
      */
     public String getCustomName() {
@@ -38,6 +51,8 @@ public enum MiniGameGameMode {
     }
 
     /**
+     * Returns the service name of the game mode.
+     *
      * @return The service name of the game mode.
      */
     public String getServiceName() {

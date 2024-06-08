@@ -3,6 +3,9 @@ package fr.akiramc.shared.util.totp;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class represents a Google Authenticator key.
+ */
 public final class GoogleAuthenticatorKey {
     /**
      * The configuration of this key.

@@ -32,6 +32,9 @@ package fr.akiramc.shared.util.totp;
 
 import java.util.concurrent.TimeUnit;
 
+/**
+ * This class represents the configuration of the Google Authenticator.
+ */
 public class GoogleAuthenticatorConfig {
     private long timeStepSizeInMillis = TimeUnit.SECONDS.toMillis(30);
     private int windowSize = 3;

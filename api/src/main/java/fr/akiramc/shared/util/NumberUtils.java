@@ -5,6 +5,9 @@ import java.text.NumberFormat;
 import java.util.Map;
 import java.util.TreeMap;
 
+/**
+ * Utility class for number formatting.
+ */
 public class NumberUtils {
     private static final DecimalFormat NORMAL_FORMAT = new DecimalFormat("###.##");
     private static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("###.##");

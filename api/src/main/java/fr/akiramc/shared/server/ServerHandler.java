@@ -19,6 +19,8 @@ import java.util.UUID;
 import java.util.function.BiConsumer;
 
 /**
+ * This interface is used to manage the servers
+ *
  * @see API#getServerHandler()
  */
 public interface ServerHandler {
@@ -295,7 +297,6 @@ public interface ServerHandler {
     boolean isPrivateServer(int port);
 
     /**
-     *
      * Get if the server is private with the specified server data
      *
      * @param serverData The server data

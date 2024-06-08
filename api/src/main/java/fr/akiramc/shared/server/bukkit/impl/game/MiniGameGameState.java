@@ -1,5 +1,8 @@
 package fr.akiramc.shared.server.bukkit.impl.game;
 
+/**
+ * The different states of a mini-game.
+ */
 public enum MiniGameGameState {
     /**
      * The game is waiting for players to join.

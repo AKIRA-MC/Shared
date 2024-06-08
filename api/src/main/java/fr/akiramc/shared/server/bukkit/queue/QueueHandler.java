@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
+ * Represents the handler for the bukkit server queues.
+ *
  * @see API#getQueueHandler()
  */
 public interface QueueHandler {

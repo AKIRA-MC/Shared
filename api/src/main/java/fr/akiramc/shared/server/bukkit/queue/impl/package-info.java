@@ -1,4 +1,4 @@
 /**
- * This package contains the classes that are used to manage the queue of the server.
+ * This package contains the classes that are the implementation of the different queues.
  */
 package fr.akiramc.shared.server.bukkit.queue.impl;
