@@ -15,7 +15,7 @@ import fr.akiramc.shared.history.impl.ClientHistoryWano;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Consumer;
 
 @Getter
@@ -28,6 +28,21 @@ public class ClientHistoryHandler implements HistoryHandler {
     public ClientHistoryHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
         this.historyCache = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.HISTORY_MAP);
+    }
+
+    @Override
+    public Collection<HistoryData<?>> getHistories(Collection<UUID> ids) {
+        return this.loadHistoryResultSync(new ArrayList<>(ids));
+    }
+
+    @Override
+    public HistoryData<?> getHistory(UUID id) {
+        return this.loadHistoryResultSync(id);
+    }
+
+    @Override
+    public <T extends History> HistoryData<T> getHistory(UUID id, Class<T> type) {
+        return (HistoryData<T>) this.loadHistoryResultSync(id);
     }
 
     @Override
@@ -64,6 +79,27 @@ public class ClientHistoryHandler implements HistoryHandler {
         this.loadFromMongo(consumer, uniqueId);
     }
 
+    private HistoryData<?> loadHistoryResultSync(UUID uniqueId) {
+        if (this.historyCache.containsKey(uniqueId)) {
+            return this.historyCache.get(uniqueId);
+        }
+
+        return this.loadFromMongoSync(uniqueId);
+    }
+
+    private List<HistoryData<?>> loadHistoryResultSync(List<UUID> uniqueIds) {
+        List<HistoryData<?>> loaded = new ArrayList<>();
+
+        for (UUID uniqueId : uniqueIds) {
+            if (this.historyCache.containsKey(uniqueId)) {
+                loaded.add(this.historyCache.get(uniqueId));
+                uniqueIds.remove(uniqueId);
+            }
+        }
+
+        return this.loadFromMongoSync(uniqueIds, loaded);
+    }
+
     private void loadFromMongo(Consumer<HistoryData<?>> consumer, UUID uniqueId) {
         this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).doOnError(Throwable::printStackTrace).subscribe(clientHistory -> {
             if (clientHistory != null) {
@@ -73,6 +109,19 @@ public class ClientHistoryHandler implements HistoryHandler {
                 consumer.accept(null);
             }
         });
+    }
+
+    private HistoryData<?> loadFromMongoSync(UUID uniqueId) {
+        return this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).block();
+    }
+
+    private List<HistoryData<?>> loadFromMongoSync(List<UUID> toLoad, List<HistoryData<?>> loaded) {
+        loaded.addAll(Objects.requireNonNull(this.clientAPI.getMongoHandler().getHistoryCollection().findHistories(toLoad)
+                .doOnError(Throwable::printStackTrace)
+                .collectList().block()
+        ));
+
+        return loaded;
     }
 
     @Override

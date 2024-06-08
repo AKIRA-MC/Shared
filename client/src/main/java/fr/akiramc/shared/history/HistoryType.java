@@ -15,4 +15,12 @@ public enum HistoryType {
 
     private final Class<? extends ClientHistory> clientHistoryClass;
 
+    public static HistoryType fromName(String name) {
+        for (HistoryType type : values()) {
+            if (type.name().equalsIgnoreCase(name)) {
+                return type;
+            }
+        }
+        return null;
+    }
 }
