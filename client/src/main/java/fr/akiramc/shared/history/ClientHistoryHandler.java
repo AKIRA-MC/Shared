@@ -84,7 +84,11 @@ public class ClientHistoryHandler implements HistoryHandler {
             return this.historyCache.get(uniqueId);
         }
 
-        return this.loadFromMongoSync(uniqueId);
+        var data = this.loadFromMongoSync(uniqueId);
+        if (data != null) {
+            this.historyCache.putAsync(uniqueId, data);
+        }
+        return data;
     }
 
     private List<HistoryData<?>> loadHistoryResultSync(List<UUID> uniqueIds) {
@@ -114,12 +118,17 @@ public class ClientHistoryHandler implements HistoryHandler {
         });
     }
 
-    private HistoryData<?> loadFromMongoSync(UUID uniqueId) {
+    private ClientHistoryData<?> loadFromMongoSync(UUID uniqueId) {
         return this.clientAPI.getMongoHandler().getHistoryCollection().loadHistory(uniqueId).block();
     }
 
     private List<HistoryData<?>> loadFromMongoSync(List<UUID> toLoad, List<HistoryData<?>> loaded) {
         loaded.addAll(Objects.requireNonNull(this.clientAPI.getMongoHandler().getHistoryCollection().findHistories(toLoad)
+                .doOnNext(historyData -> {
+                    if (historyData != null) {
+                        this.historyCache.putAsync(historyData.getId(), historyData);
+                    }
+                })
                 .doOnError(Throwable::printStackTrace)
                 .collectList().block()
         ));
