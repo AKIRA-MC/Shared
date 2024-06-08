@@ -65,7 +65,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
     private final ClientHistoryHandler historyHandler;
-    private final ClientConnectionHandler antiVPNHandler;
+    private final ClientConnectionHandler connectionHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
     private final ClientQueueHandler queueHandler;
@@ -91,7 +91,7 @@ public class ClientAPI implements API.Implementation {
         this.serverHandler = new ClientServerHandler(this);
         this.guildHandler = new ClientGuildHandler(this);
         this.historyHandler = new ClientHistoryHandler(this);
-        this.antiVPNHandler = new ClientConnectionHandler(this);
+        this.connectionHandler = new ClientConnectionHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
         this.queueHandler = new ClientQueueHandler(this);

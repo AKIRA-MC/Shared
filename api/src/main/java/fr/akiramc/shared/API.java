@@ -20,6 +20,9 @@ import fr.akiramc.shared.statistics.StatisticsHandler;
 
 import java.util.logging.Logger;
 
+/**
+ * This class is used to get the different handlers of the API.
+ */
 public class API {
     private static Implementation implementation;
 
@@ -254,6 +257,9 @@ public class API {
         return implementation.getTranslationHandler().translation(clazz, profile);
     }
 
+    /**
+     * This interface is used to get the different handlers of the API
+     */
     public interface Implementation {
         /**
          * @return The main logger for the API

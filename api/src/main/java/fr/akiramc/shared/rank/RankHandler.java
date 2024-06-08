@@ -6,6 +6,8 @@ import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
 import java.util.Collection;
 
 /**
+ * Represents the rank handler that is used to manage ranks.
+ *
  * @see API#getRankHandler()
  */
 public interface RankHandler {

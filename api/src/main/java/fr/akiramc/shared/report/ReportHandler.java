@@ -6,6 +6,8 @@ import java.util.Collection;
 import java.util.UUID;
 
 /**
+ * This interface is used to handle reports.
+ *
  * @see API#getReportHandler()
  */
 public interface ReportHandler {

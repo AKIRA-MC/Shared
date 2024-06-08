@@ -1,5 +1,8 @@
 package fr.akiramc.shared.rank;
 
+/**
+ * Represents the weight of each rank.
+ */
 public class RankWeight {
     public static final int PLAYER = 0;
     public static final int VIP = 1;

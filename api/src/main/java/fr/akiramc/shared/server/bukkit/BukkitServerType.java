@@ -1,5 +1,8 @@
 package fr.akiramc.shared.server.bukkit;
 
+/**
+ * Represents the type of a Bukkit server.
+ */
 public enum BukkitServerType {
     /**
      * A typical lobby server
