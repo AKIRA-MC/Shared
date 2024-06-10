@@ -51,4 +51,24 @@ public class ClientStatisticsHandler implements StatisticsHandler {
         statisticsMap.putAsync(playerId, (ClientStatisticModel) model);
         clientAPI.getMongoHandler().getStatisticCollection().updateStatistic((ClientStatisticModel) model).subscribe();
     }
+
+    @Override
+    public StatisticModel loadModelSync(UUID playerId) {
+        if (clientAPI.getProfileHandler().getDisguiseFakeProfilesUniqueId().containsKey(playerId)) {
+            return EMPTY_MODEL;
+        }
+
+        if (!statisticsMap.containsKey(playerId)) {
+            var stats = clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).block();
+            if (stats == null) {
+                stats = new ClientStatisticModel(playerId);
+                clientAPI.getMongoHandler().getStatisticCollection().updateStatistic(stats).subscribe();
+            }
+
+            statisticsMap.putAsync(playerId, stats);
+            return stats;
+        }
+
+        return statisticsMap.get(playerId);
+    }
 }

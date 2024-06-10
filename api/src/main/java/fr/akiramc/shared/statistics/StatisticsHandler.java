@@ -29,4 +29,6 @@ public interface StatisticsHandler {
      * @param model    The model to save
      */
     void updateModel(UUID playerId, StatisticModel model);
+
+    StatisticModel loadModelSync(UUID playerId);
 }
