@@ -44,7 +44,6 @@ public class ClientTranslationHandler implements TranslationHandler {
     @SneakyThrows
     public void registerTranslation(Translatable translatable) {
         String updated = GSON.toJson(translatable);
-        System.out.println(updated);
         HttpRequest updateRequest = HttpRequest.newBuilder()
                 .uri(new URI(BACKEND_URL + translatable.id()))
                 .timeout(Duration.ofSeconds(5))
