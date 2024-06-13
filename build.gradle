@@ -1,0 +1,73 @@
+plugins {
+    id 'idea'
+    id 'java'
+    id 'com.netflix.nebula.maven-publish' version '20.2.0'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'fr.akiramc'
+version = '2.0.0'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+
+    maven {
+        url 'https://repo.mincats.eu/mirrors'
+    }
+
+//    maven {
+//        url 'https://repo.akiramc.fr/repository/akira-api/'
+//        name 'akiraApi'
+//        credentials(PasswordCredentials)
+//    }
+//
+//    maven {
+//        url 'https://repo.akiramc.fr/repository/akira-releases/'
+//        name 'akiraReleases'
+//        credentials(PasswordCredentials)
+//    }
+}
+
+subprojects {
+    apply plugin: 'idea'
+    apply plugin: 'java'
+    apply plugin: 'com.github.johnrengelman.shadow'
+    apply plugin: 'com.netflix.nebula.maven-publish'
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        maven {
+            url 'https://repo.mincats.eu/mirrors'
+        }
+        //TODO: akira repos
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    publishing {
+        publications {
+            nebula(MavenPublication) {
+                groupId "$group"
+                artifactId "shared-$name"
+                version "$version"
+            }
+        }
+    }
+
+    shadowJar {
+        archiveFileName = "${project.name}-${project.version}.jar"
+
+        relocate 'com.google.common', 'fr.akiramc.injector.guava'
+        relocate 'com.google.gson', 'fr.akiramc.injector.gson'
+        relocate 'org.redisson', 'fr.akiramc.injector.redisson'
+        relocate 'com.mongodb', 'fr.akiramc.injector.mongodb'
+        relocate 'io.projectreactor', 'fr.akiramc.injector.reactor'
+        relocate 'okhttp3', 'fr.akiramc.injector.okhttp3'
+        relocate 'commons-codec', 'fr.akiramc.injector.commons-codec'
+    }
+}
