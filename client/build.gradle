@@ -1,6 +1,4 @@
 dependencies {
-    annotationProcessor 'org.projectlombok:lombok:1.18.30'
-
     implementation "fr.akiramc:injector:2.0.0"
     implementation project(":api")
 
