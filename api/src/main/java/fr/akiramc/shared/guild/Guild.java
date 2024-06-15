@@ -53,6 +53,19 @@ public interface Guild {
     long getCreationDate();
 
     /**
+     * The slot of the guild
+     *
+     * @return The slot of the guild
+     */
+    int getSlots();
+
+    /**
+     * The slot of the guild
+     *
+     * @param slots The slot of the guild
+     */
+    void setSlots(int slots);
+    /**
      *
      * The level of the guild
      *

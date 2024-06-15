@@ -31,7 +31,7 @@ public class ClientGuild implements Guild, DataSerializable {
     private ClientGuildBanner banner = new ClientGuildBanner();
 
     private String tag;
-    private int slot;
+    private int slots;
     private int level;
     private int experience;
     private int experienceNeeded;
@@ -43,7 +43,7 @@ public class ClientGuild implements Guild, DataSerializable {
         this.id = UUID.randomUUID();
         this.name = name;
         this.tag = tag;
-        this.slot = 10;
+        this.slots = 10;
         this.level = 1;
         this.experience = 0;
         this.experienceNeeded = calculateExperienceNeeded(this.level);
@@ -133,7 +133,7 @@ public class ClientGuild implements Guild, DataSerializable {
         ObjectDataHelper.writeString(output, name);
         ObjectDataHelper.writeString(output, tag);
 
-        output.writeInt(slot);
+        output.writeInt(slots);
         output.writeInt(level);
         output.writeInt(experience);
         output.writeInt(experienceNeeded);
@@ -160,7 +160,7 @@ public class ClientGuild implements Guild, DataSerializable {
         name = ObjectDataHelper.readString(input);
         tag = ObjectDataHelper.readString(input);
 
-        slot = input.readInt();
+        slots = input.readInt();
         level = input.readInt();
         experience = input.readInt();
         experienceNeeded = input.readInt();
