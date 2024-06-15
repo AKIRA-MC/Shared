@@ -1,9 +1,7 @@
 package fr.akiramc.shared.guild;
 
 import fr.akiramc.shared.guild.modules.banner.GuildBanner;
-import fr.akiramc.shared.guild.modules.data.GuildData;
 import fr.akiramc.shared.guild.modules.member.GuildMember;
-import fr.akiramc.shared.guild.modules.member.prestige.PrestigeType;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -55,18 +53,62 @@ public interface Guild {
     long getCreationDate();
 
     /**
+     *
+     * The level of the guild
+     *
+     * @return The level of the guild
+     */
+    int getLevel();
+
+    /**
+     * The level of the guild is used to determine the experience needed to level up
+     *
+     * @param level The level of the guild
+     */
+    void setLevel(int level);
+
+    /**
+     * The experience of the guild
+     *
+     * @return The experience of the guild
+     */
+    int getExperience();
+
+    /**
+     * The experience of the guild
+     *
+     * @param experience The experience of the guild
+     */
+    void setExperience(int experience);
+
+    /**
+     * The experience needed to level up the guild
+     *
+     * @return The experience needed to level up the guild
+     */
+    int getExperienceNeeded();
+
+    /**
+     * The experience needed to level up the guild
+     *
+     * @param experienceNeeded The experience needed to level up the guild
+     */
+    void setExperienceNeeded(int experienceNeeded);
+
+    /**
+     * This method calculates the experience needed to level up the guild
+     *
+     * @param level The level of the guild
+     * @return The experience needed to level up the guild
+     */
+    int calculateExperienceNeeded(int level);
+
+    /**
      * The banner of the guild is displayed in the guild member list
      *
      * @return The banner of the guild
      */
     GuildBanner getBanner();
-
-    /**
-     * The data of the guild is used to store the guild's settings
-     *
-     * @return The data of the guild
-     */
-    GuildData getData();
 
     /**
      * The members of the guild are the players that are in the guild
@@ -103,13 +145,6 @@ public interface Guild {
      * @return The leader of the guild
      */
     GuildMember getLeader();
-
-    /**
-     * The prestige level of the guild is used to determine the guild's level
-     *
-     * @return The prestige level of the guild
-     */
-    PrestigeType getPrestigeType();
 
     /**
      * Returns all the players that have been invited to join this guild

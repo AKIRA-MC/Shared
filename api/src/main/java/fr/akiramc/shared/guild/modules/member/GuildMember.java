@@ -1,7 +1,5 @@
 package fr.akiramc.shared.guild.modules.member;
 
-import fr.akiramc.shared.guild.modules.member.prestige.GuildPrestige;
-
 import java.util.UUID;
 
 /**
@@ -51,11 +49,4 @@ public interface GuildMember {
      * @return The join time of the member
      */
     long getJoinTime();
-
-    /**
-     * Returns the last online time of the member
-     *
-     * @return The last online time of the member
-     */
-    GuildPrestige getPrestige();
 }

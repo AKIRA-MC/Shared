@@ -3,7 +3,6 @@ package fr.akiramc.shared.guild.modules.member;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.guild.modules.member.prestige.ClientGuildPrestige;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -23,8 +22,6 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
     private GuildRole role;
     private long joinTime;
 
-    private ClientGuildPrestige prestige = new ClientGuildPrestige();
-
     public ClientGuildMember(UUID uniqueId) {
         this.uniqueId = uniqueId;
         this.tag = "";
@@ -41,8 +38,6 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
 
         output.writeInt(role.ordinal());
         output.writeLong(joinTime);
-
-        prestige.writeData(output);
     }
 
     @Override
@@ -53,8 +48,6 @@ public class ClientGuildMember implements GuildMember, DataSerializable {
 
         role = GuildRole.values()[input.readInt()];
         joinTime = input.readLong();
-
-        prestige.readData(input);
     }
 
     @Override
