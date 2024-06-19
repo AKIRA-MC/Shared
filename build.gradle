@@ -73,7 +73,7 @@ subprojects {
         publications {
             nebula(MavenPublication) {
                 groupId "$group"
-                artifactId "shared-$name"
+                artifactId "shared-${project.name}"
                 version "$version"
             }
         }
