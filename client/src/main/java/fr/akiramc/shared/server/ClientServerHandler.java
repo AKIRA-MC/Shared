@@ -19,6 +19,7 @@ import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.ClientPracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
+import fr.akiramc.shared.server.protocol.entityid.EntityIdChangePacket;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
 import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
@@ -32,10 +33,16 @@ import java.util.function.BiConsumer;
 @Getter
 @Setter
 public class ClientServerHandler implements ServerHandler {
+    public static final String PICTURES_ENTITY_ID = "pictures";
+
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
     private final IMap<UUID, Boolean> rawPrivateServers;
+
+    private int currentPictureEntityId = 5_000;
+
+    private int port;
 
     private final ServerUpdaterThread thread;
     private final ClientAPI clientAPI;
@@ -43,11 +50,13 @@ public class ClientServerHandler implements ServerHandler {
     private boolean cloudNet;
     private boolean stopped;
 
-    public ClientServerHandler(ClientAPI clientAPI) {
+    public ClientServerHandler(int port, ClientAPI clientAPI) {
+        this.port = port;
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
 
         this.rawPrivateServers = clientAPI.getHazelcastHandler().getMap("privateServers");
+
 
         this.testCloudNet();
     }
@@ -275,5 +284,11 @@ public class ClientServerHandler implements ServerHandler {
         }
 
         return null;
+    }
+
+    public void handleNewPictureEntityId(int pictureEntityId) {
+        this.currentPictureEntityId = pictureEntityId;
+
+        clientAPI.getProtocolHandler().sendPacket(new EntityIdChangePacket(port, pictureEntityId));
     }
 }

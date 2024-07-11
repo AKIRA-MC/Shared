@@ -17,6 +17,7 @@ import fr.akiramc.shared.profile.ClientProfileHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ClientProtocolHandler;
+import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.impl.FriendListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GrantListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GuildMenuPacket;
@@ -24,14 +25,15 @@ import fr.akiramc.shared.protocol.impl.IgnoreListMenuPacket;
 import fr.akiramc.shared.protocol.impl.disguise.BukkitDisguisePacket;
 import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguiseListener;
 import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguisePacket;
-import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
-import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.impl.link.ProfileLinkPacket;
+import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import fr.akiramc.shared.rank.ClientRankHandler;
 import fr.akiramc.shared.report.ClientReportHandler;
 import fr.akiramc.shared.server.ClientServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.ClientQueueHandler;
+import fr.akiramc.shared.server.protocol.entityid.EntityIdChangeListener;
+import fr.akiramc.shared.server.protocol.entityid.EntityIdChangePacket;
 import fr.akiramc.shared.server.protocol.network.NetworkUpdateListener;
 import fr.akiramc.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.akiramc.shared.server.protocol.queue.*;
@@ -75,7 +77,7 @@ public class ClientAPI implements API.Implementation {
     private final ListeningScheduledExecutorService executorService;
     private final TranslationHandler translationHandler;
 
-    public ClientAPI(Logger logger) {
+    public ClientAPI(int port, Logger logger) {
         instance = this;
 
         this.logger = logger;
@@ -88,7 +90,7 @@ public class ClientAPI implements API.Implementation {
         this.profileHandler = new ClientProfileHandler(this);
         this.protocolHandler = new ClientProtocolHandler(this);
         this.rankHandler = new ClientRankHandler(this);
-        this.serverHandler = new ClientServerHandler(this);
+        this.serverHandler = new ClientServerHandler(port, this);
         this.guildHandler = new ClientGuildHandler(this);
         this.historyHandler = new ClientHistoryHandler(this);
         this.connectionHandler = new ClientConnectionHandler(this);
@@ -107,6 +109,7 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
+        protocolHandler.registerAdapter(EntityIdChangePacket.class, new EntityIdChangeListener(serverHandler));
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
         protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
 
