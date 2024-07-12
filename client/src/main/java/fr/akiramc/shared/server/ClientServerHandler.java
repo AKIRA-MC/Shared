@@ -38,9 +38,10 @@ public class ClientServerHandler implements ServerHandler {
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
+    private final IMap<String, Integer> customData;
     private final IMap<UUID, Boolean> rawPrivateServers;
 
-    private int currentPictureEntityId = 5_000;
+    private int currentPictureEntityId;
 
     private int port;
 
@@ -56,7 +57,9 @@ public class ClientServerHandler implements ServerHandler {
         this.thread = new ServerUpdaterThread(this);
 
         this.rawPrivateServers = clientAPI.getHazelcastHandler().getMap("privateServers");
+        this.customData = clientAPI.getHazelcastHandler().getMap("customData");
 
+        this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 5_000);
 
         this.testCloudNet();
     }
@@ -289,6 +292,7 @@ public class ClientServerHandler implements ServerHandler {
     public void handleNewPictureEntityId(int pictureEntityId) {
         this.currentPictureEntityId = pictureEntityId;
 
+        customData.putAsync(PICTURES_ENTITY_ID, pictureEntityId);
         clientAPI.getProtocolHandler().sendPacket(new EntityIdChangePacket(port, pictureEntityId));
     }
 }
