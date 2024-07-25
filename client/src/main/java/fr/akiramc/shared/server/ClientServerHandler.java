@@ -59,7 +59,7 @@ public class ClientServerHandler implements ServerHandler {
         this.rawPrivateServers = clientAPI.getHazelcastHandler().getMap("privateServers");
         this.customData = clientAPI.getHazelcastHandler().getMap("customData");
 
-        this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 5_000);
+        this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 0);
 
         this.testCloudNet();
     }
