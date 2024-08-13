@@ -29,11 +29,21 @@ repositories {
 //    }
 }
 
+tasks.register("akira")
+akira {
+    dependsOn publishNebulaPublicationToMavenLocal
+}
+
 subprojects {
     apply plugin: 'idea'
     apply plugin: 'java'
     apply plugin: 'com.github.johnrengelman.shadow'
     apply plugin: 'com.netflix.nebula.maven-publish'
+
+    tasks.register("akira")
+    akira {
+        dependsOn publishNebulaPublicationToMavenLocal
+    }
 
     group = "${rootProject.group}"
     version = "${rootProject.version}"
