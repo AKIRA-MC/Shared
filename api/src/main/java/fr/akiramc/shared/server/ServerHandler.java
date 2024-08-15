@@ -180,9 +180,12 @@ public interface ServerHandler {
      *
      * @param templateName        The name of the template
      * @param privateServer       If the server is private
+     * @param mumble              If the server has mumble
+     * @param vanillaForests      If the server has vanilla forests
      * @param portAndNameConsumer The port and the name of the server
      */
-    void createServer(String templateName, boolean privateServer, BiConsumer<Integer, String> portAndNameConsumer);
+    void createServer(String templateName, boolean privateServer, boolean mumble, boolean vanillaForests,
+                      BiConsumer<Integer, String> portAndNameConsumer);
 
     /**
      * This method is used to create a new lobby server data object
@@ -287,27 +290,4 @@ public interface ServerHandler {
      * @param stopped If the current server is stopped
      */
     void setStopped(boolean stopped);
-
-    /**
-     * Get if the server is private with the specified port
-     *
-     * @param port The port of the server
-     * @return If the server is private
-     */
-    boolean isPrivateServer(int port);
-
-    /**
-     * Get if the server is private with the specified server data
-     *
-     * @param serverData The server data
-     * @return If the server is private
-     */
-    boolean isPrivateServer(ServerData serverData);
-
-    /**
-     * Removes the server from the private servers list
-     *
-     * @param port The port of the server
-     */
-    void removeFromPrivateServers(int port);
 }

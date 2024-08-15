@@ -39,7 +39,6 @@ public class ClientServerHandler implements ServerHandler {
     private final Map<UUID, String> networkPlayers = new ConcurrentHashMap<>();
 
     private final IMap<String, Integer> customData;
-    private final IMap<UUID, Boolean> rawPrivateServers;
 
     private int currentPictureEntityId;
 
@@ -56,10 +55,9 @@ public class ClientServerHandler implements ServerHandler {
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
 
-        this.rawPrivateServers = clientAPI.getHazelcastHandler().getMap("privateServers");
         this.customData = clientAPI.getHazelcastHandler().getMap("customData");
 
-        this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 0);
+        this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 1_000);
 
         this.testCloudNet();
     }
@@ -92,7 +90,8 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void createServer(String templateName, boolean privateServer, BiConsumer<Integer, String> portAndNameConsumer) {
+    public void createServer(String templateName, boolean privateServer, boolean mumble, boolean vanillaForests,
+                             BiConsumer<Integer, String> portAndNameConsumer) {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot create server.");
         }
@@ -105,12 +104,15 @@ public class ClientServerHandler implements ServerHandler {
 
         ServiceConfiguration.builder(serviceTask).build().createNewServiceAsync().whenComplete((serviceCreateResult, throwable) -> {
             ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
+            serviceInfo.provider().addJvmOptions(
+                    "-Dfr.akiramc.shared.private-server=" + privateServer,
+                    "-Dfr.akiramc.shared.mumble=" + mumble,
+                    "-Dfr.akiramc.shared.vanilla-forests=" + vanillaForests
+            );
             serviceInfo.provider().startAsync();
 
             int port = serviceInfo.address().port();
             String serverName = serviceInfo.name();
-
-            rawPrivateServers.putAsync(serviceInfo.serviceId().uniqueId(), privateServer);
 
             portAndNameConsumer.accept(port, serverName);
         });
@@ -129,33 +131,6 @@ public class ClientServerHandler implements ServerHandler {
 
         serviceInfo.provider().stopAsync();
         serviceInfo.provider().deleteAsync();
-    }
-
-    @Override
-    public boolean isPrivateServer(int port) {
-        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
-            if (runningService.address().port() == port) {
-                return rawPrivateServers.containsKey(runningService.serviceId().uniqueId()) &&
-                        rawPrivateServers.get(runningService.serviceId().uniqueId());
-            }
-        }
-
-        return false;
-    }
-
-    @Override
-    public boolean isPrivateServer(ServerData serverData) {
-        return isPrivateServer(serverData.getPort());
-    }
-
-    @Override
-    public void removeFromPrivateServers(int port) {
-        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
-            if (runningService.address().port() == port) {
-                rawPrivateServers.removeAsync(runningService.serviceId().uniqueId());
-                return;
-            }
-        }
     }
 
     @Override
