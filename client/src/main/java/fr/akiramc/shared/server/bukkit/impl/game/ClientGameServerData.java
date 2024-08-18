@@ -21,10 +21,10 @@ public class ClientGameServerData extends ClientBukkitServerData implements Game
 
     private final List<String> whitelist;
 
-    public ClientGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    public ClientGameServerData(String id, String name, String serverId, ServerType serverType, String ip, int port, int onlinePlayers, int maxPlayers,
                                 long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
                                 MiniGameGameState gameState, String hostName, UUID hostUniqueId, List<String> whitelist) {
-        super(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
+        super(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
 
         this.gameMode = gameMode;
         this.gameState = gameState;

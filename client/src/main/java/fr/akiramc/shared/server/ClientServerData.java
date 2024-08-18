@@ -14,6 +14,7 @@ public abstract class ClientServerData implements ServerData {
     protected String name;
     protected String serverId;
     protected ServerType serverType;
+    protected String ip;
     protected int port;
     protected int onlinePlayers;
     protected int maxPlayers;

@@ -38,10 +38,7 @@ import fr.akiramc.shared.server.protocol.network.NetworkUpdateListener;
 import fr.akiramc.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.akiramc.shared.server.protocol.queue.*;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
-import fr.akiramc.shared.server.protocol.update.ServerDeleteListener;
-import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
-import fr.akiramc.shared.server.protocol.update.ServerUpdateListener;
-import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
+import fr.akiramc.shared.server.protocol.update.*;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
 import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
 import fr.akiramc.shared.util.concurrent.CombinedExecutor;
@@ -77,7 +74,7 @@ public class ClientAPI implements API.Implementation {
     private final ListeningScheduledExecutorService executorService;
     private final TranslationHandler translationHandler;
 
-    public ClientAPI(int port, Logger logger) {
+    public ClientAPI(String ip, int port, Logger logger) {
         instance = this;
 
         this.logger = logger;
@@ -90,7 +87,7 @@ public class ClientAPI implements API.Implementation {
         this.profileHandler = new ClientProfileHandler(this);
         this.protocolHandler = new ClientProtocolHandler(this);
         this.rankHandler = new ClientRankHandler(this);
-        this.serverHandler = new ClientServerHandler(port, this);
+        this.serverHandler = new ClientServerHandler(ip, port, this);
         this.guildHandler = new ClientGuildHandler(this);
         this.historyHandler = new ClientHistoryHandler(this);
         this.connectionHandler = new ClientConnectionHandler(this);
@@ -113,6 +110,7 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
         protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
 
+        protocolHandler.registerAdapter(ServerCreatePacket.class, null);
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
         protocolHandler.registerAdapter(GrantListMenuPacket.class, null);

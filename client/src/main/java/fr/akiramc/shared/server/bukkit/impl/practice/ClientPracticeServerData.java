@@ -9,8 +9,8 @@ import lombok.NoArgsConstructor;
 @Getter
 @NoArgsConstructor
 public class ClientPracticeServerData extends ClientBukkitServerData implements PracticeServerData {
-    public ClientPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    public ClientPracticeServerData(String id, String name, String serverId, ServerType serverType, String ip, int port, int onlinePlayers, int maxPlayers,
                                     long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType) {
-        super(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
+        super(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
     }
 }

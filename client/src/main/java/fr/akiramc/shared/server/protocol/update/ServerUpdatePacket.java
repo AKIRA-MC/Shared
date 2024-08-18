@@ -10,13 +10,10 @@ import lombok.SneakyThrows;
 @Getter
 @NoArgsConstructor
 public class ServerUpdatePacket implements Packet {
-    private transient ClientServerData serverData;
     private String data;
     private String className;
 
     public ServerUpdatePacket(ClientServerData serverData) {
-        this.serverData = serverData;
-
         this.className = serverData.getClass().getName();
         this.data = ClientAPI.getInstance().getProtocolHandler().getGson().toJson(serverData);
     }

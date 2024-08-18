@@ -21,6 +21,7 @@ import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
 import fr.akiramc.shared.server.protocol.entityid.EntityIdChangePacket;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
+import fr.akiramc.shared.server.protocol.update.ServerCreatePacket;
 import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
@@ -42,6 +43,7 @@ public class ClientServerHandler implements ServerHandler {
 
     private int currentPictureEntityId;
 
+    private String ip;
     private int port;
 
     private final ServerUpdaterThread thread;
@@ -50,7 +52,8 @@ public class ClientServerHandler implements ServerHandler {
     private boolean cloudNet;
     private boolean stopped;
 
-    public ClientServerHandler(int port, ClientAPI clientAPI) {
+    public ClientServerHandler(String ip, int port, ClientAPI clientAPI) {
+        this.ip = ip;
         this.port = port;
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
@@ -137,7 +140,7 @@ public class ClientServerHandler implements ServerHandler {
     public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                  int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                  Map<UUID, String> playersRank) {
-        return new ClientLobbyServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
+        return new ClientLobbyServerData(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
                 bukkitServerType, playersRank);
     }
 
@@ -151,7 +154,7 @@ public class ClientServerHandler implements ServerHandler {
         Map<UUID, ClientUHCBlacklist> blacklistsMap = new HashMap<>();
         blacklists.forEach((uuid, uhcBlacklist) -> blacklistsMap.put(uuid, (ClientUHCBlacklist) uhcBlacklist));
 
-        return new ClientUHCServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
+        return new ClientUHCServerData(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 customName, gameMode, status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize,
                 whitelisted, privateServer, whitelist, scenarios, players, blacklistsMap);
     }
@@ -161,7 +164,7 @@ public class ClientServerHandler implements ServerHandler {
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                MiniGameGameMode gameMode, MiniGameGameState gameState, String hostName, UUID hostUniqueId,
                                                List<String> whitelist) {
-        return new ClientGameServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
+        return new ClientGameServerData(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 gameMode, gameState, hostName, hostUniqueId, whitelist);
     }
 
@@ -169,7 +172,7 @@ public class ClientServerHandler implements ServerHandler {
     public PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                        int maxPlayers, long lastUpdate, long firstUpdate,
                                                        BukkitServerType bukkitServerType) {
-        return new ClientPracticeServerData(id, name, serverId, serverType, port, onlinePlayers, maxPlayers, lastUpdate,
+        return new ClientPracticeServerData(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate,
                 firstUpdate, bukkitServerType);
     }
 

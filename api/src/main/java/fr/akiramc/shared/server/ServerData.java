@@ -34,6 +34,13 @@ public interface ServerData {
     ServerType getServerType();
 
     /**
+     * Get the ip of the server
+     *
+     * @return The ip of the server
+     */
+    String getIp();
+
+    /**
      * Get the port of the server
      *
      * @return The port of the server

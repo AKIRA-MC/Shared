@@ -5,6 +5,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.discord.Field;
+import fr.akiramc.shared.server.protocol.update.ServerCreatePacket;
 import fr.akiramc.shared.util.TimeUtil;
 
 import java.awt.*;
@@ -44,6 +45,7 @@ public class ServerUpdaterThread {
 
             if (first) {
                 first = false;
+                serverHandler.getClientAPI().getProtocolHandler().sendPacket(new ServerCreatePacket((ClientServerData) serverData));
 
                 List<Field> fields = new ArrayList<>();
                 fields.add(new Field("ID", serverData.getId(), true));
