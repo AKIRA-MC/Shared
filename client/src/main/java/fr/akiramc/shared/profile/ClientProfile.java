@@ -81,6 +81,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private String textureSignature = null;
 
     private TranslatableLang lang = TranslatableLang.FR;
+    private String lastGameServer = null;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
@@ -189,6 +190,7 @@ public class ClientProfile implements Profile, DataSerializable {
         ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
 
         ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.identifier());
+        ObjectDataHelper.writeString(output, lastGameServer == null ? "$undefined" : lastGameServer);
     }
 
     @Override
@@ -255,6 +257,13 @@ public class ClientProfile implements Profile, DataSerializable {
 
         String langId = ObjectDataHelper.readString(input);
         lang = TranslatableLang.getFromIdentifier(langId);
+
+        String lastGameServer = ObjectDataHelper.readString(input);
+        if (lastGameServer.equals("$undefined")) {
+            this.lastGameServer = null;
+        } else {
+            this.lastGameServer = lastGameServer;
+        }
     }
 
     public void postProcess() {

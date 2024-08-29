@@ -385,4 +385,18 @@ public interface Profile {
      * @param lang The lang to set
      */
     void setLang(TranslatableLang lang);
+
+    /**
+     * The last game server the player was on (maybe null)
+     *
+     * @return The last game server the player was on
+     */
+    String getLastGameServer();
+
+    /**
+     * The last game server to set
+     *
+     * @param lastGameServer The last game server to set
+     */
+    void setLastGameServer(String lastGameServer);
 }
