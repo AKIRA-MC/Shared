@@ -9,10 +9,9 @@ import lombok.RequiredArgsConstructor;
 import java.util.UUID;
 
 @RequiredArgsConstructor
-public class PlayerDisguiseListener implements PacketListener {
-    private final ClientProfileHandler profileHandler;
+public class DefaultPlayerDisguiseListener implements PacketListener {
+    protected final ClientProfileHandler profileHandler;
 
-    @IncomingPacketHandler
     public void onReceive(PlayerDisguisePacket packet) {
         if (packet.getTextureValue() == null) {
             String name = packet.getName();

@@ -22,9 +22,6 @@ import fr.akiramc.shared.protocol.impl.FriendListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GrantListMenuPacket;
 import fr.akiramc.shared.protocol.impl.GuildMenuPacket;
 import fr.akiramc.shared.protocol.impl.IgnoreListMenuPacket;
-import fr.akiramc.shared.protocol.impl.disguise.BukkitDisguisePacket;
-import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguiseListener;
-import fr.akiramc.shared.protocol.impl.disguise.PlayerDisguisePacket;
 import fr.akiramc.shared.protocol.impl.link.ProfileLinkPacket;
 import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
@@ -102,7 +99,6 @@ public class ClientAPI implements API.Implementation {
 
     private void registerPackets() {
         protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
-        protocolHandler.registerAdapter(PlayerDisguisePacket.class, new PlayerDisguiseListener(profileHandler));
         protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
         protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
@@ -124,7 +120,6 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
         protocolHandler.registerAdapter(StaffBroadcastPacket.class, null);
         protocolHandler.registerAdapter(ProfileLinkPacket.class, null);
-        protocolHandler.registerAdapter(BukkitDisguisePacket.class, null);
     }
 
     static {
