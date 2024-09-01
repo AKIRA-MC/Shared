@@ -1,5 +1,7 @@
 package fr.akiramc.shared.profile.modules.quest;
 
+import java.util.List;
+
 /**
  * Represents a quest
  */
@@ -29,9 +31,31 @@ public interface Quest {
     String getDescription();
 
     /**
-     * Returns the type of the reward
+     * Returns the reward on quest complete
      *
-     * @return The type of the reward
+     * @return The reward
      */
-    QuestRewardType getRewardType();
+    QuestReward getReward();
+
+    /**
+     * Returns the required quests to access this one
+     *
+     * @return A list of the required quests
+     */
+    List<Quest> getRequiredQuests();
+
+    /**
+     * Check if the quest given as parameter is required or not
+     *
+     * @param quest - The quest to check if required
+     * @return True if the given
+     */
+    default boolean isRequired(Quest quest) {
+        for (Quest q : getRequiredQuests()) {
+            if (q.getId().equals(quest.getId())) {
+                return true;
+            }
+        }
+        return false;
+    }
 }

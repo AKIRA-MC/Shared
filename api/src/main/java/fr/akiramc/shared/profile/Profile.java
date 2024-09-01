@@ -12,6 +12,7 @@ import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
 import fr.akiramc.shared.profile.modules.prestige.ProfilePrestige;
+import fr.akiramc.shared.profile.modules.quest.ProfileQuest;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -152,6 +153,13 @@ public interface Profile {
      * @return The prestige of the player
      */
     ProfilePrestige getPrestige();
+
+    /**
+     * The quests of the player
+     *
+     * @return The quests of the player
+     */
+    ProfileQuest getQuests();
 
     /**
      * The coins of the player

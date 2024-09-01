@@ -20,6 +20,7 @@ import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.prestige.ClientProfilePrestige;
+import fr.akiramc.shared.profile.modules.quest.ClientProfileQuests;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
@@ -59,6 +60,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileHistory history = new ClientProfileHistory();
     private ClientProfileInventory inventory = new ClientProfileInventory();
     private ClientProfilePrestige prestige = new ClientProfilePrestige();
+    private ClientProfileQuests quests = new ClientProfileQuests();
     private ClientProfileCoins coins = new ClientProfileCoins();
     private ClientProfileHeads heads = new ClientProfileHeads();
     private ClientProfileStaff staff = new ClientProfileStaff();
