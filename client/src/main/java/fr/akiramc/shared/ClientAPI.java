@@ -14,6 +14,7 @@ import fr.akiramc.shared.i18n.ClientTranslationHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.ClientProfileHandler;
+import fr.akiramc.shared.profile.modules.quest.ClientQuestHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ClientProtocolHandler;
@@ -64,6 +65,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientConnectionHandler connectionHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
+    private final ClientQuestHandler questHandler;
     private final ClientQueueHandler queueHandler;
     private final ClientTwoFactorHandler twoFactorHandler;
     private final ClientReportHandler reportHandler;
@@ -90,6 +92,7 @@ public class ClientAPI implements API.Implementation {
         this.connectionHandler = new ClientConnectionHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
+        this.questHandler = new ClientQuestHandler(this);
         this.queueHandler = new ClientQueueHandler(this);
         this.twoFactorHandler = new ClientTwoFactorHandler(this);
         this.reportHandler = new ClientReportHandler(this);

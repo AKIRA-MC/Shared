@@ -31,6 +31,13 @@ public interface Quest {
     String getDescription();
 
     /**
+     * Returns the objectives of the quest
+     *
+     * @return the objectives of the quest
+     */
+    List<QuestObjective> getObjectives();
+
+    /**
      * Returns the reward on quest complete
      *
      * @return The reward
@@ -47,7 +54,7 @@ public interface Quest {
     /**
      * Check if the quest given as parameter is required or not
      *
-     * @param quest - The quest to check if required
+     * @param quest The quest to check if required
      * @return True if the given
      */
     default boolean isRequired(Quest quest) {
