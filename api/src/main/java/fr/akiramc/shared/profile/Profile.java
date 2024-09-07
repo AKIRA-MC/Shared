@@ -6,6 +6,7 @@ import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
+import fr.akiramc.shared.profile.modules.data.ProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
@@ -166,6 +167,13 @@ public interface Profile {
      * @return The current disguise of the player (not null even if the player is not disguised)
      */
     ProfileDisguise getDisguise();
+
+    /**
+     * The raw data of the player
+     *
+     * @return The raw data of the player
+     */
+    ProfileRawData getRawData();
 
     /**
      * The last time the player was seen

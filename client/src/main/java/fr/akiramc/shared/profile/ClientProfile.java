@@ -14,6 +14,7 @@ import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
+import fr.akiramc.shared.profile.modules.data.ClientProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ClientProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
@@ -63,6 +64,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileHeads heads = new ClientProfileHeads();
     private ClientProfileStaff staff = new ClientProfileStaff();
     private ClientProfileDisguise disguise = new ClientProfileDisguise();
+    private ClientProfileRawData rawData = new ClientProfileRawData();
 
     private long lastSeen = -1L;
     private long firstSeen = -1L;
@@ -171,6 +173,7 @@ public class ClientProfile implements Profile, DataSerializable {
         coins.writeData(output);
         staff.writeData(output);
         disguise.writeData(output);
+        rawData.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -216,6 +219,7 @@ public class ClientProfile implements Profile, DataSerializable {
         coins.readData(input);
         staff.readData(input);
         disguise.readData(input);
+        rawData.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();
@@ -258,37 +262,6 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     public void postProcess() {
-        if (alts == null) {
-            alts = new ClientProfileAlts();
-        }
-
-        if (twoFactor == null) {
-            twoFactor = new ClientProfile2fa();
-        }
-
-        if (inventory == null) {
-            inventory = new ClientProfileInventory();
-        }
-
-        if (heads == null) {
-            heads = new ClientProfileHeads();
-        }
-
-        if (staff == null) {
-            staff = new ClientProfileStaff();
-        }
-
-        if (prestige == null) {
-            prestige = new ClientProfilePrestige();
-        }
-
-        if (coins == null) {
-            coins = new ClientProfileCoins();
-        }
-
-        if (lang == null) {
-            lang = TranslatableLang.FR;
-        }
     }
 
     @Override
