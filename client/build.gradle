@@ -1,6 +1,17 @@
+repositories {
+    maven {
+        url 'https://repo.akiramc.fr/client/'
+        credentials {
+            username = findProperty("akiraBaseUsername") ?: ""
+            password = findProperty("akiraBasePassword") ?: ""
+        }
+    }
+}
+
 dependencies {
     implementation project(":api")
 
-    compileOnly "eu.cloudnetservice.cloudnet:driver:4.0.0-RC9"
-    compileOnly "eu.cloudnetservice.cloudnet:bridge:4.0.0-RC9"
+    compileOnly "eu.cloudnetservice.cloudnet:akira-driver:4.0.0-CUSTOM"
+    compileOnly "eu.cloudnetservice.cloudnet:akira-bridge:4.0.0-CUSTOM"
+    compileOnly "dev.derklaro.aerogel:aerogel:2.1.0"
 }
