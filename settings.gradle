@@ -1,0 +1,4 @@
+rootProject.name = 'akira-shared'
+
+include 'api'
+include 'client'
