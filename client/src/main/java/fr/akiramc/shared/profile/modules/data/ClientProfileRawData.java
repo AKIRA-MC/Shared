@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ClientProfileRawData implements ProfileRawData, DataSerializable {
-    private final Map<String, String> dataMap = new HashMap<>();
+    private final HashMap<String, String> dataMap = new HashMap<>();
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
