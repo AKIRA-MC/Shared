@@ -1,7 +1,9 @@
 package fr.akiramc.shared.protocol;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.protocol.adapters.StringTypeAdapter;
 import lombok.Getter;
 import org.redisson.Redisson;
 import org.redisson.api.RTopic;
@@ -22,7 +24,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
     private final HashMap<Class<? extends Packet>, PacketListener> adapters = new HashMap<>();
     private final HashMap<Class<? extends Packet>, String> types = new HashMap<>();
     private final HashMap<String, Class<? extends Packet>> cTypes = new HashMap<>();
-    private Gson gson = new Gson();
+    private Gson gson = new GsonBuilder().registerTypeAdapter(String.class, new StringTypeAdapter()).create();
 
     public ClientProtocolHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
