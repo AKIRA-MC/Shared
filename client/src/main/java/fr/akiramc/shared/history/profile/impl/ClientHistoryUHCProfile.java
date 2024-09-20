@@ -1,6 +1,5 @@
 package fr.akiramc.shared.history.profile.impl;
 
-import com.google.gson.annotations.Expose;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
@@ -24,7 +23,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class ClientUHCHistoryProfile extends ClientHistoryProfile implements HistoryUHCProfile, DataSerializable {
+public class ClientHistoryUHCProfile extends ClientHistoryProfile implements HistoryUHCProfile, DataSerializable {
     private final List<ClientHistoryKillData> killsData = new ArrayList<>();
     private UUID uniqueId;
 
@@ -42,7 +41,7 @@ public class ClientUHCHistoryProfile extends ClientHistoryProfile implements His
 
     private ClientHistoryDeathData deathData = new ClientHistoryDeathData();
 
-    public ClientUHCHistoryProfile(UUID uniqueId) {
+    public ClientHistoryUHCProfile(UUID uniqueId) {
         this.uniqueId = uniqueId;
     }
 

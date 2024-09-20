@@ -8,10 +8,8 @@ import fr.akiramc.shared.history.data.ClientHistoryData;
 import fr.akiramc.shared.history.data.HistoryData;
 import fr.akiramc.shared.history.defaults.HistoryAllStars;
 import fr.akiramc.shared.history.defaults.HistoryJJK;
-import fr.akiramc.shared.history.defaults.HistoryWano;
 import fr.akiramc.shared.history.impl.ClientHistoryAllStars;
 import fr.akiramc.shared.history.impl.ClientHistoryJJK;
-import fr.akiramc.shared.history.impl.ClientHistoryWano;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -145,11 +143,6 @@ public class ClientHistoryHandler implements HistoryHandler {
     @Override
     public HistoryData<HistoryJJK> createJJKHistory() {
         return new ClientHistoryData(UUID.randomUUID(), HistoryType.JJK, new ClientHistoryJJK(), System.currentTimeMillis());
-    }
-
-    @Override
-    public HistoryData<HistoryWano> createWanoHistory() {
-        return new ClientHistoryData(UUID.randomUUID(), HistoryType.WANO, new ClientHistoryWano(), System.currentTimeMillis());
     }
 
     @Override

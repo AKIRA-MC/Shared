@@ -2,10 +2,7 @@ package fr.akiramc.shared.history.win.defaults;
 
 import fr.akiramc.shared.history.win.HistoryWinData;
 
-/**
- * This interface is used to represent the data of a win in the All Stars history system.
- */
-public interface HistoryAllStarsWinData extends HistoryWinData {
+public interface HistoryRoleWinData extends HistoryWinData {
     /**
      * Returns the camp name of the winner
      *

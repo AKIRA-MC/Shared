@@ -4,7 +4,6 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.history.data.HistoryData;
 import fr.akiramc.shared.history.defaults.HistoryAllStars;
 import fr.akiramc.shared.history.defaults.HistoryJJK;
-import fr.akiramc.shared.history.defaults.HistoryWano;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -76,13 +75,6 @@ public interface HistoryHandler {
      * @return The history data of the JJK game
      */
     HistoryData<HistoryJJK> createJJKHistory();
-
-    /**
-     * Create the history data of the Wano game
-     *
-     * @return The history data of the Wano game
-     */
-    HistoryData<HistoryWano> createWanoHistory();
 
     /**
      * Create the history data of the AllStars game

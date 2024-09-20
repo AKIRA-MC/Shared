@@ -5,25 +5,38 @@ import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.ClientHistory;
 import fr.akiramc.shared.history.defaults.HistoryUHC;
+import fr.akiramc.shared.history.profile.impl.ClientHistoryUHCProfile;
+import fr.akiramc.shared.history.win.ClientHistoryWinData;
 import fr.akiramc.shared.util.ObjectDataHelper;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.io.IOException;
-import java.util.UUID;
+import java.util.*;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
-public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataSerializable {
+public class ClientHistoryUHC<P extends ClientHistoryUHCProfile, W extends ClientHistoryWinData> extends ClientHistory implements HistoryUHC<P, W>, DataSerializable {
+    protected transient Class<P> profileClass;
+    protected transient Class<W> winDataClass;
+
     private UUID hostUniqueId;
     private String gameName = "UHC";
 
     private long startTime = -1;
     private long endTime = -1;
+
+    private Map<UUID, P> profiles = new HashMap<>();
+    private W winData;
+
+    @SneakyThrows
+    public ClientHistoryUHC(UUID hostUniqueId, Class<P> profileClass, Class<W> winDataClass) {
+        this.profileClass = profileClass;
+        this.winDataClass = winDataClass;
+        this.hostUniqueId = hostUniqueId;
+
+        this.winData = winDataClass.newInstance();
+    }
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
@@ -34,9 +47,17 @@ public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataS
 
         output.writeLong(startTime);
         output.writeLong(endTime);
+
+        output.writeInt(profiles.size());
+        for (P profile : profiles.values()) {
+            profile.writeData(output);
+        }
+
+        winData.writeData(output);
     }
 
     @Override
+    @SneakyThrows
     public void readData(ObjectDataInput input) throws IOException {
         hostUniqueId = new UUID(input.readLong(), input.readLong());
 
@@ -44,10 +65,46 @@ public class ClientHistoryUHC extends ClientHistory implements HistoryUHC, DataS
 
         startTime = input.readLong();
         endTime = input.readLong();
+
+        int profilesSize = input.readInt();
+        profiles.clear();
+        for (int i = 0; i < profilesSize; i++) {
+            P profile = profileClass.getConstructor().newInstance();
+            profile.readData(input);
+            profiles.put(profile.getUniqueId(), profile);
+        }
+
+        winData.readData(input);
     }
 
     @Override
     public long getDuration() {
         return endTime - startTime;
+    }
+
+    @Override
+    public Collection<P> getProfiles() {
+        return Collections.unmodifiableCollection(profiles.values());
+    }
+
+    @Override
+    @SneakyThrows
+    public P createProfile(UUID uniqueId) {
+        return profileClass.getConstructor(UUID.class).newInstance(uniqueId);
+    }
+
+    @Override
+    public P getProfile(UUID uniqueId) {
+        return this.profiles.get(uniqueId);
+    }
+
+    @Override
+    public void addProfile(P profile) {
+        this.profiles.put(profile.getUniqueId(), profile);
+    }
+
+    @Override
+    public void removeProfile(P profile) {
+        this.profiles.remove(profile.getUniqueId());
     }
 }

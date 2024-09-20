@@ -4,7 +4,6 @@ import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.profile.defaults.HistoryAllStarsProfile;
-import fr.akiramc.shared.history.profile.defaults.HistoryJJKProfile;
 import fr.akiramc.shared.history.profile.defaults.HistoryRoleProfile;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
@@ -17,7 +16,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ClientHistoryAllStarsProfile extends ClientUHCHistoryProfile implements HistoryAllStarsProfile, HistoryRoleProfile, DataSerializable {
+public class ClientHistoryAllStarsProfile extends ClientHistoryUHCProfile implements HistoryAllStarsProfile, HistoryRoleProfile, DataSerializable {
     private String roleName = "Aucun";
     private String campName = "Aucun";
 

@@ -1,13 +1,16 @@
 package fr.akiramc.shared.history.defaults;
 
 import fr.akiramc.shared.history.History;
+import fr.akiramc.shared.history.profile.defaults.HistoryUHCProfile;
+import fr.akiramc.shared.history.win.HistoryWinData;
 
+import java.util.Collection;
 import java.util.UUID;
 
 /**
  * This interface is used to represent the history of a UHC game.
  */
-public interface HistoryUHC extends History {
+public interface HistoryUHC<P extends HistoryUHCProfile, W extends HistoryWinData> extends History {
     /**
      * Returns the unique id of the host
      *
@@ -70,4 +73,16 @@ public interface HistoryUHC extends History {
      * @return The duration of the game
      */
     long getDuration();
+
+    Collection<P> getProfiles();
+
+    P createProfile(UUID uniqueId);
+
+    P getProfile(UUID uniqueId);
+
+    void addProfile(P profile);
+
+    void removeProfile(P profile);
+
+    W getWinData();
 }

@@ -2,7 +2,6 @@ package fr.akiramc.shared.history;
 
 import fr.akiramc.shared.history.impl.ClientHistoryAllStars;
 import fr.akiramc.shared.history.impl.ClientHistoryJJK;
-import fr.akiramc.shared.history.impl.ClientHistoryWano;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -10,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum HistoryType {
     JJK(ClientHistoryJJK.class),
-    WANO(ClientHistoryWano.class),
     ALL_STARS(ClientHistoryAllStars.class);
 
     private final Class<? extends ClientHistory> clientHistoryClass;

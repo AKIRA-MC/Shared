@@ -1,79 +1,19 @@
 package fr.akiramc.shared.history.impl;
 
-import com.hazelcast.nio.ObjectDataInput;
-import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.history.defaults.HistoryJJK;
-import fr.akiramc.shared.history.profile.defaults.HistoryJJKProfile;
 import fr.akiramc.shared.history.profile.impl.ClientHistoryJJKProfile;
-import fr.akiramc.shared.history.profile.impl.ClientUHCHistoryProfile;
-import fr.akiramc.shared.history.win.impl.ClientHistoryJJKWinData;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import fr.akiramc.shared.history.win.impl.ClientHistoryRoleWinData;
 
-import java.io.IOException;
-import java.util.*;
+import java.util.UUID;
 
-@Getter
-@NoArgsConstructor
-public class ClientHistoryJJK extends ClientHistoryUHC implements HistoryJJK, DataSerializable {
-    private final Map<UUID, ClientHistoryJJKProfile> profiles = new HashMap<>();
-    private final ClientHistoryJJKWinData winData = new ClientHistoryJJKWinData();
-
-    public ClientHistoryJJK(UUID hostUniqueId, String gameName) {
-        super(hostUniqueId, gameName, -1, -1);
+public class ClientHistoryJJK extends ClientHistoryUHC<ClientHistoryJJKProfile, ClientHistoryRoleWinData> implements HistoryJJK<ClientHistoryJJKProfile, ClientHistoryRoleWinData>, DataSerializable {
+    public ClientHistoryJJK() {
+        this.profileClass = ClientHistoryJJKProfile.class;
+        this.winDataClass = ClientHistoryRoleWinData.class;
     }
 
-    @Override
-    public void writeData(ObjectDataOutput output) throws IOException {
-        super.writeData(output);
-
-        output.writeInt(profiles.size());
-        for (ClientUHCHistoryProfile profile : profiles.values()) {
-            profile.writeData(output);
-        }
-
-        winData.writeData(output);
+    public ClientHistoryJJK(UUID hostUniqueId) {
+        super(hostUniqueId, ClientHistoryJJKProfile.class, ClientHistoryRoleWinData.class);
     }
-
-    @Override
-    public void readData(ObjectDataInput input) throws IOException {
-        super.readData(input);
-
-        int profilesSize = input.readInt();
-        profiles.clear();
-        for (int i = 0; i < profilesSize; i++) {
-            ClientHistoryJJKProfile profile = new ClientHistoryJJKProfile();
-            profile.readData(input);
-            profiles.put(profile.getUniqueId(), profile);
-        }
-
-        winData.readData(input);
-    }
-
-    @Override
-    public void addProfile(HistoryJJKProfile profile) {
-        profiles.put(profile.getUniqueId(), (ClientHistoryJJKProfile) profile);
-    }
-
-    @Override
-    public void removeProfile(HistoryJJKProfile profile) {
-        profiles.remove(profile.getUniqueId());
-    }
-
-    @Override
-    public HistoryJJKProfile createJJKProfile(UUID uniqueId) {
-        return new ClientHistoryJJKProfile(uniqueId);
-    }
-
-    @Override
-    public HistoryJJKProfile getProfile(UUID uniqueId) {
-        return profiles.get(uniqueId);
-    }
-
-    @Override
-    public Collection<HistoryJJKProfile> getProfiles() {
-        return Collections.unmodifiableCollection(profiles.values());
-    }
-
 }

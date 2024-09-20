@@ -16,7 +16,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor
-public class ClientHistoryJJKProfile extends ClientUHCHistoryProfile implements HistoryJJKProfile, HistoryRoleProfile, DataSerializable {
+public class ClientHistoryJJKProfile extends ClientHistoryUHCProfile implements HistoryJJKProfile, HistoryRoleProfile, DataSerializable {
     private int cursedSpiritsKills = 0;
     private int extensionsReceived = 0;
     private int extensionsGiven = 0;
