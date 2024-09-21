@@ -27,15 +27,13 @@ public class ClientMatchUHC<P extends ClientMatchUHCProfile, W extends ClientMat
     private long endTime = -1;
 
     private Map<UUID, P> profiles = new HashMap<>();
-    private W winData;
+    private W winData = null;
 
     @SneakyThrows
     public ClientMatchUHC(UUID hostUniqueId, Class<P> profileClass, Class<W> winDataClass) {
         this.profileClass = profileClass;
         this.winDataClass = winDataClass;
         this.hostUniqueId = hostUniqueId;
-
-        this.winData = winDataClass.newInstance();
     }
 
     @Override
@@ -74,6 +72,7 @@ public class ClientMatchUHC<P extends ClientMatchUHCProfile, W extends ClientMat
             profiles.put(profile.getUniqueId(), profile);
         }
 
+        winData = winDataClass.getConstructor().newInstance();
         winData.readData(input);
     }
 
