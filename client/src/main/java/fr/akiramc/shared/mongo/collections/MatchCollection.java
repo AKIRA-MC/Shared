@@ -35,6 +35,18 @@ public class MatchCollection extends MongoCollection {
         });
     }
 
+    public Flux<ClientMatchData<? extends ClientMatch>> findHistories() {
+        FindPublisher<Document> req = collection.find();
+
+        return Flux.from(req).doOnError(Throwable::printStackTrace).map(document -> {
+            MatchType matchType = MatchType.valueOf(document.getString("type"));
+            Class<? extends ClientMatch> matchClass = matchType.getMatchClass();
+
+            Type type = TypeToken.getParameterized(ClientMatchData.class, matchClass).getType();
+            return GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), type);
+        });
+    }
+
     public Mono<ClientMatchData<? extends ClientMatch>> loadMatch(UUID id) {
         FindPublisher<Document> req = collection.find(Filters.eq("_id", id.toString()));
 
