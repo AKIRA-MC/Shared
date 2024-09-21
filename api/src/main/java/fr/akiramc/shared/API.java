@@ -3,7 +3,7 @@ package fr.akiramc.shared;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.connection.ConnectionHandler;
 import fr.akiramc.shared.guild.GuildHandler;
-import fr.akiramc.shared.history.HistoryHandler;
+import fr.akiramc.shared.match.MatchHandler;
 import fr.akiramc.shared.i18n.Translatable;
 import fr.akiramc.shared.i18n.TranslatableLang;
 import fr.akiramc.shared.i18n.TranslationHandler;
@@ -124,15 +124,15 @@ public class API {
     }
 
     /**
-     * Gets the history handler used by the API
-     * The history handler is used to manage player history data
+     * Gets the match handler used by the API
+     * The match handler is used to manage player match data
      * <p>
-     * The history data is used to store the player's match history
+     * The match data is used to store the player's match match
      *
-     * @return The history handler
+     * @return The match handler
      */
-    public static HistoryHandler getHistoryHandler() {
-        return implementation.getHistoryHandler();
+    public static MatchHandler getMatchHandler() {
+        return implementation.getMatchHandler();
     }
 
     /**
@@ -304,10 +304,10 @@ public class API {
         GuildHandler getGuildHandler();
 
         /**
-         * @return The history handler used by the API
-         * @see API#getHistoryHandler()
+         * @return The match handler used by the API
+         * @see API#getMatchHandler()
          */
-        HistoryHandler getHistoryHandler();
+        MatchHandler getMatchHandler();
 
         /**
          * @return The connection handler used by the API

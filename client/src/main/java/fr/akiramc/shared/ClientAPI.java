@@ -9,7 +9,7 @@ import fr.akiramc.shared.guild.protocol.delete.GuildDeletePacket;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdateListener;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.history.ClientHistoryHandler;
+import fr.akiramc.shared.match.ClientMatchHandler;
 import fr.akiramc.shared.i18n.ClientTranslationHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.mongo.MongoHandler;
@@ -60,7 +60,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientRankHandler rankHandler;
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
-    private final ClientHistoryHandler historyHandler;
+    private final ClientMatchHandler matchHandler;
     private final ClientConnectionHandler connectionHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
@@ -86,7 +86,7 @@ public class ClientAPI implements API.Implementation {
         this.rankHandler = new ClientRankHandler(this);
         this.serverHandler = new ClientServerHandler(ip, port, this);
         this.guildHandler = new ClientGuildHandler(this);
-        this.historyHandler = new ClientHistoryHandler(this);
+        this.matchHandler = new ClientMatchHandler(this);
         this.connectionHandler = new ClientConnectionHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);

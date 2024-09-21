@@ -18,7 +18,7 @@ import fr.akiramc.shared.profile.modules.data.ClientProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ClientProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
-import fr.akiramc.shared.profile.modules.history.ClientProfileHistory;
+import fr.akiramc.shared.profile.modules.match.ClientProfileMatch;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.prestige.ClientProfilePrestige;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
@@ -57,7 +57,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileAlts alts = new ClientProfileAlts();
     private ClientProfile2fa twoFactor = new ClientProfile2fa();
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
-    private ClientProfileHistory history = new ClientProfileHistory();
+    private ClientProfileMatch match = new ClientProfileMatch();
     private ClientProfileInventory inventory = new ClientProfileInventory();
     private ClientProfilePrestige prestige = new ClientProfilePrestige();
     private ClientProfileCoins coins = new ClientProfileCoins();
@@ -167,7 +167,7 @@ public class ClientProfile implements Profile, DataSerializable {
         alts.writeData(output);
         twoFactor.writeData(output);
         blacklists.writeData(output);
-        history.writeData(output);
+        match.writeData(output);
         inventory.writeData(output);
         prestige.writeData(output);
         coins.writeData(output);
@@ -213,7 +213,7 @@ public class ClientProfile implements Profile, DataSerializable {
         alts.readData(input);
         twoFactor.readData(input);
         blacklists.readData(input);
-        history.readData(input);
+        match.readData(input);
         inventory.readData(input);
         prestige.readData(input);
         coins.readData(input);

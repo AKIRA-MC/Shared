@@ -26,7 +26,7 @@ public class HazelcastHandler {
     public static final String GUILDS_NAME_TO_UUID_MAP = "guildsNameToUUID";
 
     public static final String REPORTS_MAP = "reports";
-    public static final String HISTORY_MAP = "history";
+    public static final String MATCH_MAP = "match";
 
     public static final String PUNISHMENTS_MAP = "punishments";
 
