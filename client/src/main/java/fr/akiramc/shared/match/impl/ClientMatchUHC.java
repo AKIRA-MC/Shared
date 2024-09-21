@@ -34,6 +34,7 @@ public class ClientMatchUHC<P extends ClientMatchUHCProfile, W extends ClientMat
         this.profileClass = profileClass;
         this.winDataClass = winDataClass;
         this.hostUniqueId = hostUniqueId;
+        this.winData = winDataClass.getConstructor().newInstance();
     }
 
     @Override
