@@ -27,7 +27,7 @@ public class ClientMatchUHC<P extends ClientMatchUHCProfile, W extends ClientMat
     private long endTime = -1;
 
     private Map<UUID, P> profiles = new HashMap<>();
-    private W winData = null;
+    protected W winData;
 
     @SneakyThrows
     public ClientMatchUHC(UUID hostUniqueId, Class<P> profileClass, Class<W> winDataClass) {

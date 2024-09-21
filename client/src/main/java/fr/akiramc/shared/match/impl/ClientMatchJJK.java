@@ -11,6 +11,7 @@ public class ClientMatchJJK extends ClientMatchUHC<ClientMatchJJKProfile, Client
     public ClientMatchJJK() {
         this.profileClass = ClientMatchJJKProfile.class;
         this.winDataClass = ClientMatchRoleWinData.class;
+        this.winData = new ClientMatchRoleWinData();
     }
 
     public ClientMatchJJK(UUID hostUniqueId) {

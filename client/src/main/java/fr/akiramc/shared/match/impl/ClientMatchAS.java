@@ -11,6 +11,7 @@ public class ClientMatchAS extends ClientMatchUHC<ClientMatchASProfile, ClientMa
     public ClientMatchAS() {
         this.profileClass = ClientMatchASProfile.class;
         this.winDataClass = ClientMatchRoleWinData.class;
+        this.winData = new ClientMatchRoleWinData();
     }
 
     public ClientMatchAS(UUID hostUniqueId) {
