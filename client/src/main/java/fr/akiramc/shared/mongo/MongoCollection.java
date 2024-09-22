@@ -56,7 +56,10 @@ public abstract class MongoCollection {
         if (sort != null) {
             req = req.sort(sort);
         }
-        return Mono.from(req.first()).map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz));
+        return Mono.from(req.first()).map(document -> {
+            System.out.println(document.toJson(JSON_WRITER_SETTINGS));
+            return GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), clazz);
+        });
     }
 
     public Mono<Document> findOne(Bson query) {

@@ -23,7 +23,7 @@ public class MatchCollection extends MongoCollection {
         super("match", mongoHandler);
     }
 
-    public Flux<ClientMatchData<? extends ClientMatch>> findHistories(List<UUID> ids) {
+    public Flux<ClientMatchData<? extends ClientMatch>> findMatches(List<UUID> ids) {
         FindPublisher<Document> req = collection.find(Filters.in("_id", ids.stream().map(UUID::toString).toList()));
 
         return Flux.from(req).map(document -> {
@@ -35,7 +35,7 @@ public class MatchCollection extends MongoCollection {
         });
     }
 
-    public Flux<ClientMatchData<? extends ClientMatch>> findHistories() {
+    public Flux<ClientMatchData<? extends ClientMatch>> findMatches() {
         FindPublisher<Document> req = collection.find();
 
         return Flux.from(req).doOnError(Throwable::printStackTrace).map(document -> {

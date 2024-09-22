@@ -29,7 +29,7 @@ public class ClientMatchHandler implements MatchHandler {
     }
 
     @Override
-    public Collection<MatchData<?>> getHistories(Collection<UUID> ids) {
+    public Collection<MatchData<?>> getMatches(Collection<UUID> ids) {
         return this.loadMatchResultSync(new ArrayList<>(ids));
     }
 
@@ -121,7 +121,7 @@ public class ClientMatchHandler implements MatchHandler {
     }
 
     private List<MatchData<?>> loadFromMongoSync(List<UUID> toLoad, List<MatchData<?>> loaded) {
-        loaded.addAll(Objects.requireNonNull(this.clientAPI.getMongoHandler().getMatchCollection().findHistories(toLoad)
+        loaded.addAll(Objects.requireNonNull(this.clientAPI.getMongoHandler().getMatchCollection().findMatches(toLoad)
                 .doOnNext(matchData -> {
                     if (matchData != null) {
                         this.matchCache.putAsync(matchData.getId(), matchData);

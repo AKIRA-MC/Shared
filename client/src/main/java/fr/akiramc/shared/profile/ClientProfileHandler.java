@@ -145,8 +145,6 @@ public class ClientProfileHandler implements ProfileHandler {
             return;
         }
 
-        System.out.println("Force save profile: " + profile.getName());
-
         ClientProfile clientProfile = (ClientProfile) profile;
         this.playersCache.putAsync(profile.getUniqueId(), clientProfile);
 

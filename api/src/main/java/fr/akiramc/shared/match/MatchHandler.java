@@ -22,7 +22,7 @@ public interface MatchHandler {
      * @param ids The unique ids of the players
      * @return The match data of the players
      */
-    Collection<MatchData<?>> getHistories(Collection<UUID> ids);
+    Collection<MatchData<?>> getMatches(Collection<UUID> ids);
 
     /**
      * Get the match data of a player
