@@ -70,20 +70,6 @@ public interface StatisticData {
     int getLosses();
 
     /**
-     * Returns the current kill streak of the player
-     *
-     * @return The current kill streak of the player
-     */
-    int getKillStreak();
-
-    /**
-     * Sets the current kill streak of the player
-     *
-     * @param killStreak The kill streak to set
-     */
-    void setKillStreak(int killStreak);
-
-    /**
      * Returns the highest kill streak of the player
      *
      * @return The highest kills of the player

@@ -19,7 +19,6 @@ public abstract class ClientStatisticData implements StatisticData {
     private int deaths = 0;
     private int matches = 0;
     private int wins = 0;
-    private int killStreak = 0;
     private int highestKills = 0;
     private long fastestMatch = -1L;
     private long longestMatch = -1L;
@@ -45,7 +44,6 @@ public abstract class ClientStatisticData implements StatisticData {
         output.writeInt(deaths);
         output.writeInt(matches);
         output.writeInt(wins);
-        output.writeInt(killStreak);
         output.writeInt(highestKills);
         output.writeLong(fastestMatch);
         output.writeLong(longestMatch);
@@ -68,7 +66,6 @@ public abstract class ClientStatisticData implements StatisticData {
         deaths = input.readInt();
         matches = input.readInt();
         wins = input.readInt();
-        killStreak = input.readInt();
         highestKills = input.readInt();
         fastestMatch = input.readLong();
         longestMatch = input.readLong();

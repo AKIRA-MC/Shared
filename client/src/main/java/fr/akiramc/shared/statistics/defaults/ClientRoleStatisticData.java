@@ -21,6 +21,10 @@ public abstract class ClientRoleStatisticData extends ClientStatisticData implem
         return Collections.unmodifiableCollection(roles);
     }
 
+    public List<RoleInfo> getRolesList() {
+        return roles;
+    }
+
     @Override
     public void addRole(RoleInfo role) {
         roles.add(role);

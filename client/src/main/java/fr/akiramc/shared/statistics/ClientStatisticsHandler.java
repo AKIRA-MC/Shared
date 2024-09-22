@@ -32,7 +32,7 @@ public class ClientStatisticsHandler implements StatisticsHandler {
         }
 
         if (!statisticsMap.containsKey(playerId)) {
-            clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).toFuture().thenAccept(model -> {
+            clientAPI.getMongoHandler().getStatisticCollection().loadStatistic(playerId).doOnError(Throwable::printStackTrace).toFuture().thenAccept(model -> {
                 if (model == null) {
                     model = new ClientStatisticModel(playerId);
                     clientAPI.getMongoHandler().getStatisticCollection().updateStatistic(model).subscribe();
@@ -49,7 +49,7 @@ public class ClientStatisticsHandler implements StatisticsHandler {
     @Override
     public void updateModel(UUID playerId, StatisticModel model) {
         statisticsMap.putAsync(playerId, (ClientStatisticModel) model);
-        clientAPI.getMongoHandler().getStatisticCollection().updateStatistic((ClientStatisticModel) model).subscribe();
+        clientAPI.getMongoHandler().getStatisticCollection().updateStatistic((ClientStatisticModel) model).doOnError(Throwable::printStackTrace).subscribe();
     }
 
     @Override
