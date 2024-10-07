@@ -4,6 +4,9 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchAS;
 import fr.akiramc.shared.match.defaults.MatchJJK;
+import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
+import fr.akiramc.shared.match.win.MatchWinData;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -82,4 +85,6 @@ public interface MatchHandler {
      * @return The match data of the AllStars game
      */
     MatchData<MatchAS> createASMatch();
+
+    <T extends MatchUHC<MatchUHCProfile, MatchWinData>> MatchData<T> createMatch(Class<T> type);
 }

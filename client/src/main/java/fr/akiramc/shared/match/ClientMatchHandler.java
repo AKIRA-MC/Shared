@@ -8,10 +8,14 @@ import fr.akiramc.shared.match.data.ClientMatchData;
 import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchAS;
 import fr.akiramc.shared.match.defaults.MatchJJK;
+import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.impl.ClientMatchAS;
 import fr.akiramc.shared.match.impl.ClientMatchJJK;
+import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
+import fr.akiramc.shared.match.win.MatchWinData;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 
 import java.util.*;
 import java.util.function.Consumer;
@@ -148,5 +152,17 @@ public class ClientMatchHandler implements MatchHandler {
     @Override
     public MatchData<MatchAS> createASMatch() {
         return new ClientMatchData(UUID.randomUUID(), MatchType.ALL_STARS, new ClientMatchAS(), System.currentTimeMillis());
+    }
+
+    @Override
+    @SneakyThrows
+    public <T extends MatchUHC<MatchUHCProfile, MatchWinData>> MatchData<T> createMatch(Class<T> type) {
+        MatchType matchType = MatchType.fromClass(type);
+
+        if (matchType == null) {
+            return null;
+        }
+
+        return new ClientMatchData(UUID.randomUUID(), matchType, matchType.getMatchClass().newInstance(), System.currentTimeMillis());
     }
 }
