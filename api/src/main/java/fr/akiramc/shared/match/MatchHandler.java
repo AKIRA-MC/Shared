@@ -72,6 +72,8 @@ public interface MatchHandler {
      */
     void saveMatch(MatchData<?> matchData);
 
+    void deleteMatch(UUID id);
+
     /**
      * Create the match data of the JJK game
      *

@@ -145,6 +145,12 @@ public class ClientMatchHandler implements MatchHandler {
     }
 
     @Override
+    public void deleteMatch(UUID id) {
+        this.matchCache.removeAsync(id);
+        this.clientAPI.getMongoHandler().getMatchCollection().deleteMatch(id).subscribe();
+    }
+
+    @Override
     public MatchData<MatchJJK> createJJKMatch() {
         return new ClientMatchData(UUID.randomUUID(), MatchType.JJK, new ClientMatchJJK(), System.currentTimeMillis());
     }
