@@ -3,6 +3,9 @@ package fr.akiramc.shared.connection;
 import com.google.gson.JsonObject;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mongo.MongoCollection;
+import fr.akiramc.shared.mongo.collections.IpInfoCollection;
+import fr.akiramc.shared.profile.ClientProfile;
+import fr.akiramc.shared.profile.Profile;
 import lombok.Getter;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -21,9 +24,9 @@ public class ClientConnectionHandler implements ConnectionHandler {
     private final OkHttpClient httpclient;
 
     private final Map<String, Boolean> whitelistedIps = new HashMap<>();
-    private final List<UUID> whitelistedPlayers = new ArrayList<>();
 
     private final Map<String, ClientConnectionResult> cache = new HashMap<>();
+    private final IpInfoCollection collection;
 
     public ClientConnectionHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -33,7 +36,9 @@ public class ClientConnectionHandler implements ConnectionHandler {
                 .readTimeout(Duration.ofSeconds(5))
                 .build();
 
-        clientAPI.getMongoHandler().getIpInfoCollection().findAll(ClientConnectionResult.class).collectList().subscribe(results -> {
+        this.collection = clientAPI.getMongoHandler().getIpInfoCollection();
+
+        collection.findAll(ClientConnectionResult.class).collectList().subscribe(results -> {
             for (ClientConnectionResult result : results) {
                 this.cache.put(result.getIp(), result);
             }
@@ -42,12 +47,13 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
     @Override
     public void checkIp(UUID player, String ip, Consumer<ConnectionResult> consumer) {
-        if (this.whitelistedIps.containsKey(ip)) {
+        Profile profile = clientAPI.getProfileHandler().getProfile(player);
+        if (profile.isVpnBypass()) {
             consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
             return;
         }
 
-        if (this.whitelistedPlayers.contains(player)) {
+        if (this.whitelistedIps.containsKey(ip)) {
             consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
             return;
         }
@@ -70,7 +76,7 @@ public class ClientConnectionHandler implements ConnectionHandler {
             ClientConnectionResult result = new ClientConnectionResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
 
             this.cache.put(ip, result);
-            clientAPI.getMongoHandler().getIpInfoCollection().saveIpInfo(result).subscribe();
+            collection.saveIpInfo(result).subscribe();
 
             consumer.accept(result);
         } catch (Exception e) {
@@ -86,34 +92,32 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
     @Override
     public boolean isWhitelistedPlayer(UUID player) {
-        return this.whitelistedPlayers.contains(player);
+        return clientAPI.getProfileHandler().getProfile(player).isVpnBypass();
     }
 
     @Override
     public void addWhitelist(String ip) {
         this.whitelistedIps.put(ip, true);
-
-        clientAPI.getMongoHandler().getWhitelistedIPsCollection().saveAddress(ip).subscribe();
+        collection.whitelistIp(ip).subscribe();
     }
 
     @Override
     public void removeWhitelist(String ip) {
         this.whitelistedIps.remove(ip);
-
-        clientAPI.getMongoHandler().getWhitelistedIPsCollection().removeAddress(ip).subscribe();
+        collection.removeIpInfo(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL)).subscribe();
     }
 
     @Override
     public void addWhitelistPlayer(UUID player) {
-        this.whitelistedPlayers.add(player);
-
-        clientAPI.getMongoHandler().getWhitelistedPlayersCollection().savePlayer(player).subscribe();
+        ClientProfile profile = (ClientProfile) clientAPI.getProfileHandler().getProfile(player);
+        profile.setVpnBypass(true);
+        clientAPI.getProfileHandler().saveProfile(profile);
     }
 
     @Override
     public void removeWhitelistPlayer(UUID player) {
-        this.whitelistedPlayers.remove(player);
-
-        clientAPI.getMongoHandler().getWhitelistedPlayersCollection().removePlayer(player).subscribe();
+        ClientProfile profile = (ClientProfile) clientAPI.getProfileHandler().getProfile(player);
+        profile.setVpnBypass(false);
+        clientAPI.getProfileHandler().saveProfile(profile);
     }
 }

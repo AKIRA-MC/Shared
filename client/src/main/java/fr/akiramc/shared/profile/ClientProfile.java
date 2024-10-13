@@ -84,6 +84,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
     private TranslatableLang lang = TranslatableLang.FR;
 
+    private boolean vpnBypass = false;
+
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
         this.name = name;
@@ -192,6 +194,8 @@ public class ClientProfile implements Profile, DataSerializable {
         ObjectDataHelper.writeString(output, textureSignature == null ? "$undefined" : textureSignature);
 
         ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.identifier());
+
+        output.writeBoolean(vpnBypass);
     }
 
     @Override
@@ -259,6 +263,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         String langId = ObjectDataHelper.readString(input);
         lang = TranslatableLang.getFromIdentifier(langId);
+
+        this.vpnBypass = input.readBoolean();
     }
 
     public void postProcess() {

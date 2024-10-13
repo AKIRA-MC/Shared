@@ -393,4 +393,11 @@ public interface Profile {
      * @param lang The lang to set
      */
     void setLang(TranslatableLang lang);
+
+    /**
+     * If the player is bypassing the vpn check
+     *
+     * @return If the player is bypassing the vpn check
+     */
+    boolean isVpnBypass();
 }
