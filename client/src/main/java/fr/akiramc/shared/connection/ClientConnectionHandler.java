@@ -23,8 +23,6 @@ public class ClientConnectionHandler implements ConnectionHandler {
     private final ClientAPI clientAPI;
     private final OkHttpClient httpclient;
 
-    private final Map<String, Boolean> whitelistedIps = new HashMap<>();
-
     private final Map<String, ClientConnectionResult> cache = new HashMap<>();
     private final IpInfoCollection collection;
 
@@ -49,11 +47,6 @@ public class ClientConnectionHandler implements ConnectionHandler {
     public void checkIp(UUID player, String ip, Consumer<ConnectionResult> consumer) {
         Profile profile = clientAPI.getProfileHandler().getProfile(player);
         if (profile.isVpnBypass()) {
-            consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
-            return;
-        }
-
-        if (this.whitelistedIps.containsKey(ip)) {
             consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
             return;
         }
@@ -87,7 +80,8 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
     @Override
     public boolean isWhitelisted(String ip) {
-        return this.whitelistedIps.containsKey(ip);
+        ConnectionResult result = this.cache.get(ip);
+        return result != null && result.getCountry().equals(BYPASS_KEY);
     }
 
     @Override
@@ -97,13 +91,11 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
     @Override
     public void addWhitelist(String ip) {
-        this.whitelistedIps.put(ip, true);
         collection.whitelistIp(ip).subscribe();
     }
 
     @Override
     public void removeWhitelist(String ip) {
-        this.whitelistedIps.remove(ip);
         collection.removeIpInfo(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL)).subscribe();
     }
 
