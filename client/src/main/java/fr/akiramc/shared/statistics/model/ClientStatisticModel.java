@@ -26,6 +26,7 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     private final Map<Integer, ClientJJKStatisticData> roleJJKSeasonData = new HashMap<>();
     private final Map<Integer, ClientWanoStatisticData> roleWanoSeasonData = new HashMap<>();
     private final Map<Integer, ClientAllStarsStatisticData> roleAllStarsSeasonData = new HashMap<>();
+    private final Map<Integer, ClientAllStarsStatisticData> roleNNTSeasonData = new HashMap<>();
 
     public ClientStatisticModel(UUID playerId) {
         this.playerId = playerId;
@@ -74,6 +75,20 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
         ClientAllStarsStatisticData data = roleAllStarsSeasonData.get(season);
         if (data == null) {
             data = new ClientAllStarsStatisticData();
+            roleAllStarsSeasonData.put(season, data);
+        }
+        return data;
+    }
+
+    @Override
+    public ClientNNTStatisticData getRoleNNTData(int season) {
+        if (season == 0) {
+            return null;
+        }
+
+        ClientNNTStatisticData data = roleAllStarsSeasonData.get(season);
+        if (data == null) {
+            data = new ClientNNTStatisticData();
             roleAllStarsSeasonData.put(season, data);
         }
         return data;
