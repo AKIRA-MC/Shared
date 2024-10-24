@@ -25,6 +25,10 @@ public enum UHCGameMode {
      */
     WANO("Wano", "Wano", "Wano", statisticModel -> statisticModel.getRoleWanoData(StatisticModel.SEASON_CURRENT)),
     /**
+     * Represents the Nanatsu no Taizai UHC game mode.
+     */
+    NANATSU_NO_TAIZAI("Nanatsu no Taizai", "Nanatsu no Taizai", "NanatsuNoTaizai", null),
+    /**
      * Represents the All Stars UHC game mode.
      */
     ALL_STARS("All Stars UHC", "AllStars", "AllStars", false,
