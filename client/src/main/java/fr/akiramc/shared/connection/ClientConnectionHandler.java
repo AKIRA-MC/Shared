@@ -85,8 +85,8 @@ public class ClientConnectionHandler implements ConnectionHandler {
     }
 
     @Override
-    public boolean isWhitelistedPlayer(UUID player) {
-        return clientAPI.getProfileHandler().getProfile(player).isVpnBypass();
+    public boolean isWhitelistedPlayer(Profile profile) {
+        return profile.isVpnBypass();
     }
 
     @Override
@@ -100,15 +100,13 @@ public class ClientConnectionHandler implements ConnectionHandler {
     }
 
     @Override
-    public void addWhitelistPlayer(UUID player) {
-        ClientProfile profile = (ClientProfile) clientAPI.getProfileHandler().getProfile(player);
+    public void addWhitelistPlayer(Profile profile) {
         profile.setVpnBypass(true);
         clientAPI.getProfileHandler().saveProfile(profile);
     }
 
     @Override
-    public void removeWhitelistPlayer(UUID player) {
-        ClientProfile profile = (ClientProfile) clientAPI.getProfileHandler().getProfile(player);
+    public void removeWhitelistPlayer(Profile profile) {
         profile.setVpnBypass(false);
         clientAPI.getProfileHandler().saveProfile(profile);
     }

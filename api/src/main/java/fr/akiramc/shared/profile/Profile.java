@@ -400,4 +400,11 @@ public interface Profile {
      * @return If the player is bypassing the vpn check
      */
     boolean isVpnBypass();
+
+    /**
+     * Sets if the player is bypassing the vpn check
+     *
+     * @param vpnBypass If the player is bypassing the vpn check
+     */
+    void setVpnBypass(boolean vpnBypass);
 }

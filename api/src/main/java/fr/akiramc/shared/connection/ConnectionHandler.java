@@ -1,6 +1,7 @@
 package fr.akiramc.shared.connection;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -38,11 +39,11 @@ public interface ConnectionHandler {
      * This method will most likely execute slower than {@link #isWhitelisted(String)} as
      * it gets the player's IP address to execute the check.
      *
-     * @param player The player's UUID
+     * @param profile The profile
      * @return If the player is whitelisted
      * @see #isWhitelisted(String)
      */
-    boolean isWhitelistedPlayer(UUID player);
+    boolean isWhitelistedPlayer(Profile profile);
 
     /**
      * Add an IP address to the whitelist.
@@ -61,16 +62,16 @@ public interface ConnectionHandler {
     /**
      * Add a player to the whitelist.
      *
-     * @param player The player's UUID to whitelist
+     * @param profile The profile to whitelist
      * @see #addWhitelist(String)
      */
-    void addWhitelistPlayer(UUID player);
+    void addWhitelistPlayer(Profile profile);
 
     /**
      * Remove a player from the whitelist.
      *
-     * @param player The player's UUID to remove from the whitelist
+     * @param profile The profile to remove from the whitelist
      * @see #removeWhitelist(String)
      */
-    void removeWhitelistPlayer(UUID player);
+    void removeWhitelistPlayer(Profile profile);
 }

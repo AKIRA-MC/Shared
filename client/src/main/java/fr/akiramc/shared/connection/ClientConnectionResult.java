@@ -1,6 +1,7 @@
 package fr.akiramc.shared.connection;
 
 import com.google.gson.JsonObject;
+import com.google.gson.annotations.SerializedName;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -11,6 +12,7 @@ public class ClientConnectionResult implements ConnectionResult {
     private final String country;
     private final int asn;
     private final String org;
+    @SerializedName("ipType")
     private final AddressType addressType;
 
     public ClientConnectionResult(JsonObject object) {
