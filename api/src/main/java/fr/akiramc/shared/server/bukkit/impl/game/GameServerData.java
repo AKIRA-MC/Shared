@@ -22,32 +22,4 @@ public interface GameServerData extends BukkitServerData {
      * @return The game state of the server
      */
     MiniGameGameState getGameState();
-
-    /**
-     * Returns the name of the servers host
-     *
-     * @return The name of the servers host
-     */
-    String getHostName();
-
-    /**
-     * Returns the unique identifier of the host
-     *
-     * @return The unique identifier of the host
-     */
-    UUID getHostUniqueId();
-
-    /**
-     * Returns if the game is hosted
-     *
-     * @return If the game is hosted
-     */
-    boolean isHostedGame();
-
-    /**
-     * Returns the list of players that are whitelisted
-     *
-     * @return The list of players that are whitelisted
-     */
-    Collection<String> getWhitelist();
 }

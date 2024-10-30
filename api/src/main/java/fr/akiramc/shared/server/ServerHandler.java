@@ -260,14 +260,11 @@ public interface ServerHandler {
      * @param bukkitServerType The type of the server
      * @param gameMode         The game mode of the mini-game
      * @param gameState        The game state of the mini-game
-     * @param hostName         The name of the host
-     * @param hostUniqueId     The unique identifier of the host
-     * @param whitelist        The list of whitelisted players
      * @return The game server data
      */
     GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                         long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
-                                        MiniGameGameState gameState, String hostName, UUID hostUniqueId, List<String> whitelist);
+                                        MiniGameGameState gameState);
 
     /**
      * This method is used to delete the server with the specified name
