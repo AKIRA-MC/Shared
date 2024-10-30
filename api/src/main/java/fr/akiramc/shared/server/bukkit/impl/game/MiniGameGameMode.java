@@ -7,7 +7,7 @@ public enum MiniGameGameMode {
     /**
      * OneShot game mode.
      */
-    ONE_SHOT("One Shot", "OneShot"),
+    TARGET("Target", "Target"),
     /**
      * An unknown game mode. This value should never be used.
      */
