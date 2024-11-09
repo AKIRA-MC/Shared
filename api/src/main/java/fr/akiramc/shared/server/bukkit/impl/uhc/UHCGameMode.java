@@ -31,7 +31,7 @@ public enum UHCGameMode {
     /**
      * Represents the All Stars UHC game mode.
      */
-    ALL_STARS("All Stars UHC", "AllStars", "AllStars", false,
+    ALL_STARS("All Stars UHC", "AllStars", "AllStars", true,
             statisticModel -> statisticModel.getRoleAllStarsData(StatisticModel.SEASON_CURRENT),
             new UHCCustomCurrency() {
                 @Override
