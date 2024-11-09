@@ -43,7 +43,7 @@ public enum UHCGameMode {
                     if (profile.getAsHosts() < 1) {
                         return String.join("\n",
                                 "§4┃ §cVous n'avez pas assez de crédits §4All Stars UHC§c pour créer une partie.",
-                                " §8» §fVous pouvez acheter des crédits sur notre boutique officielle: §bhttps://store.akiramc.fr"
+                                " §8» §fVous pouvez acheter des tickets sur le discord officielle: §bhttps://discord.gg/wdg8rVnXg4"
                         );
                     }
                     return null;
@@ -55,7 +55,7 @@ public enum UHCGameMode {
                         return;
                     }
 
-                    profile.setAsHosts(profile.getAsHosts() - 1);
+                    profile.setAsHosts(Math.max(0, profile.getAsHosts() - 1));
                     API.getProfileHandler().saveProfile(profile);
                 }
             });
@@ -104,7 +104,7 @@ public enum UHCGameMode {
                     return;
                 }
 
-                profile.setHosts(profile.getHosts() - 1);
+                profile.setHosts(Math.max(0, profile.getHosts() - 1));
                 API.getProfileHandler().saveProfile(profile);
             }
         };
