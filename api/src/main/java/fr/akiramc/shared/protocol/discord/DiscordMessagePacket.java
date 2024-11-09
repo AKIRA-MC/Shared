@@ -11,6 +11,8 @@ import java.util.List;
 public class DiscordMessagePacket implements Packet {
     private final Channel channel;
 
+    private final String messageContent;
+
     private final String title;
     private final String description;
     private final String thumbnail;
@@ -26,12 +28,28 @@ public class DiscordMessagePacket implements Packet {
      * @param color       The color of the message
      */
     public DiscordMessagePacket(Channel channel, String title, String description, String thumbnail, List<Field> fields, Color color) {
+        this.messageContent = null;
         this.channel = channel;
         this.title = title;
         this.description = description;
         this.thumbnail = thumbnail;
         this.fields = fields;
         this.color = color.getRGB();
+    }
+
+    public DiscordMessagePacket(Channel channel, String messageContent) {
+        this.channel = channel;
+        this.messageContent = messageContent;
+
+        this.title = null;
+        this.description = null;
+        this.thumbnail = null;
+        this.fields = null;
+        this.color = 0;
+    }
+
+    public String getMessageContent() {
+        return messageContent;
     }
 
     /**
