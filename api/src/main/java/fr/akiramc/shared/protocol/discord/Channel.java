@@ -4,14 +4,18 @@ package fr.akiramc.shared.protocol.discord;
  * Enum for the discord channels
  */
 public enum Channel {
-    /**
+    /**Une nouvelle sanction vient d'être ajoutée. Voici les informations sur la sanction.
      * The servers channel
      */
     SERVERS(1143596334440529981L),
     /**
      * The punishments channel
      */
-    PUNISHMENTS(1143596356179591238L);
+    PUNISHMENTS(1143596356179591238L),
+    /**
+     * The logs commands channel
+     */
+    LOGS_COMMANDS(1304605526629285919L);
 
     private final long id;
 
