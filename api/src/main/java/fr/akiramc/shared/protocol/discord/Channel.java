@@ -15,7 +15,12 @@ public enum Channel {
     /**
      * The logs commands channel
      */
-    LOGS_COMMANDS(1304605526629285919L);
+    LOGS_COMMANDS(1304605526629285919L),
+
+    /**
+     * The logs servers channel
+     */
+    LOGS_SERVERS(1305698014341627945L);
 
     private final long id;
 
