@@ -75,7 +75,7 @@ public class ClientAPI implements API.Implementation {
         instance = this;
 
         this.logger = logger;
-        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor("Shared-Client"));
+        this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor(this, "Shared-Client"));
 
         this.translationHandler = new ClientTranslationHandler();
         this.mongoHandler = new MongoHandler(this);
