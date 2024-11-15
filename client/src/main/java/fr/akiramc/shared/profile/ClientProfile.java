@@ -47,7 +47,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private UUID uniqueId;
     private String name;
 
-    private String currentIp = "";
+    private String currentIp = null;
     private List<String> ips = new ArrayList<>();
 
     private ClientProfileSettings settings = new ClientProfileSettings();
@@ -106,15 +106,10 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     @Override
-    public void setCurrentIP(String ip) {
-        this.currentIp = ip.equals("$undefined") ? "" : HashUtils.hash(ip);
-    }
-
-    @Override
     public boolean setNewIp(String ip) {
         String hash = HashUtils.hash(ip);
 
-        if (!currentIp.equals(hash)) {
+        if (currentIp == null || !currentIp.equals(hash)) {
             currentIp = hash;
             if (!ips.contains(hash)) {
                 ips.add(hash);
@@ -127,6 +122,9 @@ public class ClientProfile implements Profile, DataSerializable {
 
     public void updateAlts() {
         ClientAPI clientAPI = ClientAPI.getInstance();
+        if (this.currentIp == null || this.currentIp.isEmpty()) {
+            return;
+        }
 
         List<ClientProfile> profiles = clientAPI.getMongoHandler().getProfileCollection()
                 .find(ClientProfile.class, Filters.eq("currentIp", this.currentIp))
@@ -156,7 +154,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
         ObjectDataHelper.writeString(output, name);
 
-        ObjectDataHelper.writeString(output, currentIp);
+        ObjectDataHelper.writeString(output, currentIp == null ? "" : currentIp);
+
         output.writeInt(ips.size());
         for (String ip : ips) {
             ObjectDataHelper.writeString(output, ip);
@@ -205,6 +204,10 @@ public class ClientProfile implements Profile, DataSerializable {
         name = ObjectDataHelper.readString(input);
 
         currentIp = ObjectDataHelper.readString(input);
+        if (currentIp.isEmpty()) {
+            currentIp = null;
+        }
+
         int ipsSize = input.readInt();
         for (int i = 0; i < ipsSize; i++) {
             ips.add(ObjectDataHelper.readString(input));

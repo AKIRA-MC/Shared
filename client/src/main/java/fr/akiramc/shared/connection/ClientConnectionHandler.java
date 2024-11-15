@@ -4,7 +4,6 @@ import com.google.gson.JsonObject;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.collections.IpInfoCollection;
-import fr.akiramc.shared.profile.ClientProfile;
 import fr.akiramc.shared.profile.Profile;
 import lombok.Getter;
 import okhttp3.OkHttpClient;
@@ -12,18 +11,20 @@ import okhttp3.Request;
 import okhttp3.Response;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.logging.Level;
 
 @Getter
 public class ClientConnectionHandler implements ConnectionHandler {
-    public final static String BYPASS_KEY = "BYPASS";
-    public final static String REQUEST_ERROR_KEY = "REQUEST_ERROR";
+    public final static String OK = "ok";
 
     private final ClientAPI clientAPI;
     private final OkHttpClient httpclient;
 
-    private final Map<String, ClientConnectionResult> cache = new HashMap<>();
+    private final Map<String, ProxyConnectionResult> cache = new HashMap<>();
     private final IpInfoCollection collection;
 
     public ClientConnectionHandler(ClientAPI clientAPI) {
@@ -36,8 +37,8 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
         this.collection = clientAPI.getMongoHandler().getIpInfoCollection();
 
-        collection.findAll(ClientConnectionResult.class).collectList().subscribe(results -> {
-            for (ClientConnectionResult result : results) {
+        collection.findAll(ProxyConnectionResult.class).collectList().subscribe(results -> {
+            for (ProxyConnectionResult result : results) {
                 this.cache.put(result.getIp(), result);
             }
         });
@@ -47,7 +48,7 @@ public class ClientConnectionHandler implements ConnectionHandler {
     public void checkIp(UUID player, String ip, Consumer<ConnectionResult> consumer) {
         Profile profile = clientAPI.getProfileHandler().getProfile(player);
         if (profile.isVpnBypass()) {
-            consumer.accept(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL));
+            consumer.accept(new ProxyConnectionResult(OK, ip, false));
             return;
         }
 
@@ -56,32 +57,36 @@ public class ClientConnectionHandler implements ConnectionHandler {
             return;
         }
 
+        clientAPI.getLogger().info("Checking VPN result for IP of player " + player);
+
         Request.Builder request = new Request.Builder()
-                .url("https://beta.iprisk.info/v1/" + ip)
-                .addHeader("User-Agent", "Akira - Anti VPN");
+                .url("https://proxycheck.io/v2/" + ip + "?vpn=1&key=public-t32499-x95241-ws1bo1")
+                .addHeader("User-Agent", "AKIRA - Anti VPN");
 
         try (Response response = httpclient.newCall(request.build()).execute()) {
             if (response.code() != 200 || response.body() == null) {
-                consumer.accept(new ClientConnectionResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, AddressType.NORMAL));
+                consumer.accept(new ProxyConnectionResult("error", ip, false));
+                clientAPI.getLogger().info("Failed to check VPN result for IP of player " + player);
                 return;
             }
 
-            ClientConnectionResult result = new ClientConnectionResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
+            ProxyConnectionResult result = new ProxyConnectionResult(MongoCollection.GSON.fromJson(response.body().string(), JsonObject.class));
+            clientAPI.getLogger().info("VPN result for IP of player " + player + ": " + result.getStatus() + " with proxy: " + result.isProxy());
 
             this.cache.put(ip, result);
             collection.saveIpInfo(result).subscribe();
 
             consumer.accept(result);
         } catch (Exception e) {
-            e.printStackTrace();
-            consumer.accept(new ClientConnectionResult(ip, REQUEST_ERROR_KEY, -1, REQUEST_ERROR_KEY, AddressType.NORMAL));
+            clientAPI.getLogger().info("Failed to check VPN result for IP of player " + player);
+            consumer.accept(new ProxyConnectionResult(OK, ip, false));
         }
     }
 
     @Override
     public boolean isWhitelisted(String ip) {
         ConnectionResult result = this.cache.get(ip);
-        return result != null && result.getCountry().equals(BYPASS_KEY);
+        return result != null && !result.isProxy();
     }
 
     @Override
@@ -96,7 +101,7 @@ public class ClientConnectionHandler implements ConnectionHandler {
 
     @Override
     public void removeWhitelist(String ip) {
-        collection.removeIpInfo(new ClientConnectionResult(ip, BYPASS_KEY, -1, BYPASS_KEY, AddressType.NORMAL)).subscribe();
+        collection.removeIpInfo(new ProxyConnectionResult(OK, ip, false)).subscribe();
     }
 
     @Override

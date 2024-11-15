@@ -9,7 +9,7 @@ public interface ConnectionResult {
      *
      * @return If the IP address is a VPN, proxy, or Tor exit relay
      */
-    boolean isVPN();
+    String getStatus();
 
     /**
      * Returns the IP address
@@ -27,19 +27,5 @@ public interface ConnectionResult {
      *
      * @return The country of the IP address
      */
-    String getCountry();
-
-    /**
-     * Returns the ASN of the IP address
-     *
-     * @return The ASN of the IP address
-     */
-    int getAsn();
-
-    /**
-     * Returns the organization of the IP address
-     *
-     * @return The organization of the IP address
-     */
-    String getOrg();
+    boolean isProxy();
 }

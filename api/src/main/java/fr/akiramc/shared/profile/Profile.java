@@ -284,13 +284,6 @@ public interface Profile {
     void setDiscordId(String discordId);
 
     /**
-     * The (non-hashed) ip to add
-     *
-     * @param ip The (non-hashed) ip to add
-     */
-    void setCurrentIP(String ip);
-
-    /**
      * Returns if the ip was added and if it the alts should be checked
      *
      * @param ip The (non-hashed) ip to add
