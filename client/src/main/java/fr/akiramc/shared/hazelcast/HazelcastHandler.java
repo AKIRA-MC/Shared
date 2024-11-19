@@ -34,6 +34,8 @@ public class HazelcastHandler {
 
     public static final String PRACTICE_PROFILES = "practice_profiles";
 
+    public static final String ERRATA_PROFILES = "errata_profiles";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 

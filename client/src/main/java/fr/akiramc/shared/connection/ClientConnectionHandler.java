@@ -60,7 +60,7 @@ public class ClientConnectionHandler implements ConnectionHandler {
         clientAPI.getLogger().info("Checking VPN result for IP of player " + player);
 
         Request.Builder request = new Request.Builder()
-                .url("https://proxycheck.io/v2/" + ip + "?vpn=1&key=public-t32499-x95241-ws1bo1")
+                .url("https://proxycheck.io/v2/" + ip + "?vpn=1&key=wsrc4q-8710e1-560950-324v08")
                 .addHeader("User-Agent", "AKIRA - Anti VPN");
 
         try (Response response = httpclient.newCall(request.build()).execute()) {
