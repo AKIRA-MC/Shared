@@ -25,38 +25,7 @@ public interface ProfileStaff {
      */
     boolean isStaffChat();
 
-    /**
-     * Sets the staff chat.
-     *
-     * @param staffChat The staff chat to set
-     */
-    void setStaffChat(boolean staffChat);
+    boolean isAlerts();
 
-    /**
-     * Returns if the player is vanished.
-     *
-     * @return If the player is vanished
-     */
-    boolean isVanish();
-
-    /**
-     * Sets if the player is vanished.
-     *
-     * @param vanish If the player is vanished
-     */
-    void setVanish(boolean vanish);
-
-    /**
-     * Returns if the player is in social spy.
-     *
-     * @return If the player is in social spy
-     */
-    boolean isSocialSpy();
-
-    /**
-     * Sets if the player is in social spy.
-     *
-     * @param socialSpy If the player is in social spy
-     */
-    void setSocialSpy(boolean socialSpy);
+    void setAlerts(boolean alerts);
 }

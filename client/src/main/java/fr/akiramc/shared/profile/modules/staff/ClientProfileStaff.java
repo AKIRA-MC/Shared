@@ -13,22 +13,22 @@ import java.io.IOException;
 public class ClientProfileStaff implements ProfileStaff, DataSerializable {
     private boolean staff = false;
     private boolean staffChat = true;
+    private boolean alerts = true;
     private boolean vanish = false;
-    private boolean socialSpy = false;
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeBoolean(staff);
         output.writeBoolean(staffChat);
+        output.writeBoolean(alerts);
         output.writeBoolean(vanish);
-        output.writeBoolean(socialSpy);
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         staff = input.readBoolean();
         staffChat = input.readBoolean();
+        alerts = input.readBoolean();
         vanish = input.readBoolean();
-        socialSpy = input.readBoolean();
     }
 }
