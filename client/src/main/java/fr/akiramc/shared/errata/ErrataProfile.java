@@ -6,7 +6,7 @@ import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.errata.alert.WrapperErrataAlert;
 import lombok.Data;
-import lombok.Value;
+import lombok.NoArgsConstructor;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Data
+@NoArgsConstructor
 public class ErrataProfile implements DataSerializable {
     @SerializedName("_id")
     private UUID uniqueId;
