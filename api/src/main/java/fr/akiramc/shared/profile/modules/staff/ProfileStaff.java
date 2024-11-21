@@ -25,6 +25,8 @@ public interface ProfileStaff {
      */
     boolean isStaffChat();
 
+    void setStaffChat(boolean staffChat);
+
     boolean isAlerts();
 
     void setAlerts(boolean alerts);
