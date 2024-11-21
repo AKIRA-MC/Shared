@@ -21,7 +21,6 @@ import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
 import fr.akiramc.shared.server.protocol.entityid.EntityIdChangePacket;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
-import fr.akiramc.shared.server.protocol.update.ServerCreatePacket;
 import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
@@ -45,6 +44,7 @@ public class ClientServerHandler implements ServerHandler {
 
     private String ip;
     private int port;
+    private UUID creator;
 
     private final ServerUpdaterThread thread;
     private final ClientAPI clientAPI;
@@ -57,6 +57,10 @@ public class ClientServerHandler implements ServerHandler {
         this.port = port;
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
+
+        String creator = System.getProperty("fr.akiramc.shared.creator", "00000000-0000-0000-0000-000000000000");
+        UUID fromProperties = UUID.fromString(creator);
+        this.creator = fromProperties.getMostSignificantBits() == 0 && fromProperties.getLeastSignificantBits() == 0 ? null : fromProperties;
 
         this.customData = clientAPI.getHazelcastHandler().getMap("customData");
 
@@ -143,7 +147,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public LobbyServerData createLobbyServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+    public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                  int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                  Map<UUID, String> playersRank) {
         return new ClientLobbyServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
@@ -151,7 +155,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public UHCServerData createUHCServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    public UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                              long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                              UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                              int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
@@ -166,7 +170,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public GameServerData createGameServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    public GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                MiniGameGameMode gameMode, MiniGameGameState gameState) {
         return new ClientGameServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
@@ -174,7 +178,7 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public PracticeServerData createPracticeServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+    public PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                        int maxPlayers, long lastUpdate, long firstUpdate,
                                                        BukkitServerType bukkitServerType) {
         return new ClientPracticeServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate,

@@ -157,7 +157,7 @@ public interface ServerHandler {
      * @param bukkitServerType The type of the server
      * @return The practice server data
      */
-    PracticeServerData createPracticeServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+    PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                 int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType);
 
     /**
@@ -216,7 +216,7 @@ public interface ServerHandler {
      * @param playersRank      The players and their rank
      * @return The lobby server data
      */
-    LobbyServerData createLobbyServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                           long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                           Map<UUID, String> playersRank);
 
@@ -251,7 +251,7 @@ public interface ServerHandler {
      * @param blacklists       The list of blacklists
      * @return The UHC server data
      */
-    UHCServerData createUHCServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                       long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                       UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                       int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
@@ -275,7 +275,7 @@ public interface ServerHandler {
      * @param gameState        The game state of the mini-game
      * @return The game server data
      */
-    GameServerData createGameServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                         long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
                                         MiniGameGameState gameState);
 
@@ -300,4 +300,11 @@ public interface ServerHandler {
      * @param stopped If the current server is stopped
      */
     void setStopped(boolean stopped);
+
+    /**
+     * Get the unique identifier of the creator
+     *
+     * @return The unique identifier of the creator or null if the creator is not set
+     */
+    UUID getCreator();
 }
