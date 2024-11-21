@@ -1,5 +1,7 @@
 package fr.akiramc.shared.server;
 
+import java.util.UUID;
+
 /**
  * This interface is used to get the server data. The returned value will be used across
  * the network to display the server data.
@@ -11,6 +13,13 @@ public interface ServerData {
      * @return The server id
      */
     String getId();
+
+    /**
+     * Get the creator of the server
+     *
+     * @return The creator of the server
+     */
+    UUID getCreator();
 
     /**
      * Get the server name

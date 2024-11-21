@@ -33,12 +33,12 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
 
     private final Map<UUID, ClientUHCBlacklist> blacklist;
 
-    public ClientUHCServerData(String id, String name, String serverId, ServerType serverType, String ip, int port, int onlinePlayers, int maxPlayers,
+    public ClientUHCServerData(String id, UUID creator, String name, String serverId, ServerType serverType, String ip, int port, int onlinePlayers, int maxPlayers,
                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode,
                                UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator, int gameDuration,
                                int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, boolean privateServer,
                                List<String> whitelist, List<String> scenarios, List<UUID> players, Map<UUID, ClientUHCBlacklist> blacklist) {
-        super(id, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
+        super(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
         this.customName = customName;
         this.gameMode = gameMode;
         this.status = status;

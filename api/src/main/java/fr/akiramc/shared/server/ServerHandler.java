@@ -157,7 +157,7 @@ public interface ServerHandler {
      * @param bukkitServerType The type of the server
      * @return The practice server data
      */
-    PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
+    PracticeServerData createPracticeServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                 int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType);
 
     /**
@@ -188,6 +188,19 @@ public interface ServerHandler {
                       BiConsumer<Integer, String> portAndNameConsumer);
 
     /**
+     * This method will create a new server with the specified template
+     *
+     * @param templateName        The name of the template
+     * @param creator             The unique identifier of the creator
+     * @param privateServer       If the server is private
+     * @param mumble              If the server has mumble
+     * @param vanillaForests      If the server has vanilla forests
+     * @param portAndNameConsumer The port and the name of the server
+     */
+    void createServer(String templateName, UUID creator, boolean privateServer, boolean mumble, boolean vanillaForests,
+                      BiConsumer<Integer, String> portAndNameConsumer);
+
+    /**
      * This method is used to create a new lobby server data object
      *
      * @param id               The unique identifier of the server
@@ -203,7 +216,7 @@ public interface ServerHandler {
      * @param playersRank      The players and their rank
      * @return The lobby server data
      */
-    LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    LobbyServerData createLobbyServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                           long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                           Map<UUID, String> playersRank);
 
@@ -238,7 +251,7 @@ public interface ServerHandler {
      * @param blacklists       The list of blacklists
      * @return The UHC server data
      */
-    UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    UHCServerData createUHCServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                       long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
                                       UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                       int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
@@ -262,7 +275,7 @@ public interface ServerHandler {
      * @param gameState        The game state of the mini-game
      * @return The game server data
      */
-    GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
+    GameServerData createGameServerData(String id, UUID creator, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                         long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
                                         MiniGameGameState gameState);
 

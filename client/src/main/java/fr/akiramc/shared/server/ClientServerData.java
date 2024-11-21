@@ -11,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 public abstract class ClientServerData implements ServerData {
     protected String id;
+    protected UUID creator;
     protected String name;
     protected String serverId;
     protected ServerType serverType;
