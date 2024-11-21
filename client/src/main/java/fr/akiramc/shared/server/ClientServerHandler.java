@@ -150,6 +150,7 @@ public class ClientServerHandler implements ServerHandler {
     public LobbyServerData createLobbyServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                  int maxPlayers, long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                  Map<UUID, String> playersRank) {
+        UUID creator = this.creator == null ? new UUID(0, 0) : this.creator;
         return new ClientLobbyServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate,
                 bukkitServerType, playersRank);
     }
@@ -164,6 +165,7 @@ public class ClientServerHandler implements ServerHandler {
         Map<UUID, ClientUHCBlacklist> blacklistsMap = new HashMap<>();
         blacklists.forEach((uuid, uhcBlacklist) -> blacklistsMap.put(uuid, (ClientUHCBlacklist) uhcBlacklist));
 
+        UUID creator = this.creator == null ? new UUID(0, 0) : this.creator;
         return new ClientUHCServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 customName, gameMode, status, hostName, hostUniqueId, spectator, gameDuration, timeUntilPvP, timeUntilBorder, borderSize,
                 whitelisted, privateServer, whitelist, scenarios, players, blacklistsMap);
@@ -173,6 +175,7 @@ public class ClientServerHandler implements ServerHandler {
     public GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
                                                MiniGameGameMode gameMode, MiniGameGameState gameState) {
+        UUID creator = this.creator == null ? new UUID(0, 0) : this.creator;
         return new ClientGameServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
                 gameMode, gameState);
     }
@@ -181,6 +184,7 @@ public class ClientServerHandler implements ServerHandler {
     public PracticeServerData createPracticeServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers,
                                                        int maxPlayers, long lastUpdate, long firstUpdate,
                                                        BukkitServerType bukkitServerType) {
+        UUID creator = this.creator == null ? new UUID(0, 0) : this.creator;
         return new ClientPracticeServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate,
                 firstUpdate, bukkitServerType);
     }
