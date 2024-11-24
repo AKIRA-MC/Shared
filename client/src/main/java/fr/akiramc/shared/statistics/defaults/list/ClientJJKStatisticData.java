@@ -17,8 +17,6 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
     private int extensionsReceived = 0;
     private int extensionsGiven = 0;
     private int corpsesReported = 0;
-    private float damageDealt = 0;
-    private float damageTaken = 0;
 
     @Override
     public void writeRolesData(DataOutput output) throws IOException {
@@ -26,8 +24,6 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
         output.writeInt(extensionsReceived);
         output.writeInt(extensionsGiven);
         output.writeInt(corpsesReported);
-        output.writeFloat(damageDealt);
-        output.writeFloat(damageTaken);
     }
 
     @Override
@@ -36,8 +32,6 @@ public class ClientJJKStatisticData extends ClientRoleStatisticData implements J
         extensionsReceived = input.readInt();
         extensionsGiven = input.readInt();
         corpsesReported = input.readInt();
-        damageDealt = input.readFloat();
-        damageTaken = input.readFloat();
     }
 
     @Override

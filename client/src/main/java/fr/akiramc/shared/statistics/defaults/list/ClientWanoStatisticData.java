@@ -13,19 +13,13 @@ import java.io.IOException;
 @Setter
 @NoArgsConstructor
 public class ClientWanoStatisticData extends ClientRoleStatisticData implements WanoStatisticData {
-    private float damageDealt = 0;
-    private float damageTaken = 0;
 
     @Override
     public void writeRolesData(DataOutput output) throws IOException {
-        output.writeFloat(damageDealt);
-        output.writeFloat(damageTaken);
     }
 
     @Override
     public void readRolesData(DataInput input) throws IOException {
-        damageDealt = input.readFloat();
-        damageTaken = input.readFloat();
     }
 
     @Override

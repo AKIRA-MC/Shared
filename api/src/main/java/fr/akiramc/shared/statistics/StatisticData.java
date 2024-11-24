@@ -1,6 +1,7 @@
 package fr.akiramc.shared.statistics;
 
 import java.util.Collection;
+import java.util.UUID;
 
 /**
  * This interface is the default statistic data that is used to store the statistics of the player.
@@ -130,56 +131,72 @@ public interface StatisticData {
      *
      * @return The damage dealt by the player
      */
-    float getDamageDealt();
+    double getDamageDealt();
 
     /**
      * Sets the damage dealt by the player
      *
      * @param damageDealt The damage dealt to set
      */
-    void setDamageDealt(float damageDealt);
+    void setDamageDealt(double damageDealt);
 
     /**
      * Returns the damage taken by the player
      *
      * @return The damage taken by the player
      */
-    float getDamageTaken();
+    double getDamageTaken();
 
     /**
      * Sets the damage taken by the player
      *
      * @param damageTaken The damage taken to set
      */
-    void setDamageTaken(float damageTaken);
+    void setDamageTaken(double damageTaken);
 
     /**
      * This method returns an unmodifiable collection of the players that killed the player.
-     * Use {@link #addPlayerDeath(String)} to add a player that killed the player.
+     * Use {@link #addPlayerDeath(UUID)} to add a player that killed the player.
      *
      * @return The players that killed the player
      */
-    Collection<String> getPlayerDeaths();
+    Collection<UUID> getPlayerDeaths();
+
+    /**
+     * This method returns the number of deaths by the player.
+     * Use {@link #addPlayerDeath(UUID)} to add a player that killed the player.
+     *
+     * @return The number of deaths by the player
+     */
+    int getPlayerDeaths(UUID playerDeath);
 
     /**
      * Adds the player that killed the player to the death list
      *
      * @param playerDeath The player that killed the player
      */
-    void addPlayerDeath(String playerDeath);
+    void addPlayerDeath(UUID playerDeath);
 
     /**
      * This method returns an unmodifiable collection of the players that the player killed.
-     * Use {@link #addPlayerKill(String)} to add a player that the player killed.
+     * Use {@link #addPlayerKill(UUID)} to add a player that the player killed.
      *
      * @return The players that the player killed
      */
-    Collection<String> getPlayerKills();
+    Collection<UUID> getPlayerKills();
 
     /**
      * Adds the player that the player killed to the kill list
      *
      * @param playerKill The player that the player killed
      */
-    void addPlayerKill(String playerKill);
+    void addPlayerKill(UUID playerKill);
+
+    /**
+     * This method returns the number of kills by the player.
+     * Use {@link #addPlayerKill(UUID)} to add a player that the player killed.
+     *
+     * @return The number of kills by the player
+     */
+    int getPlayerKills(UUID playerKill);
 }

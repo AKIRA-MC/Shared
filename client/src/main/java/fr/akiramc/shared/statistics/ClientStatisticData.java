@@ -9,8 +9,7 @@ import lombok.Setter;
 import java.io.DataInput;
 import java.io.DataOutput;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Getter
 @Setter
@@ -23,8 +22,10 @@ public abstract class ClientStatisticData implements StatisticData {
     private long fastestMatch = -1L;
     private long longestMatch = -1L;
     private long playTime = 0L;
-    private List<String> playerDeaths = new ArrayList<>();
-    private List<String> playerKills = new ArrayList<>();
+    private double damageDealt = 0;
+    private double damageTaken = 0;
+    private Map<UUID, Integer> playerDeaths = new HashMap<>();
+    private Map<UUID, Integer> playerKills = new HashMap<>();
 
     @Override
     public int getKills() {
@@ -48,15 +49,23 @@ public abstract class ClientStatisticData implements StatisticData {
         output.writeLong(fastestMatch);
         output.writeLong(longestMatch);
         output.writeLong(playTime);
+        output.writeDouble(damageDealt);
+        output.writeDouble(damageTaken);
 
         output.writeInt(playerDeaths.size());
-        for (String death : playerDeaths) {
-            ObjectDataHelper.writeString(output, death);
+        for (Map.Entry<UUID, Integer> deathEntry : playerDeaths.entrySet()) {
+            UUID key = deathEntry.getKey();
+            output.writeLong(key.getMostSignificantBits());
+            output.writeLong(key.getLeastSignificantBits());
+            output.writeInt(deathEntry.getValue());
         }
 
         output.writeInt(playerKills.size());
-        for (String kill : playerKills) {
-            ObjectDataHelper.writeString(output, kill);
+        for (Map.Entry<UUID, Integer> killEntry : playerKills.entrySet()) {
+            UUID key = killEntry.getKey();
+            output.writeLong(key.getMostSignificantBits());
+            output.writeLong(key.getLeastSignificantBits());
+            output.writeInt(killEntry.getValue());
         }
 
         this.writeStatisticData(output);
@@ -70,27 +79,51 @@ public abstract class ClientStatisticData implements StatisticData {
         fastestMatch = input.readLong();
         longestMatch = input.readLong();
         playTime = input.readLong();
+        damageDealt = input.readDouble();
+        damageTaken = input.readDouble();
 
         int playerDeathsSize = input.readInt();
         for (int i = 0; i < playerDeathsSize; i++) {
-            playerDeaths.add(ObjectDataHelper.readString(input));
+            UUID key = new UUID(input.readLong(), input.readLong());
+            playerDeaths.put(key, input.readInt());
         }
 
         int playerKillsSize = input.readInt();
         for (int i = 0; i < playerKillsSize; i++) {
-            playerKills.add(ObjectDataHelper.readString(input));
+            UUID key = new UUID(input.readLong(), input.readLong());
+            playerKills.put(key, input.readInt());
         }
 
         this.readStatisticData(input);
     }
 
     @Override
-    public void addPlayerDeath(String playerDeath) {
-        playerDeaths.add(playerDeath);
+    public void addPlayerDeath(UUID playerDeath) {
+        playerDeaths.put(playerDeath, playerDeaths.getOrDefault(playerDeath, 0) + 1);
     }
 
     @Override
-    public void addPlayerKill(String playerKill) {
-        playerKills.add(playerKill);
+    public int getPlayerDeaths(UUID playerDeath) {
+        return this.playerDeaths.getOrDefault(playerDeath, 0);
+    }
+
+    @Override
+    public Collection<UUID> getPlayerDeaths() {
+        return Collections.unmodifiableCollection(playerDeaths.keySet());
+    }
+
+    @Override
+    public void addPlayerKill(UUID playerKill) {
+        playerKills.put(playerKill, playerKills.getOrDefault(playerKill, 0) + 1);
+    }
+
+    @Override
+    public int getPlayerKills(UUID playerKill) {
+        return this.playerKills.getOrDefault(playerKill, 0);
+    }
+
+    @Override
+    public Collection<UUID> getPlayerKills() {
+        return Collections.unmodifiableCollection(playerKills.keySet());
     }
 }

@@ -7,6 +7,7 @@ import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.statistics.defaults.list.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -21,6 +22,7 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
 
     // todo rename on database (maybe, this is season 0)
     // update: do not rename unless you want to break the db
+    @Setter
     private ClientJJKStatisticData roleJJKData;
 
     private final Map<Integer, ClientJJKStatisticData> roleJJKSeasonData = new HashMap<>();
