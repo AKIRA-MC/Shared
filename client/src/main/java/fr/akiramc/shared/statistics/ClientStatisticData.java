@@ -29,7 +29,12 @@ public abstract class ClientStatisticData implements StatisticData {
 
     @Override
     public int getKills() {
-        return playerKills.size();
+        int i = 0;
+
+        for (Map.Entry<UUID, Integer> entry : playerKills.entrySet()) {
+            i += entry.getValue();
+        }
+        return i;
     }
 
     @Override
