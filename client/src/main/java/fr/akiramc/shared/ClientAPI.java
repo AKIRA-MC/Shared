@@ -79,7 +79,7 @@ public class ClientAPI implements API.Implementation {
         this.logger = logger;
         this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor(this, "Shared-Client"));
 
-        this.translationHandler = new ClientTranslationHandler();
+        this.translationHandler = new ClientTranslationHandler(this);
         this.mongoHandler = new MongoHandler(this);
         this.hazelcastHandler = new HazelcastHandler(this);
 

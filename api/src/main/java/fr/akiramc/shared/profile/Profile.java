@@ -1,7 +1,7 @@
 package fr.akiramc.shared.profile;
 
 import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.i18n.TranslatableLang;
+import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
@@ -378,14 +378,14 @@ public interface Profile {
      *
      * @return The lang of the player
      */
-    TranslatableLang getLang();
+    TranslationLang getLang();
 
     /**
      * The lang to set
      *
      * @param lang The lang to set
      */
-    void setLang(TranslatableLang lang);
+    void setLang(TranslationLang lang);
 
     /**
      * If the player is bypassing the vpn check

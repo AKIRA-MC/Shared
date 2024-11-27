@@ -3,11 +3,8 @@ package fr.akiramc.shared;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.connection.ConnectionHandler;
 import fr.akiramc.shared.guild.GuildHandler;
-import fr.akiramc.shared.match.MatchHandler;
-import fr.akiramc.shared.i18n.Translatable;
-import fr.akiramc.shared.i18n.TranslatableLang;
 import fr.akiramc.shared.i18n.TranslationHandler;
-import fr.akiramc.shared.profile.Profile;
+import fr.akiramc.shared.match.MatchHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -224,37 +221,6 @@ public class API {
      */
     public static TranslationHandler getTranslationHandler() {
         return implementation.getTranslationHandler();
-    }
-
-    /**
-     * Translates a class to a specific language
-     * The translation is done using the translation handler
-     * and the class
-     * <p>
-     * The main goal of the translation method is to provide translations
-     * for classes to simplify the translation process
-     *
-     * @param clazz The class to translate
-     * @param lang  The language to translate to
-     * @param <T>   The type of the class
-     * @return The translated class
-     */
-    public static <T extends Translatable> T translation(Class<T> clazz, TranslatableLang lang) {
-        return implementation.getTranslationHandler().translation(clazz, lang);
-    }
-
-    /**
-     * Returns a similar value to the translation method using a {@link TranslatableLang} object
-     * but using a {@link Profile} object instead to gather the player's language settings
-     *
-     * @param clazz   The class to translate
-     * @param profile The profile to translate to
-     * @param <T>     The type of the class
-     * @return The translated class
-     * @see #translation(Class, TranslatableLang)
-     */
-    public static <T extends Translatable> T translation(Class<T> clazz, Profile profile) {
-        return implementation.getTranslationHandler().translation(clazz, profile);
     }
 
     /**

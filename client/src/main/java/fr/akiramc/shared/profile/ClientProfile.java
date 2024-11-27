@@ -8,7 +8,7 @@ import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
-import fr.akiramc.shared.i18n.TranslatableLang;
+import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
@@ -82,7 +82,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private String textureValue = null;
     private String textureSignature = null;
 
-    private TranslatableLang lang = TranslatableLang.FR;
+    private TranslationLang lang = TranslationLang.FR;
 
     private boolean vpnBypass = false;
 
@@ -265,7 +265,7 @@ public class ClientProfile implements Profile, DataSerializable {
         }
 
         String langId = ObjectDataHelper.readString(input);
-        lang = TranslatableLang.getFromIdentifier(langId);
+        lang = TranslationLang.getFromIdentifier(langId);
 
         this.vpnBypass = input.readBoolean();
     }

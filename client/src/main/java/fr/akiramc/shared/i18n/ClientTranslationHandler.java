@@ -1,139 +1,165 @@
 package fr.akiramc.shared.i18n;
 
-import com.google.common.collect.HashBasedTable;
-import com.google.common.collect.Table;
-import com.google.gson.*;
-import fr.akiramc.shared.i18n.model.GetLangTranslationModel;
-import fr.akiramc.shared.i18n.model.PostTranslationsModel;
-import fr.akiramc.shared.mongo.MongoCollection;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.i18n.wrapper.WrapperProject;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.json.PostProcessAdapterFactory;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.SneakyThrows;
+import okhttp3.OkHttpClient;
+import okhttp3.Request;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.Executors;
+import java.util.*;
 
-@SuppressWarnings("unchecked")
 public class ClientTranslationHandler implements TranslationHandler {
-    private static final String BACKEND_URL = "http://localhost:9669/";
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapterFactory(new PostProcessAdapterFactory())
             .create();
-    private static final HttpClient CLIENT = HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(5))
-            .followRedirects(HttpClient.Redirect.ALWAYS)
-            .executor(Executors.newSingleThreadExecutor())
-            .build();
+    public static final String TRANSLATION_URL = "http://127.0.0.1:8085/v2/projects";
+    public static final String MISSING_TRANSLATION = "{Missing translation for key '%s'}";
+    public static final TranslationLang DEFAULT_LANGUAGE = TranslationLang.FR;
 
-    private final List<Translatable> translatables = new ArrayList<>();
-    private final Table<String, TranslatableLang, Translatable> translations = HashBasedTable.create();
+    private final ClientAPI clientAPI;
+    private final OkHttpClient httpclient;
 
-    public ClientTranslationHandler() { }
+    private final String apiKey;
 
-    @Override
-    @SneakyThrows
-    public void registerTranslation(Translatable translatable) {
-        String updated = GSON.toJson(translatable);
-        HttpRequest updateRequest = HttpRequest.newBuilder()
-                .uri(new URI(BACKEND_URL + translatable.id()))
-                .timeout(Duration.ofSeconds(5))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(updated))
+    private final List<WrapperProject> projects = new ArrayList<>();
+    private final Map<TranslationLang, Map<String, String>> translations = new HashMap<>();
+
+    public ClientTranslationHandler(ClientAPI clientAPI) {
+        this.clientAPI = clientAPI;
+
+        this.httpclient = new OkHttpClient.Builder()
+                .connectTimeout(Duration.ofSeconds(5))
+                .readTimeout(Duration.ofSeconds(5))
                 .build();
+        this.apiKey = System.getenv("TRANSLATION_API_KEY");
 
-        HttpResponse<String> updateResponse = CLIENT.send(updateRequest, HttpResponse.BodyHandlers.ofString());
-        if (updateResponse.statusCode() > 250) {
-            throw new RuntimeException("failed to call i18n backend");
+        try {
+            refreshTranslations();
+        } catch (Exception ignored) {
         }
+    }
 
-        var update = GSON.fromJson(updateResponse.body(), PostTranslationsModel.class);
-        if (update == null) {
-            throw new RuntimeException("response body was null");
+    private void loadTranslations() {
+        String languages = String.join(",", Arrays.stream(TranslationLang.values()).map(TranslationLang::identifier).toList());
+        for (WrapperProject project : projects) {
+            Request.Builder request = new Request.Builder()
+                    .url(TRANSLATION_URL + "/" + project.getId() + "/translations/" + languages)
+                    .addHeader("User-Agent", "AKIRA - Translations")
+                    .addHeader("X-API-Key", apiKey);
+
+            try (okhttp3.Response response = httpclient.newCall(request.build()).execute()) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    clientAPI.getLogger().severe("Failed to load translations for project " + project.getName() + ": " + response.code());
+                    return;
+                }
+
+                // ex: {
+                //    "fr": {
+                //        "party_create": "Vous venez de créer une §aparty§f.\ntest"
+                //    },
+                //    "en": {
+                //        "party_create": "test"
+                //    },
+                //    "de": {
+                //        "party_create": "test3"
+                //    }
+                //}
+                JsonObject object = GSON.fromJson(response.body().string(), JsonObject.class);
+                for (TranslationLang lang : TranslationLang.values()) {
+                    JsonObject langObject = object.getAsJsonObject(lang.identifier());
+                    Map<String, String> translations = this.translations.computeIfAbsent(lang, k -> new HashMap<>());
+
+                    for (Map.Entry<String, JsonElement> entry : langObject.entrySet()) {
+                        translations.put(entry.getKey(), entry.getValue().getAsString());
+                    }
+                }
+
+            } catch (Exception e) {
+                clientAPI.getLogger().severe("Failed to load translations for project " + project.getName() + ": " + e.getMessage());
+            }
         }
+    }
 
-        if (!update.found())
-            System.out.println(update.message());
+    private void loadProjects() {
+        Request.Builder request = new Request.Builder()
+                .url(TRANSLATION_URL)
+                .addHeader("User-Agent", "AKIRA - Translations")
+                .addHeader("X-API-Key", apiKey);
 
-        for (TranslatableLang lang : TranslatableLang.values()) {
-            if (lang == TranslatableLang.FR)
-                continue;
-
-            HttpRequest translationRequest = HttpRequest.newBuilder()
-                    .uri(new URI(BACKEND_URL + lang.identifier() + "/" + translatable.id()))
-                    .timeout(Duration.ofSeconds(5))
-                    .GET().build();
-
-            HttpResponse<String> translationResponse = CLIENT.send(translationRequest, HttpResponse.BodyHandlers.ofString());
-            if (translationResponse.statusCode() > 250) {
-                throw new RuntimeException("failed to call i18n backend: code " + translationResponse.statusCode() + " for " + translationRequest.uri());
+        try (okhttp3.Response response = httpclient.newCall(request.build()).execute()) {
+            if (!response.isSuccessful() || response.body() == null) {
+                clientAPI.getLogger().severe("Failed to load projects: " + response.code());
+                return;
             }
 
-            var translation = GSON.fromJson(translationResponse.body(), GetLangTranslationModel.class);
-            if (translation == null) {
-                throw new RuntimeException("response body was null");
-            }
+            JsonObject object = GSON.fromJson(response.body().string(), JsonObject.class);
+            JsonElement element = object.get("_embedded").getAsJsonObject().get("projects");
 
-            if (!translation.found()) {
-                System.out.println(translation.message());
-                continue;
-            }
-
-            Translatable translated = GSON.fromJson(translation.data(), translatable.getClass());
-            translations.put(translatable.id(), lang, translated);
+            WrapperProject[] projects = GSON.fromJson(element, WrapperProject[].class);
+            this.projects.addAll(Arrays.asList(projects));
+            clientAPI.getLogger().info("Loaded " + projects.length + " projects");
+        } catch (Exception e) {
+            clientAPI.getLogger().severe("Failed to load projects: " + e.getMessage());
         }
-        this.translatables.add(translatable);
-        this.translations.put(translatable.id(), TranslatableLang.FR, translatable);
     }
 
     @Override
-    public <T extends Translatable> T translation(Class<T> clazz, TranslatableLang lang) {
-        T translatable = null;
+    public void refreshTranslations() {
+        this.projects.clear();
+        this.translations.clear();
 
-        for (Translatable it : translatables) {
-            if (it.getClass().equals(clazz)) {
-                translatable = getFromLang(it.id(), lang);
-                break;
-            }
+        this.loadProjects();
+        this.loadTranslations();
+
+        int defaultSize = this.translations.get(DEFAULT_LANGUAGE).size();
+        for (TranslationLang lang : TranslationLang.values()) {
+            int size = this.translations.get(lang).size();
+            lang.translated((double) size / defaultSize);
         }
-
-        return translatable;
     }
 
     @Override
-    public <T extends Translatable> T translation(Class<T> clazz, Profile profile) {
-        return translation(clazz, profile.getLang());
+    public String getTranslation(Profile profile, String key, String... placeholders) {
+        TranslationLang lang = profile.getLang();
+        String result = getTranslation(lang, key);
+        if (result == null) {
+            result = String.format(MISSING_TRANSLATION, key);
+        }
+
+        for (int i = 0; i < placeholders.length; i++) {
+            result = result.replace("{" + i + "}", placeholders[i]);
+        }
+
+        return result;
+    }
+
+    public String getTranslation(TranslationLang lang, String key) {
+        String result = null;
+        TranslationLang toTest = lang;
+        while (result == null) {
+            if (toTest == null) {
+                return null;
+            }
+
+            Map<String, String> translations = this.translations.get(toTest);
+            result = translations.get(key);
+
+            toTest = toTest.fallback();
+        }
+
+        return result;
     }
 
     @Override
-    public <T extends Translatable> T translation(String id, TranslatableLang lang) {
-        T translatable = null;
-
-        for (Translatable it : translatables) {
-            if (it.id().equals(id)) {
-                translatable = getFromLang(it.id(), lang);
-                break;
-            }
-        }
-
-        return translatable;
-    }
-
-    private <T extends Translatable> T getFromLang(String id, TranslatableLang lang) {
-        T translatable = (T) translations.get(id, lang);
-
-        if (translatable == null)
-            translatable = (T) translations.get(id, TranslatableLang.FR);
-
-        return translatable;
+    public List<String> getTranslations(Profile profile, String key, String... placeholders) {
+        String result = getTranslation(profile, key, placeholders);
+        return new ArrayList<>(List.of(result.split("\n")));
     }
 }
