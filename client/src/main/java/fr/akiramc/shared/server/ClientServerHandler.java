@@ -115,24 +115,19 @@ public class ClientServerHandler implements ServerHandler {
         }
 
         ServiceConfiguration.builder(serviceTask).build().createNewServiceAsync().whenComplete((serviceCreateResult, throwable) -> {
-            throwable.printStackTrace();
-            try {
-                ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
-                serviceInfo.provider().addJvmOptions(
-                        "-Dfr.akiramc.shared.private-server=" + privateServer,
-                        "-Dfr.akiramc.shared.creator=" + (creator == null ? new UUID(0, 0) : creator),
-                        "-Dfr.akiramc.shared.mumble=" + mumble,
-                        "-Dfr.akiramc.shared.vanilla-forests=" + vanillaForests
-                );
-                serviceInfo.provider().startAsync();
+            ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
+            serviceInfo.provider().addJvmOptions(
+                    "-Dfr.akiramc.shared.private-server=" + privateServer,
+                    "-Dfr.akiramc.shared.creator=" + (creator == null ? new UUID(0, 0) : creator),
+                    "-Dfr.akiramc.shared.mumble=" + mumble,
+                    "-Dfr.akiramc.shared.vanilla-forests=" + vanillaForests
+            );
+            serviceInfo.provider().startAsync();
 
-                int port = serviceInfo.address().port();
-                String serverName = serviceInfo.name();
+            int port = serviceInfo.address().port();
+            String serverName = serviceInfo.name();
 
-                portAndNameConsumer.accept(port, serverName);
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+            portAndNameConsumer.accept(port, serverName);
         });
     }
 

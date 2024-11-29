@@ -21,8 +21,9 @@ public class PlayerDisguisePacket implements Packet {
     private final String textureSignature;
     private final long firstConnection;
     private final long playTime;
+    private final boolean disconnect;
 
-    public PlayerDisguisePacket(UUID playerId, String name, UUID oldUniqueId, UUID fakeUniqueId, ClientProfileDisguise profileDisguise) {
+    public PlayerDisguisePacket(UUID playerId, String name, UUID oldUniqueId, UUID fakeUniqueId, ClientProfileDisguise profileDisguise, boolean disconnect) {
         this.playerId = playerId;
         this.name = name;
         this.oldUniqueId = oldUniqueId;
@@ -32,5 +33,6 @@ public class PlayerDisguisePacket implements Packet {
         this.textureSignature = null;
         this.firstConnection = -1;
         this.playTime = -1;
+        this.disconnect = disconnect;
     }
 }
