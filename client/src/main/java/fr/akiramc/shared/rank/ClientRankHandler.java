@@ -3,6 +3,7 @@ package fr.akiramc.shared.rank;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileGrant;
 import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
+import fr.akiramc.shared.rank.protocol.RankPacketListener;
 import fr.akiramc.shared.rank.protocol.RankRemovePacket;
 import fr.akiramc.shared.rank.protocol.RankUpdatePacket;
 import lombok.Getter;
@@ -19,6 +20,10 @@ public class ClientRankHandler implements RankHandler {
 
     public ClientRankHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
+
+        RankPacketListener rankPacketListener = new RankPacketListener(this);
+        this.clientAPI.getProtocolHandler().registerAdapter(RankUpdatePacket.class, rankPacketListener);
+        this.clientAPI.getProtocolHandler().registerAdapter(RankRemovePacket.class, rankPacketListener);
 
         this.refreshRanks();
     }
