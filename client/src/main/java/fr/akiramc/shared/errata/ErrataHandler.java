@@ -17,7 +17,7 @@ public class ErrataHandler {
         this.clientAPI = clientAPI;
 
         HazelcastHandler hazelcastHandler = clientAPI.getHazelcastHandler();
-        this.playersCache = hazelcastHandler.getMap(HazelcastHandler.PROFILES_MAP);
+        this.playersCache = hazelcastHandler.getMap(HazelcastHandler.ERRATA_PROFILES);
     }
 
     public ErrataProfile createProfile(UUID uniqueId) {
