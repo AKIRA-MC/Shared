@@ -5,6 +5,7 @@ import fr.akiramc.shared.connection.ConnectionHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.match.MatchHandler;
+import fr.akiramc.shared.mode.ModeHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
 import fr.akiramc.shared.profile.modules.twofactor.TwoFactorHandler;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -223,6 +224,10 @@ public class API {
         return implementation.getTranslationHandler();
     }
 
+    public static ModeHandler getModeHandler() {
+        return implementation.getModeHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -316,5 +321,7 @@ public class API {
          * @see API#getTranslationHandler()
          */
         TranslationHandler getTranslationHandler();
+
+        ModeHandler getModeHandler();
     }
 }

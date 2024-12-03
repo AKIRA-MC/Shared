@@ -1,7 +1,7 @@
 package fr.akiramc.shared.server.bukkit.queue.impl;
 
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
 import fr.akiramc.shared.server.bukkit.queue.ClientServerQueue;
 import lombok.Getter;
 

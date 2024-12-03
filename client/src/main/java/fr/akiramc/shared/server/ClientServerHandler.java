@@ -5,17 +5,21 @@ import com.hazelcast.map.IMap;
 import eu.cloudnetservice.driver.inject.InjectionLayer;
 import eu.cloudnetservice.driver.provider.CloudServiceProvider;
 import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
+import eu.cloudnetservice.driver.provider.SpecificCloudServiceProvider;
 import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
 import eu.cloudnetservice.driver.service.ServiceTask;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.mode.impl.MiniGameMode;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.impl.game.ClientGameServerData;
-import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
+import fr.akiramc.shared.server.bukkit.impl.mode.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.ClientLobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.ClientPracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
@@ -33,6 +37,7 @@ import java.util.function.BiConsumer;
 @Getter
 @Setter
 public class ClientServerHandler implements ServerHandler {
+    private static final String JVM_OPTION_BASE = "-Dfr.akiramc.shared.";
     public static final String PICTURES_ENTITY_ID = "pictures";
 
     private final Map<String, ClientServerData> serversData = new ConcurrentHashMap<>();
@@ -58,7 +63,7 @@ public class ClientServerHandler implements ServerHandler {
         this.clientAPI = clientAPI;
         this.thread = new ServerUpdaterThread(this);
 
-        String creator = System.getProperty("fr.akiramc.shared.creator", "00000000-0000-0000-0000-000000000000");
+        String creator = this.getServerOption("creator", "00000000-0000-0000-0000-000000000000");
         UUID fromProperties = UUID.fromString(creator);
         this.creator = fromProperties.getMostSignificantBits() == 0 && fromProperties.getLeastSignificantBits() == 0 ? null : fromProperties;
 
@@ -97,12 +102,22 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void createServer(String templateName, boolean privateServer, boolean mumble, boolean vanillaForests, BiConsumer<Integer, String> portAndNameConsumer) {
-        this.createServer(templateName, new UUID(0, 0), privateServer, mumble, vanillaForests, portAndNameConsumer);
+    public void createServer(String templateName, Map<String, String> options, BiConsumer<Integer, String> portAndNameConsumer) {
+        this.createServer(templateName, new UUID(0, 0), options, portAndNameConsumer);
     }
 
     @Override
-    public void createServer(String templateName, UUID creator, boolean privateServer, boolean mumble, boolean vanillaForests,
+    public void createServer(String templateName, UUID creator, BiConsumer<Integer, String> portAndNameConsumer) {
+        this.createServer(templateName, creator, new HashMap<>(), portAndNameConsumer);
+    }
+
+    @Override
+    public void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer) {
+        this.createServer(templateName, new UUID(0, 0), new HashMap<>(), portAndNameConsumer);
+    }
+
+    @Override
+    public void createServer(String templateName, UUID creator, Map<String, String> options,
                              BiConsumer<Integer, String> portAndNameConsumer) {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot create server.");
@@ -116,14 +131,17 @@ public class ClientServerHandler implements ServerHandler {
 
         ServiceConfiguration.builder(serviceTask).build().createNewServiceAsync().whenComplete((serviceCreateResult, throwable) -> {
             ServiceInfoSnapshot serviceInfo = serviceCreateResult.serviceInfo();
-            serviceInfo.provider().addJvmOptions(
-                    "-Dfr.akiramc.shared.private-server=" + privateServer,
-                    "-Dfr.akiramc.shared.creator=" + (creator == null ? new UUID(0, 0) : creator),
-                    "-Dfr.akiramc.shared.mumble=" + mumble,
-                    "-Dfr.akiramc.shared.vanilla-forests=" + vanillaForests
-            );
-            serviceInfo.provider().startAsync();
+            SpecificCloudServiceProvider provider = serviceInfo.provider();
+            provider.addJvmOptions(
+                    JVM_OPTION_BASE + "creator=" + (creator == null ? new UUID(0, 0) : creator));
 
+            for (Map.Entry<String, String> option : options.entrySet()) {
+                String key = option.getKey();
+                String value = option.getValue();
+                provider.addJvmOptions(JVM_OPTION_BASE + key.toLowerCase() + "=" + value);
+            }
+
+            provider.startAsync();
             int port = serviceInfo.address().port();
             String serverName = serviceInfo.name();
 
@@ -158,7 +176,7 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                              long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
-                                             UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
+                                             UHCMode gameMode, ModeStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                              int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
                                              boolean privateServer, List<String> whitelist, List<String> scenarios, List<UUID> players,
                                              Map<UUID, UHCBlacklist> blacklists) {
@@ -174,10 +192,10 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                                long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
-                                               MiniGameGameMode gameMode, MiniGameGameState gameState) {
+                                               MiniGameMode gameMode, ModeStatus status, String hostName, UUID hostUniqueId, boolean privateServer, List<UUID> players, List<String> whitelist, boolean whitelisted) {
         UUID creator = this.creator == null ? new UUID(0, 0) : this.creator;
         return new ClientGameServerData(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType,
-                gameMode, gameState);
+                gameMode, status, hostName, hostUniqueId, whitelisted, privateServer, whitelist, players);
     }
 
     @Override
@@ -197,6 +215,16 @@ public class ClientServerHandler implements ServerHandler {
     @Override
     public void setServerUpdater(ServerUpdater serverUpdater) {
         this.serverUpdater = serverUpdater;
+    }
+
+    @Override
+    public String getServerOption(String name) {
+        return System.getProperty(JVM_OPTION_BASE.replace("-D", "")  + name.toLowerCase());
+    }
+
+    @Override
+    public String getServerOption(String name, String defaultOption) {
+        return System.getProperty(JVM_OPTION_BASE.replace("-D", "") + name.toLowerCase(), defaultOption);
     }
 
     @Override

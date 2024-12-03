@@ -162,7 +162,7 @@ public class ClientMatchHandler implements MatchHandler {
 
     @Override
     @SneakyThrows
-    public <T extends MatchUHC<MatchUHCProfile, MatchWinData>> MatchData<T> createMatch(Class<T> type) {
+    public <T extends Match> MatchData<T> createMatch(Class<T> type) {
         MatchType matchType = MatchType.fromClass(type);
 
         if (matchType == null) {

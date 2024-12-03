@@ -88,5 +88,5 @@ public interface MatchHandler {
      */
     MatchData<MatchAS> createASMatch();
 
-    <T extends MatchUHC<MatchUHCProfile, MatchWinData>> MatchData<T> createMatch(Class<T> type);
+    <T extends Match> MatchData<T> createMatch(Class<T> type);
 }

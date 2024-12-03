@@ -1,16 +1,15 @@
 package fr.akiramc.shared.server;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.mode.impl.MiniGameMode;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
-import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
+import fr.akiramc.shared.server.bukkit.impl.mode.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCBlacklist;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCGameMode;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCServerData;
-import fr.akiramc.shared.server.bukkit.impl.uhc.UHCStatus;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
 
 import java.util.Collection;
 import java.util.List;
@@ -175,6 +174,10 @@ public interface ServerHandler {
      */
     void setServerUpdater(ServerUpdater serverUpdater);
 
+    String getServerOption(String name);
+
+    String getServerOption(String name, String defaultOption);
+
     /**
      * This method will create a new server with the specified template
      *
@@ -184,8 +187,15 @@ public interface ServerHandler {
      * @param vanillaForests      If the server has vanilla forests
      * @param portAndNameConsumer The port and the name of the server
      */
-    void createServer(String templateName, boolean privateServer, boolean mumble, boolean vanillaForests,
+    void createServer(String templateName, Map<String, String> options,
                       BiConsumer<Integer, String> portAndNameConsumer);
+
+    void createServer(String templateName,
+                      BiConsumer<Integer, String> portAndNameConsumer);
+
+    void createServer(String templateName, UUID creator,
+                      BiConsumer<Integer, String> portAndNameConsumer);
+
 
     /**
      * This method will create a new server with the specified template
@@ -197,7 +207,7 @@ public interface ServerHandler {
      * @param vanillaForests      If the server has vanilla forests
      * @param portAndNameConsumer The port and the name of the server
      */
-    void createServer(String templateName, UUID creator, boolean privateServer, boolean mumble, boolean vanillaForests,
+    void createServer(String templateName, UUID creator, Map<String, String> options,
                       BiConsumer<Integer, String> portAndNameConsumer);
 
     /**
@@ -253,7 +263,7 @@ public interface ServerHandler {
      */
     UHCServerData createUHCServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
                                       long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName,
-                                      UHCGameMode gameMode, UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator,
+                                      UHCMode gameMode, ModeStatus status, String hostName, UUID hostUniqueId, boolean spectator,
                                       int gameDuration, int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted,
                                       boolean privateServer, List<String> whitelist, List<String> scenarios, List<UUID> players,
                                       Map<UUID, UHCBlacklist> blacklists);
@@ -272,12 +282,12 @@ public interface ServerHandler {
      * @param firstUpdate      The first time the server was updated in milliseconds
      * @param bukkitServerType The type of the server
      * @param gameMode         The game mode of the mini-game
-     * @param gameState        The game state of the mini-game
+     * @param status        The game state of the mini-game
      * @return The game server data
      */
     GameServerData createGameServerData(String id, String name, String serverId, ServerType serverType, int port, int onlinePlayers, int maxPlayers,
-                                        long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, MiniGameGameMode gameMode,
-                                        MiniGameGameState gameState);
+                                        long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType,
+                                        MiniGameMode gameMode, ModeStatus status, String hostName, UUID hostUniqueId, boolean privateServer, List<UUID> players, List<String> whitelist, boolean whitelisted);
 
     /**
      * This method is used to delete the server with the specified name

@@ -25,7 +25,7 @@ public enum MatchType {
         return null;
     }
 
-    public static <T extends MatchUHC<MatchUHCProfile, MatchWinData>> MatchType fromClass(Class<T> type) {
+    public static <T extends Match> MatchType fromClass(Class<T> type) {
         for (MatchType matchType : values()) {
             if (type.isAssignableFrom(matchType.getMatchClass())) {
                 return matchType;

@@ -1,8 +1,13 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
+import fr.akiramc.shared.mode.impl.ClientUHCMode;
+import fr.akiramc.shared.mode.impl.UHCMode;
 import fr.akiramc.shared.server.ServerType;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.ClientBukkitServerData;
+import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
 import lombok.Getter;
 
 import java.util.*;
@@ -11,8 +16,8 @@ import java.util.*;
 public class ClientUHCServerData extends ClientBukkitServerData implements UHCServerData {
     private final String customName;
 
-    private final UHCGameMode gameMode;
-    private final UHCStatus status;
+    private final ClientUHCMode gameMode;
+    private final ModeStatus status;
 
     private final String hostName;
     private final UUID hostUniqueId;
@@ -34,13 +39,13 @@ public class ClientUHCServerData extends ClientBukkitServerData implements UHCSe
     private final Map<UUID, ClientUHCBlacklist> blacklist;
 
     public ClientUHCServerData(String id, UUID creator, String name, String serverId, ServerType serverType, String ip, int port, int onlinePlayers, int maxPlayers,
-                               long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCGameMode gameMode,
-                               UHCStatus status, String hostName, UUID hostUniqueId, boolean spectator, int gameDuration,
+                               long lastUpdate, long firstUpdate, BukkitServerType bukkitServerType, String customName, UHCMode gameMode,
+                               ModeStatus status, String hostName, UUID hostUniqueId, boolean spectator, int gameDuration,
                                int timeUntilPvP, int timeUntilBorder, int borderSize, boolean whitelisted, boolean privateServer,
                                List<String> whitelist, List<String> scenarios, List<UUID> players, Map<UUID, ClientUHCBlacklist> blacklist) {
         super(id, creator, name, serverId, serverType, ip, port, onlinePlayers, maxPlayers, lastUpdate, firstUpdate, bukkitServerType);
         this.customName = customName;
-        this.gameMode = gameMode;
+        this.gameMode = (ClientUHCMode) gameMode;
         this.status = status;
         this.hostName = hostName;
         this.hostUniqueId = hostUniqueId;

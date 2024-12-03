@@ -3,8 +3,8 @@ package fr.akiramc.shared.server.bukkit.queue.impl;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.server.ServerData;
 import fr.akiramc.shared.server.ServerType;
-import fr.akiramc.shared.server.bukkit.impl.game.GameServerData;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameState;
+import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
+import fr.akiramc.shared.server.bukkit.impl.mode.game.GameServerData;
 import fr.akiramc.shared.server.bukkit.queue.ClientServerQueue;
 import lombok.Getter;
 import lombok.Setter;
@@ -49,7 +49,7 @@ public class ClientGameServerQueue extends ClientServerQueue implements GameServ
         boolean shouldCreate = true;
 
         for (GameServerData server : servers) {
-            if (server.getGameState() != MiniGameGameState.WAITING && server.getGameState() != MiniGameGameState.STARTING) {
+            if (server.getStatus() != ModeStatus.WAITING && server.getStatus() != ModeStatus.STARTING) {
                 continue;
             }
 

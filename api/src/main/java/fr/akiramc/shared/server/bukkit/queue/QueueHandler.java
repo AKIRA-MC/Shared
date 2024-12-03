@@ -1,7 +1,7 @@
 package fr.akiramc.shared.server.bukkit.queue;
 
 import fr.akiramc.shared.API;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
+import fr.akiramc.shared.mode.impl.MiniGameMode;
 import fr.akiramc.shared.server.bukkit.queue.impl.GameServerQueue;
 import fr.akiramc.shared.server.bukkit.queue.impl.UHCServerQueue;
 
@@ -96,7 +96,7 @@ public interface QueueHandler {
      * @param player   The unique identifier of the player
      * @param gameMode The game mode of the mini-game
      */
-    void addPlayerGameQueue(UUID player, MiniGameGameMode gameMode);
+    void addPlayerGameQueue(UUID player, MiniGameMode gameMode);
 
     /**
      * Get the list of queues the player is in with the unique identifier of the player

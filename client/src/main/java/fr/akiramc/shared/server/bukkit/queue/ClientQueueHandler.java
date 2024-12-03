@@ -1,7 +1,7 @@
 package fr.akiramc.shared.server.bukkit.queue;
 
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.server.bukkit.impl.game.MiniGameGameMode;
+import fr.akiramc.shared.mode.impl.MiniGameMode;
 import fr.akiramc.shared.server.bukkit.queue.impl.GameServerQueue;
 import fr.akiramc.shared.server.bukkit.queue.impl.UHCServerQueue;
 import fr.akiramc.shared.server.protocol.queue.AddPlayerGameQueuePacket;
@@ -104,7 +104,7 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public void addPlayerGameQueue(UUID player, MiniGameGameMode gameMode) {
+    public void addPlayerGameQueue(UUID player, MiniGameMode gameMode) {
         api.getProtocolHandler().sendPacket(new AddPlayerGameQueuePacket(player, gameMode.getServiceName()));
     }
 

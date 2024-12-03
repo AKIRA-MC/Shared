@@ -13,6 +13,7 @@ import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.match.ClientMatchHandler;
 import fr.akiramc.shared.i18n.ClientTranslationHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
+import fr.akiramc.shared.mode.ClientModeHandler;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.ClientProfileHandler;
 import fr.akiramc.shared.profile.protocol.ProfileUpdateListener;
@@ -72,6 +73,7 @@ public class ClientAPI implements API.Implementation {
 
     private final ListeningScheduledExecutorService executorService;
     private final TranslationHandler translationHandler;
+    private final ClientModeHandler modeHandler;
 
     public ClientAPI(String ip, int port, Logger logger) {
         instance = this;
@@ -96,6 +98,7 @@ public class ClientAPI implements API.Implementation {
         this.twoFactorHandler = new ClientTwoFactorHandler(this);
         this.reportHandler = new ClientReportHandler(this);
         this.errataHandler = new ErrataHandler(this);
+        this.modeHandler = new ClientModeHandler(this);
 
         this.registerPackets();
     }

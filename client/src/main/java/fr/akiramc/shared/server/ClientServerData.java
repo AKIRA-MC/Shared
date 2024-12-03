@@ -27,12 +27,11 @@ public abstract class ClientServerData implements ServerData {
         if (this == o) {
             return true;
         }
-        if (o == null || getClass() != o.getClass()) {
+        if (!this.getClass().isInstance(o)) {
             return false;
         }
 
         ClientServerData that = (ClientServerData) o;
-
         return id.equals(that.id);
     }
 

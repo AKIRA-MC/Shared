@@ -1,6 +1,6 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
-import com.google.gson.annotations.Expose;
+import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

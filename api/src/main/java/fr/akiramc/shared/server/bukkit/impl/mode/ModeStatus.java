@@ -1,9 +1,6 @@
-package fr.akiramc.shared.server.bukkit.impl.uhc;
+package fr.akiramc.shared.server.bukkit.impl.mode;
 
-/**
- * The different states of a UHC game.
- */
-public enum UHCStatus {
+public enum ModeStatus {
     /**
      * The game is waiting for players to join.
      */

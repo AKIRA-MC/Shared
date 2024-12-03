@@ -1,4 +1,4 @@
-package fr.akiramc.shared.server.bukkit.impl.uhc;
+package fr.akiramc.shared.server.bukkit.impl.mode.uhc;
 
 import java.util.UUID;
 
