@@ -27,7 +27,7 @@ public abstract class ClientServerData implements ServerData {
         if (this == o) {
             return true;
         }
-        if (!this.getClass().isInstance(o)) {
+        if (o == null || this.getClass() != o.getClass()) {
             return false;
         }
 
