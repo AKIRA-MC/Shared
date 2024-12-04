@@ -98,6 +98,8 @@ public interface QueueHandler {
      */
     void addPlayerGameQueue(UUID player, MiniGameMode gameMode);
 
+    void addPlayerGameQueue(UUID player, String serverId);
+
     /**
      * Get the list of queues the player is in with the unique identifier of the player
      *

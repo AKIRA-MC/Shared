@@ -6,7 +6,7 @@ import fr.akiramc.shared.server.bukkit.queue.ServerQueue;
 /**
  * Represents a UHC server queue
  */
-public interface UHCServerQueue extends ServerQueue {
+public interface UHCServerQueue extends ModeServerQueue {
     /**
      * Get the UHC server data of the queue
      *

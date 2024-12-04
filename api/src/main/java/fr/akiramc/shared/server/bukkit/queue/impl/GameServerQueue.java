@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Represents a queue for mini-game servers
  */
-public interface GameServerQueue extends ServerQueue {
+public interface GameServerQueue extends ModeServerQueue {
     /**
      * Get the list of mini-game servers with a queue
      *

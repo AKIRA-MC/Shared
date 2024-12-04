@@ -109,6 +109,11 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
+    public void addPlayerGameQueue(UUID player, String serverId) {
+        api.getProtocolHandler().sendPacket(new AddPlayerGameQueuePacket(player, serverId));
+    }
+
+    @Override
     public List<ServerQueue> getQueues(UUID player) {
         List<ServerQueue> playerQueues = new ArrayList<>();
 

@@ -121,7 +121,8 @@ public class ClientAPI implements API.Implementation {
         protocolHandler.registerAdapter(AddPlayerGameQueuePacket.class, null);
         protocolHandler.registerAdapter(AddPlayerUHCQueuePacket.class, null);
         protocolHandler.registerAdapter(QueueUpdatePacket.class, null);
-        protocolHandler.registerAdapter(QueueCreatePacket.class, null);
+        protocolHandler.registerAdapter(CreateUHCQueuePacket.class, null);
+        protocolHandler.registerAdapter(CreateGameQueuePacket.class, null);
         protocolHandler.registerAdapter(RemovePlayerQueuePacket.class, null);
         protocolHandler.registerAdapter(DiscordMessagePacket.class, null);
         protocolHandler.registerAdapter(StaffBroadcastPacket.class, null);
