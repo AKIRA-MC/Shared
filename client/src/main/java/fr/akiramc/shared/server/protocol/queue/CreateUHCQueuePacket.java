@@ -7,5 +7,6 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class CreateUHCQueuePacket implements Packet {
+    private String modeId;
     private String serverId;
 }
