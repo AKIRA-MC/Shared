@@ -1,24 +1,25 @@
 package fr.akiramc.shared.server.bukkit.queue.impl;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.server.bukkit.impl.mode.ModeServerData;
 import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
 import fr.akiramc.shared.server.bukkit.queue.ClientServerQueue;
 import lombok.Getter;
 
 @Getter
-public class ClientUHCServerQueue extends ClientServerQueue implements UHCServerQueue {
+public class ClientHostServerQueue extends ClientServerQueue implements HostServerQueue {
     private final String modeId;
     private final String id;
 
-    public ClientUHCServerQueue(String modeId, String id) {
+    public ClientHostServerQueue(String modeId, String id) {
         super();
         this.modeId = modeId;
         this.id = id;
     }
 
     @Override
-    public UHCServerData getServerData() {
-        return (UHCServerData) API.getServerHandler().getServer(this.id);
+    public ModeServerData getServerData() {
+        return (ModeServerData) API.getServerHandler().getServer(this.id);
     }
 
     @Override
@@ -30,8 +31,7 @@ public class ClientUHCServerQueue extends ClientServerQueue implements UHCServer
             return false;
         }
 
-        ClientUHCServerQueue that = (ClientUHCServerQueue) o;
-
+        ClientHostServerQueue that = (ClientHostServerQueue) o;
         return id.equals(that.id);
     }
 

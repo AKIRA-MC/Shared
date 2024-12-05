@@ -17,14 +17,12 @@ import java.util.List;
 public class ClientGameServerQueue extends ClientServerQueue implements GameServerQueue {
     private final String modeId;
     private final String id;
-    private boolean shouldCreateServer;
     private boolean serverInCreation = false;
 
-    public ClientGameServerQueue(String modeId, String group, boolean shouldCreateServer) {
+    public ClientGameServerQueue(String modeId, String group) {
         super();
         this.modeId = modeId;
         this.id = group;
-        this.shouldCreateServer = shouldCreateServer;
     }
 
     @Override
@@ -34,9 +32,7 @@ public class ClientGameServerQueue extends ClientServerQueue implements GameServ
         for (ServerData server : API.getServerHandler().getServers(ServerType.BUKKIT)) {
             if (server instanceof GameServerData gameServer) {
 
-                if (shouldCreateServer && gameServer.getGameMode().getServiceName().equalsIgnoreCase(this.id)) {
-                    servers.add(gameServer);
-                } else if (!shouldCreateServer && gameServer.getServerId().equalsIgnoreCase(this.id)) {
+                if (gameServer.getGameMode().getServiceName().equalsIgnoreCase(this.id) && gameServer.getHostUniqueId() == null) {
                     servers.add(gameServer);
                 }
             }
@@ -47,7 +43,7 @@ public class ClientGameServerQueue extends ClientServerQueue implements GameServ
 
     @Override
     public boolean shouldCreateServer() {
-        if (this.getSize() < 2 || !shouldCreateServer) {
+        if (this.getSize() < 2) {
             return false;
         }
 

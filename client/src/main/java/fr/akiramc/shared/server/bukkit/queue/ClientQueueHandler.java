@@ -3,9 +3,9 @@ package fr.akiramc.shared.server.bukkit.queue;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mode.impl.MiniGameMode;
 import fr.akiramc.shared.server.bukkit.queue.impl.GameServerQueue;
-import fr.akiramc.shared.server.bukkit.queue.impl.UHCServerQueue;
+import fr.akiramc.shared.server.bukkit.queue.impl.HostServerQueue;
 import fr.akiramc.shared.server.protocol.queue.AddPlayerGameQueuePacket;
-import fr.akiramc.shared.server.protocol.queue.AddPlayerUHCQueuePacket;
+import fr.akiramc.shared.server.protocol.queue.AddPlayerHostQueuePacket;
 import lombok.Getter;
 
 import java.util.*;
@@ -49,16 +49,16 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public List<UHCServerQueue> getUHCQueues() {
-        List<UHCServerQueue> uhcQueues = new ArrayList<>();
+    public List<HostServerQueue> getHostQueues() {
+        List<HostServerQueue> hostQueues = new ArrayList<>();
 
         for (ServerQueue queue : getQueues()) {
-            if (queue instanceof UHCServerQueue) {
-                uhcQueues.add((UHCServerQueue) queue);
+            if (queue instanceof HostServerQueue) {
+                hostQueues.add((HostServerQueue) queue);
             }
         }
 
-        return uhcQueues;
+        return hostQueues;
     }
 
     @Override
@@ -67,8 +67,8 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public UHCServerQueue getUHCQueue(UUID player) {
-        for (UHCServerQueue queue : this.getUHCQueues()) {
+    public HostServerQueue getHostQueue(UUID player) {
+        for (HostServerQueue queue : this.getHostQueues()) {
             if (queue.isQueued(player)) {
                 return queue;
             }
@@ -89,8 +89,8 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public boolean isInUHCQueue(UUID playerId) {
-        return this.getUHCQueue(playerId) != null;
+    public boolean isInHostQueue(UUID playerId) {
+        return this.getHostQueue(playerId) != null;
     }
 
     @Override
@@ -99,8 +99,8 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public void addPlayerUHCQueue(UUID player, String serverId) {
-        api.getProtocolHandler().sendPacket(new AddPlayerUHCQueuePacket(player, serverId));
+    public void addPlayerHostQueue(UUID player, String serverId) {
+        api.getProtocolHandler().sendPacket(new AddPlayerHostQueuePacket(player, serverId));
     }
 
     @Override
@@ -109,16 +109,11 @@ public class ClientQueueHandler implements QueueHandler {
     }
 
     @Override
-    public void addPlayerGameQueue(UUID player, String serverId) {
-        api.getProtocolHandler().sendPacket(new AddPlayerGameQueuePacket(player, serverId));
-    }
-
-    @Override
     public List<ServerQueue> getQueues(UUID player) {
         List<ServerQueue> playerQueues = new ArrayList<>();
 
-        if (this.isInUHCQueue(player)) {
-            playerQueues.add(this.getUHCQueue(player));
+        if (this.isInHostQueue(player)) {
+            playerQueues.add(this.getHostQueue(player));
         }
 
         if (this.isInGameQueue(player)) {

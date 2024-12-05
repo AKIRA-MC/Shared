@@ -6,7 +6,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class CreateGameQueuePacket implements Packet {
+public class CreateQueuePacket implements Packet {
     private String modeId;
     private String serverId;
 }

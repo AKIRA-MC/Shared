@@ -10,7 +10,7 @@ import java.util.UUID;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class AddPlayerUHCQueuePacket implements Packet {
+public class AddPlayerHostQueuePacket implements Packet {
     private UUID uniqueId;
     private String serverId;
 }
