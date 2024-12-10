@@ -33,6 +33,7 @@ public class ClientPunishment implements Punishment, DataSerializable {
     private long creationTime = System.currentTimeMillis();
     private List<ClientPunishmentModification> modifications = new ArrayList<>();
     private long duration;
+    private boolean valid = true;
 
     public ClientPunishment(UUID player, UUID executor, PunishmentType type, String reason, long duration) {
         this.player = player;
@@ -57,8 +58,13 @@ public class ClientPunishment implements Punishment, DataSerializable {
     }
 
     @Override
+    public boolean isInvalid() {
+        return !valid;
+    }
+
+    @Override
     public boolean isValid() {
-        return duration == -1L || System.currentTimeMillis() < getExpirationDate();
+        return valid && duration == -1L || System.currentTimeMillis() < getExpirationDate();
     }
 
     @Override
@@ -121,6 +127,8 @@ public class ClientPunishment implements Punishment, DataSerializable {
         for (ClientPunishmentModification modification : modifications) {
             modification.writeData(output);
         }
+
+        output.writeBoolean(valid);
     }
 
     @Override
@@ -140,6 +148,8 @@ public class ClientPunishment implements Punishment, DataSerializable {
             modification.readData(input);
             modifications.add(modification);
         }
+
+        valid = input.readBoolean();
     }
 
     @Override

@@ -70,6 +70,10 @@ public interface Punishment {
      */
     long getExpirationDate();
 
+    void setValid(boolean valid);
+
+    boolean isInvalid();
+
     /**
      * Returns if the punishment is valid.
      *
