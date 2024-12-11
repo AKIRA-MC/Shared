@@ -9,6 +9,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
+import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
@@ -65,6 +66,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileStaff staff = new ClientProfileStaff();
     private ClientProfileDisguise disguise = new ClientProfileDisguise();
     private ClientProfileRawData rawData = new ClientProfileRawData();
+    private ClientProfileAchievement achievement = new ClientProfileAchievement();
 
     private long lastSeen = -1L;
     private long firstSeen = -1L;
@@ -175,6 +177,7 @@ public class ClientProfile implements Profile, DataSerializable {
         staff.writeData(output);
         disguise.writeData(output);
         rawData.writeData(output);
+        achievement.writeData(output);
 
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
@@ -227,6 +230,7 @@ public class ClientProfile implements Profile, DataSerializable {
         staff.readData(input);
         disguise.readData(input);
         rawData.readData(input);
+        achievement.readData(input);
 
         lastSeen = input.readLong();
         firstSeen = input.readLong();

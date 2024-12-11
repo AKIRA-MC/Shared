@@ -2,6 +2,7 @@ package fr.akiramc.shared.profile;
 
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
+import fr.akiramc.shared.profile.modules.achievement.ProfileAchievement;
 import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
@@ -174,6 +175,8 @@ public interface Profile {
      * @return The raw data of the player
      */
     ProfileRawData getRawData();
+
+    ProfileAchievement getAchievement();
 
     /**
      * The last time the player was seen
