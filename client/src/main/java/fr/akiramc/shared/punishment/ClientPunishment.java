@@ -64,7 +64,7 @@ public class ClientPunishment implements Punishment, DataSerializable {
 
     @Override
     public boolean isValid() {
-        return valid && duration == -1L || System.currentTimeMillis() < getExpirationDate();
+        return valid && (duration == -1L || System.currentTimeMillis() < getExpirationDate());
     }
 
     @Override
