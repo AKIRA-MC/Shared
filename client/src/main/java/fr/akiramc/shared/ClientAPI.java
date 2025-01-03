@@ -2,7 +2,6 @@ package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
-import fr.akiramc.shared.connection.ClientConnectionHandler;
 import fr.akiramc.shared.errata.ErrataHandler;
 import fr.akiramc.shared.guild.ClientGuildHandler;
 import fr.akiramc.shared.guild.protocol.delete.GuildDeleteListener;
@@ -10,9 +9,9 @@ import fr.akiramc.shared.guild.protocol.delete.GuildDeletePacket;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdateListener;
 import fr.akiramc.shared.guild.protocol.update.GuildUpdatePacket;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.match.ClientMatchHandler;
 import fr.akiramc.shared.i18n.ClientTranslationHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
+import fr.akiramc.shared.match.ClientMatchHandler;
 import fr.akiramc.shared.mode.ClientModeHandler;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.ClientProfileHandler;
@@ -63,7 +62,6 @@ public class ClientAPI implements API.Implementation {
     private final ClientServerHandler serverHandler;
     private final ClientGuildHandler guildHandler;
     private final ClientMatchHandler matchHandler;
-    private final ClientConnectionHandler connectionHandler;
     private final ClientPunishmentHandler punishmentHandler;
     private final ClientStatisticsHandler statisticsHandler;
     private final ClientQueueHandler queueHandler;
@@ -91,7 +89,6 @@ public class ClientAPI implements API.Implementation {
         this.serverHandler = new ClientServerHandler(ip, port, this);
         this.guildHandler = new ClientGuildHandler(this);
         this.matchHandler = new ClientMatchHandler(this);
-        this.connectionHandler = new ClientConnectionHandler(this);
         this.punishmentHandler = new ClientPunishmentHandler(this);
         this.statisticsHandler = new ClientStatisticsHandler(this);
         this.queueHandler = new ClientQueueHandler(this);

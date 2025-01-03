@@ -69,6 +69,10 @@ public class ClientTwoFactorHandler implements TwoFactorHandler {
 
     @Override
     public boolean isAuthenticated(UUID playerId, String address) {
+        if (ClientAPI.DEV) {
+            return true;
+        }
+
         Profile profile = clientAPI.getProfileHandler().getProfile(playerId);
         if (profile == null) {
             return false;

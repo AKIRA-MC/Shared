@@ -32,7 +32,6 @@ public class MongoHandler {
     private final MatchCollection matchCollection;
     private final PunishmentsCollection punishmentsCollection;
     private final StatisticCollection statisticCollection;
-    private final IpInfoCollection ipInfoCollection;
     private final ErrataProfileCollection errataProfileCollection;
     private final ModeCollection modeCollection;
 
@@ -58,7 +57,6 @@ public class MongoHandler {
         this.rankCollection = new RankCollection(this);
         this.guildCollection = new GuildCollection(this);
         this.matchCollection = new MatchCollection(this);
-        this.ipInfoCollection = new IpInfoCollection(this);
         this.punishmentsCollection = new PunishmentsCollection(this);
         this.statisticCollection = new StatisticCollection(this);
         this.errataProfileCollection = new ErrataProfileCollection(this);

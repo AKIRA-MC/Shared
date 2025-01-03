@@ -4,6 +4,8 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.statistics.ClientStatisticData;
+import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.list.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -28,6 +30,7 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     private final Map<Integer, ClientJJKStatisticData> roleJJKSeasonData = new HashMap<>();
     private final Map<Integer, ClientWanoStatisticData> roleWanoSeasonData = new HashMap<>();
     private final Map<Integer, ClientAllStarsStatisticData> roleAllStarsSeasonData = new HashMap<>();
+    private final Map<Integer, ClientUHCStatisticData> classicSeasonData = new HashMap<>();
 
     public ClientStatisticModel(UUID playerId) {
         this.playerId = playerId;
@@ -54,16 +57,17 @@ public class ClientStatisticModel implements StatisticModel, DataSerializable {
     }
 
     @Override
-    public WanoStatisticData getRoleWanoData(int season) {
+    public UHCStatisticData getClassicData(int season) {
         if (season == 0) {
             return null;
         }
 
-        ClientWanoStatisticData data = roleWanoSeasonData.get(season);
+        ClientUHCStatisticData data = classicSeasonData.get(season);
         if (data == null) {
-            data = new ClientWanoStatisticData();
-            roleWanoSeasonData.put(season, data);
+            data = new ClientUHCStatisticData();
+            classicSeasonData.put(season, data);
         }
+
         return data;
     }
 

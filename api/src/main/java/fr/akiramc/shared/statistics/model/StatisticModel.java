@@ -1,7 +1,9 @@
 package fr.akiramc.shared.statistics.model;
 
+import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.defaults.list.AllStarsStatisticData;
 import fr.akiramc.shared.statistics.defaults.list.JJKStatisticData;
+import fr.akiramc.shared.statistics.defaults.list.UHCStatisticData;
 import fr.akiramc.shared.statistics.defaults.list.WanoStatisticData;
 
 import java.util.UUID;
@@ -33,7 +35,7 @@ public interface StatisticModel {
      * @param season The season to get the data from
      * @return The Wano data of the player
      */
-    WanoStatisticData getRoleWanoData(int season);
+    UHCStatisticData getClassicData(int season);
 
     /**
      * Returns the statistic data for the All Stars game

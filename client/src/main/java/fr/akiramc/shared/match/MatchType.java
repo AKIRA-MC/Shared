@@ -1,16 +1,15 @@
 package fr.akiramc.shared.match;
 
-import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.impl.ClientMatchAS;
+import fr.akiramc.shared.match.impl.ClientMatchClassic;
 import fr.akiramc.shared.match.impl.ClientMatchJJK;
-import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
-import fr.akiramc.shared.match.win.MatchWinData;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
 @Getter
 @RequiredArgsConstructor
 public enum MatchType {
+    CLASSIC(ClientMatchClassic.class),
     JJK(ClientMatchJJK.class),
     ALL_STARS(ClientMatchAS.class);
 
