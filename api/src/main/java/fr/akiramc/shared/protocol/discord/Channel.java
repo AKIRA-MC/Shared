@@ -18,6 +18,11 @@ public enum Channel {
     LOGS_COMMANDS(1304605526629285919L),
 
     /**
+     * The logs permissions abuse channel
+     */
+    PERMISSIONS_ABUSE(1319823918013485237L),
+
+    /**
      * The logs servers channel
      */
     LOGS_SERVERS(1305698014341627945L);
