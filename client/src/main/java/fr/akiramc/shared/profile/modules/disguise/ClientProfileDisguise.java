@@ -28,8 +28,8 @@ public class ClientProfileDisguise implements ProfileDisguise, DataSerializable 
         ObjectDataHelper.writeString(output, name);
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
-        ObjectDataHelper.writeString(output, textureValue);
-        ObjectDataHelper.writeString(output, textureSignature);
+        ObjectDataHelper.writeString(output, textureValue == null ? "" : textureValue);
+        ObjectDataHelper.writeString(output, textureSignature == null ? "" : textureSignature);
     }
 
     @Override

@@ -128,6 +128,10 @@ public class ClientProfile implements Profile, DataSerializable {
             return;
         }
 
+        if (ClientAPI.DEV) {
+            return;
+        }
+
         List<ClientProfile> profiles = clientAPI.getMongoHandler().getProfileCollection()
                 .find(ClientProfile.class, Filters.eq("currentIp", this.currentIp))
                 .collectList().block();
