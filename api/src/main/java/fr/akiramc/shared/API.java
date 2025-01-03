@@ -1,7 +1,6 @@
 package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
-import fr.akiramc.shared.connection.ConnectionHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.match.MatchHandler;
@@ -131,18 +130,6 @@ public class API {
      */
     public static MatchHandler getMatchHandler() {
         return implementation.getMatchHandler();
-    }
-
-    /**
-     * Gets the connection handler used by the API
-     * The connection handler is used to manage player connections and IP addresses
-     * <p>
-     * The main purpose of the connection handler is to check if a player is using a VPN
-     *
-     * @return The connection handler
-     */
-    public static ConnectionHandler getConnectionHandler() {
-        return implementation.getConnectionHandler();
     }
 
     /**
@@ -279,12 +266,6 @@ public class API {
          * @see API#getMatchHandler()
          */
         MatchHandler getMatchHandler();
-
-        /**
-         * @return The connection handler used by the API
-         * @see API#getConnectionHandler()
-         */
-        ConnectionHandler getConnectionHandler();
 
         /**
          * @return The punishment handler used by the API
