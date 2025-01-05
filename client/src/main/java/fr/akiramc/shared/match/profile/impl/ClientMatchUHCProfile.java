@@ -8,6 +8,7 @@ import fr.akiramc.shared.match.data.ClientMatchKillData;
 import fr.akiramc.shared.match.data.MatchKillData;
 import fr.akiramc.shared.match.profile.ClientMatchProfile;
 import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
+import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,7 +26,8 @@ import java.util.UUID;
 @AllArgsConstructor
 public class ClientMatchUHCProfile extends ClientMatchProfile implements MatchUHCProfile, DataSerializable {
     private final List<ClientMatchKillData> killsData = new ArrayList<>();
-    private UUID uniqueId;
+
+    private String teamName = null;
 
     private int goldenAppleEaten = 0;
     private int arrowShot = 0;
@@ -42,13 +44,15 @@ public class ClientMatchUHCProfile extends ClientMatchProfile implements MatchUH
     private ClientMatchDeathData deathData = new ClientMatchDeathData();
 
     public ClientMatchUHCProfile(UUID uniqueId) {
-        this.uniqueId = uniqueId;
+        super(uniqueId);
     }
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
+
+        ObjectDataHelper.writeString(output, teamName == null ? "$undefined" : teamName);
 
         output.writeInt(goldenAppleEaten);
         output.writeInt(arrowShot);
@@ -74,6 +78,9 @@ public class ClientMatchUHCProfile extends ClientMatchProfile implements MatchUH
     public void readData(ObjectDataInput input) throws IOException {
         uniqueId = new UUID(input.readLong(), input.readLong());
 
+        String teamName = ObjectDataHelper.readString(input);
+        this.teamName = teamName.equals("$undefined") ? null : teamName;
+
         goldenAppleEaten = input.readInt();
         arrowShot = input.readInt();
         arrowHit = input.readInt();
@@ -94,6 +101,11 @@ public class ClientMatchUHCProfile extends ClientMatchProfile implements MatchUH
 
         deathData = new ClientMatchDeathData();
         deathData.readData(input);
+    }
+
+    @Override
+    public boolean hasTeam() {
+        return teamName != null;
     }
 
     @Override

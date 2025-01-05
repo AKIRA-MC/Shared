@@ -12,7 +12,6 @@ import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.impl.ClientMatchAS;
 import fr.akiramc.shared.match.impl.ClientMatchClassic;
 import fr.akiramc.shared.match.impl.ClientMatchJJK;
-import fr.akiramc.shared.match.impl.ClientMatchUHC;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;

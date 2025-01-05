@@ -11,6 +11,12 @@ import java.util.UUID;
  * This interface is used to represent the profile of a player in the UHC match system.
  */
 public interface MatchUHCProfile extends MatchProfile {
+    String getTeamName();
+
+    void setTeamName(String teamName);
+
+    boolean hasTeam();
+
     /**
      * Returns the number of the golden apple eaten
      *

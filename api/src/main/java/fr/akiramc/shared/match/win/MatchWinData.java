@@ -31,4 +31,10 @@ public interface MatchWinData {
      * @param winners The winners of the game to add
      */
     void addAllWinners(Set<UUID> winners);
+
+    String getTeamName();
+
+    void setTeamName(String teamName);
+
+    boolean hasTeam();
 }

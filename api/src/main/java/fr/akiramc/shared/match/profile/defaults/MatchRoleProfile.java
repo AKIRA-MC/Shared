@@ -18,17 +18,5 @@ public interface MatchRoleProfile {
      */
     void setRoleName(String roleName);
 
-    /**
-     * Returns the camp name of the player
-     *
-     * @return The camp name of the player
-     */
-    String getCampName();
-
-    /**
-     * Sets the camp name of the player
-     *
-     * @param campName The camp name of the player
-     */
-    void setCampName(String campName);
+    boolean hasRole();
 }

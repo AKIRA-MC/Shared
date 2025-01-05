@@ -14,7 +14,6 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ClientMatchKillData implements MatchKillData, DataSerializable {
-
     private UUID uniqueId;
     private long time;
 

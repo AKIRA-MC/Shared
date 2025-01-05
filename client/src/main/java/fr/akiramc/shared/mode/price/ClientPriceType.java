@@ -13,7 +13,7 @@ import java.util.function.BiFunction;
 @Getter
 @RequiredArgsConstructor
 public enum ClientPriceType implements PriceType {
-    NONE("Aucune", null, null),
+    NONE("Aucun", null, null),
     COINS("Coins", (profile, mode) -> {
         if (mode.isUnlimitedHost(profile.getUniqueId()) || profile.getRanks().hasPermission(RankWeight.ADMIN) || !mode.getPrice().isEnable()) {
             return null;

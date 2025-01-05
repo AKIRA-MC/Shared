@@ -17,8 +17,7 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 public class ClientMatchASProfile extends ClientMatchUHCProfile implements MatchASProfile, MatchRoleProfile, DataSerializable {
-    private String roleName = "Aucun";
-    private String campName = "Aucun";
+    private String roleName = null;
 
     public ClientMatchASProfile(UUID uniqueId) {
         super(uniqueId);
@@ -28,15 +27,21 @@ public class ClientMatchASProfile extends ClientMatchUHCProfile implements Match
     public void writeData(ObjectDataOutput output) throws IOException {
         super.writeData(output);
 
-        ObjectDataHelper.writeString(output, roleName);
-        ObjectDataHelper.writeString(output, campName);
+        output.writeBoolean(roleName != null);
+        if (roleName != null) {
+            ObjectDataHelper.writeString(output, roleName);
+        }
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         super.readData(input);
 
-        roleName = ObjectDataHelper.readString(input);
-        campName = ObjectDataHelper.readString(input);
+        roleName = input.readBoolean() ? ObjectDataHelper.readString(input) : null;
+    }
+
+    @Override
+    public boolean hasRole() {
+        return roleName != null;
     }
 }

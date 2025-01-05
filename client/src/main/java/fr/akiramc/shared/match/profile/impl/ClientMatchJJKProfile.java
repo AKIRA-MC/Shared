@@ -22,8 +22,7 @@ public class ClientMatchJJKProfile extends ClientMatchUHCProfile implements Matc
     private int extensionsGiven = 0;
     private int corpsesReported = 0;
 
-    private String roleName = "Aucun";
-    private String campName = "Aucun";
+    private String roleName = null;
 
     public ClientMatchJJKProfile(UUID uniqueId) {
         super(uniqueId);
@@ -38,8 +37,7 @@ public class ClientMatchJJKProfile extends ClientMatchUHCProfile implements Matc
         output.writeInt(extensionsGiven);
         output.writeInt(corpsesReported);
 
-        ObjectDataHelper.writeString(output, roleName);
-        ObjectDataHelper.writeString(output, campName);
+        ObjectDataHelper.writeString(output, roleName == null ? "$undefined" : roleName);
     }
 
     @Override
@@ -51,7 +49,12 @@ public class ClientMatchJJKProfile extends ClientMatchUHCProfile implements Matc
         extensionsGiven = input.readInt();
         corpsesReported = input.readInt();
 
-        roleName = ObjectDataHelper.readString(input);
-        campName = ObjectDataHelper.readString(input);
+        String roleName = ObjectDataHelper.readString(input);
+        this.roleName = roleName.equals("$undefined") ? null : roleName;
+    }
+
+    @Override
+    public boolean hasRole() {
+        return roleName != null;
     }
 }
