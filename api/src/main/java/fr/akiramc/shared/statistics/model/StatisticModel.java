@@ -37,6 +37,8 @@ public interface StatisticModel {
      */
     UHCStatisticData getClassicData(int season);
 
+    UHCStatisticData getSwitchData(int season);
+
     /**
      * Returns the statistic data for the All Stars game
      *

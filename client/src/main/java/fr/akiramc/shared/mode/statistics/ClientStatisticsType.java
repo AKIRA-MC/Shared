@@ -1,10 +1,7 @@
 package fr.akiramc.shared.mode.statistics;
 
 import fr.akiramc.shared.match.Match;
-import fr.akiramc.shared.match.defaults.MatchAS;
-import fr.akiramc.shared.match.defaults.MatchClassic;
-import fr.akiramc.shared.match.defaults.MatchJJK;
-import fr.akiramc.shared.match.defaults.MatchUHC;
+import fr.akiramc.shared.match.defaults.*;
 import fr.akiramc.shared.statistics.StatisticData;
 import fr.akiramc.shared.statistics.model.StatisticModel;
 import lombok.Getter;
@@ -19,6 +16,7 @@ public enum ClientStatisticsType implements StatisticsType {
     ALL_STARS("AllStars", statisticModel -> statisticModel.getRoleAllStarsData(StatisticModel.SEASON_CURRENT), MatchAS.class),
     JJK("JJK", statisticModel -> statisticModel.getRoleJJKData(StatisticModel.SEASON_CURRENT), MatchJJK.class),
     UHC("Classic", statisticModel -> statisticModel.getClassicData(StatisticModel.SEASON_CURRENT), MatchClassic.class);
+    SWITCH("Switch", statisticModel -> statisticModel.getSwitchData(StatisticModel.SEASON_CURRENT), MatchSwitch.class);
 
     private final String name;
     private final Function<StatisticModel, StatisticData> function;

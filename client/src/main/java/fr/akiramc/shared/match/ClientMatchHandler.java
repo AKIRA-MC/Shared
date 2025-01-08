@@ -9,9 +9,7 @@ import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.match.defaults.MatchAS;
 import fr.akiramc.shared.match.defaults.MatchJJK;
 import fr.akiramc.shared.match.defaults.MatchUHC;
-import fr.akiramc.shared.match.impl.ClientMatchAS;
-import fr.akiramc.shared.match.impl.ClientMatchClassic;
-import fr.akiramc.shared.match.impl.ClientMatchJJK;
+import fr.akiramc.shared.match.impl.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -162,6 +160,11 @@ public class ClientMatchHandler implements MatchHandler {
     @Override
     public MatchData<MatchUHC> createClassicMatch() {
         return new ClientMatchData(UUID.randomUUID(), MatchType.CLASSIC, new ClientMatchClassic(), System.currentTimeMillis());
+    }
+
+    @Override
+    public MatchData<MatchUHC> createSwitchMatch() {
+        return new ClientMatchData(UUID.randomUUID(), MatchType.SWITCH, new ClientMatchSwitch(), System.currentTimeMillis());
     }
 
     @Override

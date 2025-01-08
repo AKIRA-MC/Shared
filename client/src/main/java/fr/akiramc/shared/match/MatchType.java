@@ -1,8 +1,6 @@
 package fr.akiramc.shared.match;
 
-import fr.akiramc.shared.match.impl.ClientMatchAS;
-import fr.akiramc.shared.match.impl.ClientMatchClassic;
-import fr.akiramc.shared.match.impl.ClientMatchJJK;
+import fr.akiramc.shared.match.impl.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -10,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum MatchType {
     CLASSIC(ClientMatchClassic.class),
+    SWITCH(ClientMatchSwitch.class),
     JJK(ClientMatchJJK.class),
     ALL_STARS(ClientMatchAS.class);
 
