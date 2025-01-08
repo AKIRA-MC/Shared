@@ -29,13 +29,9 @@ public interface StatisticModel {
      */
     JJKStatisticData getRoleJJKData(int season);
 
-    /**
-     * Returns the statistic data for the Wano game
-     *
-     * @param season The season to get the data from
-     * @return The Wano data of the player
-     */
     UHCStatisticData getClassicData(int season);
+
+    UHCStatisticData getTaupeGunData(int season);
 
     UHCStatisticData getSwitchData(int season);
 
@@ -46,4 +42,5 @@ public interface StatisticModel {
      * @return The All Stars data of the player
      */
     AllStarsStatisticData getRoleAllStarsData(int season);
+
 }

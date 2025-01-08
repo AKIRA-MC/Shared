@@ -90,6 +90,8 @@ public interface MatchHandler {
 
     MatchData<MatchUHC> createClassicMatch();
 
+    MatchData<MatchUHC> createTaupeGunMatch();
+
     MatchData<MatchUHC> createSwitchMatch();
 
     <T extends Match> MatchData<T> createMatch(Class<T> type);

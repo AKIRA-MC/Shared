@@ -15,7 +15,8 @@ public enum ClientStatisticsType implements StatisticsType {
     NONE("Aucun", null, null),
     ALL_STARS("AllStars", statisticModel -> statisticModel.getRoleAllStarsData(StatisticModel.SEASON_CURRENT), MatchAS.class),
     JJK("JJK", statisticModel -> statisticModel.getRoleJJKData(StatisticModel.SEASON_CURRENT), MatchJJK.class),
-    UHC("Classic", statisticModel -> statisticModel.getClassicData(StatisticModel.SEASON_CURRENT), MatchClassic.class);
+    UHC("Classic", statisticModel -> statisticModel.getClassicData(StatisticModel.SEASON_CURRENT), MatchClassic.class),
+    TAUPE_GUN("TaupeGun", statisticModel -> statisticModel.getTaupeGunData(StatisticModel.SEASON_CURRENT), MatchTaupeGun.class),
     SWITCH("Switch", statisticModel -> statisticModel.getSwitchData(StatisticModel.SEASON_CURRENT), MatchSwitch.class);
 
     private final String name;

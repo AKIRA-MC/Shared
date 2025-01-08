@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum MatchType {
     CLASSIC(ClientMatchClassic.class),
+    TAUPE_GUN(ClientMatchTaupeGun.class),
     SWITCH(ClientMatchSwitch.class),
     JJK(ClientMatchJJK.class),
     ALL_STARS(ClientMatchAS.class);

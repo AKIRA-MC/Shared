@@ -163,6 +163,11 @@ public class ClientMatchHandler implements MatchHandler {
     }
 
     @Override
+    public MatchData<MatchUHC> createTaupeGunMatch() {
+        return new ClientMatchData(UUID.randomUUID(), MatchType.TAUPE_GUN, new ClientMatchTaupeGun(), System.currentTimeMillis());
+    }
+
+    @Override
     public MatchData<MatchUHC> createSwitchMatch() {
         return new ClientMatchData(UUID.randomUUID(), MatchType.SWITCH, new ClientMatchSwitch(), System.currentTimeMillis());
     }

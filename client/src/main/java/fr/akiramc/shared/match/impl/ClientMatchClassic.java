@@ -2,7 +2,6 @@ package fr.akiramc.shared.match.impl;
 
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.match.defaults.MatchClassic;
-import fr.akiramc.shared.match.defaults.MatchUHC;
 import fr.akiramc.shared.match.profile.impl.ClientMatchUHCProfile;
 import fr.akiramc.shared.match.win.ClientMatchWinData;
 
