@@ -55,7 +55,7 @@ public class ClientGameServerQueue extends ClientServerQueue implements GameServ
                 continue;
             }
 
-            if (server.getOnlinePlayers() >= server.getMaxPlayers()) {
+            if (server.getOnlinePlayers() >= server.getMaxPlayers() || server.isPrivateServer()) {
                 continue;
             }
 
