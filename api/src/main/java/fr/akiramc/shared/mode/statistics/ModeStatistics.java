@@ -15,6 +15,9 @@ public interface ModeStatistics {
     void setStatistic(String statistic);
 
     @Nullable
+    StatisticData getStatistic(StatisticModel statisticModel, int season);
+
+    @Nullable
     StatisticData getStatistic(StatisticModel statisticModel);
 
     @Nullable

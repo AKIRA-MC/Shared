@@ -29,6 +29,12 @@ public class ClientModeStatistics implements ModeStatistics {
 
     @Nullable
     @Override
+    public StatisticData getStatistic(StatisticModel statisticModel, int season) {
+        return getStatistic().getStatistic(statisticModel, season);
+    }
+
+    @Nullable
+    @Override
     public StatisticData getStatistic(StatisticModel statisticModel) {
         return getStatistic().getStatistic(statisticModel);
     }

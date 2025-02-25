@@ -11,5 +11,8 @@ public interface StatisticsType {
     @Nullable
     StatisticData getStatistic(StatisticModel statisticModel);
 
+    @Nullable
+    StatisticData getStatistic(StatisticModel statisticModel, int season);
+
     Class<? extends Match> getMatchClass();
 }
