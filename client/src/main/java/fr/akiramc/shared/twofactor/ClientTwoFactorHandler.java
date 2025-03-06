@@ -73,6 +73,10 @@ public class ClientTwoFactorHandler implements TwoFactorHandler {
             return true;
         }
 
+        if (ClientAPI.BETA) {
+            return true;
+        }
+
         Profile profile = clientAPI.getProfileHandler().getProfile(playerId);
         if (profile == null) {
             return false;

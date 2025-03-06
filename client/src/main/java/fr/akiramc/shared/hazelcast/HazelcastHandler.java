@@ -75,6 +75,10 @@ public class HazelcastHandler {
             var1 += "_dev";
         }
 
+        if (ClientAPI.BETA) {
+            var1 += "_beta";
+        }
+
         return hzcInstance.getMap(var1);
     }
 

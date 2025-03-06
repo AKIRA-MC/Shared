@@ -76,7 +76,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private int asHosts = 0;
 
     private UUID guildId = null;
-    private String discordId = ClientAPI.DEV ? "000000000000000000" : null;
+    private String discordId = ClientAPI.DEV || ClientAPI.BETA ? "000000000000000000" : null;
 
     private long createdHostTime = -1;
 

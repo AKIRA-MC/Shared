@@ -50,6 +50,7 @@ public class ClientAPI implements API.Implementation {
     private static ClientAPI instance;
 
     public static final boolean DEV;
+    public static final boolean BETA;
 
     private final Logger logger;
 
@@ -136,6 +137,19 @@ public class ClientAPI implements API.Implementation {
                 DEV = Boolean.parseBoolean(devMode);
             } catch (Exception e) {
                 throw new RuntimeException("Invalid dev mode value: " + devMode);
+            }
+        }
+
+        String betaMode = System.getProperty("fr.akiramc.shared.beta");
+        if (betaMode == null) {
+            System.out.println("Beta mode not specified, defaulting to false");
+            BETA = false;
+        } else {
+            try {
+                System.out.println("Beta mode specified, setting to " + betaMode);
+                BETA = Boolean.parseBoolean(betaMode);
+            } catch (Exception e) {
+                throw new RuntimeException("Invalid beta mode value: " + betaMode);
             }
         }
     }
