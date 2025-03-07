@@ -39,6 +39,7 @@ import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
 import fr.akiramc.shared.server.protocol.update.*;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
 import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
+import fr.akiramc.shared.util.IPUtil;
 import fr.akiramc.shared.util.concurrent.CombinedExecutor;
 import lombok.Getter;
 
@@ -85,7 +86,7 @@ public class ClientAPI implements API.Implementation {
         this.hazelcastHandler = new HazelcastHandler(this);
 
         this.profileHandler = new ClientProfileHandler(this);
-        this.protocolHandler = new ClientProtocolHandler(this);
+        this.protocolHandler = new ClientProtocolHandler(ip, this);
         this.rankHandler = new ClientRankHandler(this);
         this.serverHandler = new ClientServerHandler(ip, port, this);
         this.guildHandler = new ClientGuildHandler(this);
@@ -99,6 +100,10 @@ public class ClientAPI implements API.Implementation {
         this.modeHandler = new ClientModeHandler(this);
 
         this.registerPackets();
+    }
+
+    public ClientAPI(int port, Logger logger) {
+        this(IPUtil.getPublicIpAddress(), port, logger);
     }
 
     private void registerPackets() {
