@@ -41,7 +41,6 @@ public class ServerUpdaterThread {
 
         if (serverHandler.getServerUpdater() != null) {
             ServerData serverData = serverHandler.getServerUpdater().updateServer();
-            System.out.println("ServerUpdaterThread.run: serverData = " + serverData.toString());
             serverHandler.updateServer(serverData);
 
             if (first) {
