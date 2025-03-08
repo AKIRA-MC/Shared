@@ -18,5 +18,23 @@ public abstract class ClientBukkitServerData extends ClientServerData implements
 
         this.bukkitServerType = bukkitServerType;
     }
+
+    @Override
+    public String toString() {
+        return "ClientBukkitServerData{" +
+                "bukkitServerType=" + bukkitServerType +
+                ", id='" + id + '\'' +
+                ", creator=" + creator +
+                ", name='" + name + '\'' +
+                ", serverId='" + serverId + '\'' +
+                ", serverType=" + serverType +
+                ", ip='" + ip + '\'' +
+                ", port=" + port +
+                ", onlinePlayers=" + onlinePlayers +
+                ", maxPlayers=" + maxPlayers +
+                ", lastUpdate=" + lastUpdate +
+                ", firstUpdate=" + firstUpdate +
+                '}';
+    }
 }
 

@@ -39,7 +39,7 @@ public class HazelcastHandler {
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
-    public HazelcastHandler(ClientAPI clientAPI) {
+    public HazelcastHandler(String ip, ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         ClientConfig config = new ClientConfig();
@@ -51,6 +51,7 @@ public class HazelcastHandler {
         // Client network config
         ClientNetworkConfig networkConfig = config.getNetworkConfig();
         networkConfig.getAutoDetectionConfig().setEnabled(false);
+        networkConfig.addAddress(ip);
 
         // Client connection strategy config
         ClientConnectionStrategyConfig connectionStrategyConfig = config.getConnectionStrategyConfig();

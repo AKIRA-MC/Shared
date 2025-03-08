@@ -83,7 +83,7 @@ public class ClientAPI implements API.Implementation {
 
         this.translationHandler = new ClientTranslationHandler(this);
         this.mongoHandler = new MongoHandler(this);
-        this.hazelcastHandler = new HazelcastHandler(this);
+        this.hazelcastHandler = new HazelcastHandler(ip, this);
 
         this.profileHandler = new ClientProfileHandler(this);
         this.protocolHandler = new ClientProtocolHandler(ip, this);

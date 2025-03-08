@@ -8,6 +8,7 @@ import eu.cloudnetservice.driver.provider.ServiceTaskProvider;
 import eu.cloudnetservice.driver.provider.SpecificCloudServiceProvider;
 import eu.cloudnetservice.driver.service.ServiceConfiguration;
 import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
+import eu.cloudnetservice.driver.service.ServiceLifeCycle;
 import eu.cloudnetservice.driver.service.ServiceTask;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mode.impl.MiniGameMode;
@@ -299,7 +300,10 @@ public class ClientServerHandler implements ServerHandler {
             throw new UnsupportedOperationException("CloudNet module not found, cannot get server id.");
         }
 
-        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
+        for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).services()) {
+            if (!runningService.lifeCycle().equals(ServiceLifeCycle.RUNNING)) {
+                continue;
+            }
             if (runningService.address().port() == port) {
                 return runningService.name();
             }
