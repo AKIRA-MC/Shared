@@ -19,7 +19,7 @@ public class ClientTranslationHandler implements TranslationHandler {
             .setPrettyPrinting()
             .registerTypeAdapterFactory(new PostProcessAdapterFactory())
             .create();
-    public static final String TRANSLATION_URL = "http://145.239.68.88:8085/v2/projects";
+    public static final String TRANSLATION_URL = "http://" + System.getenv("TOLGEE_IP") + ":8085/v2/projects";
     public static final String MISSING_TRANSLATION = "{Missing translation for key '%s'}";
     public static final TranslationLang DEFAULT_LANGUAGE = TranslationLang.FR;
 

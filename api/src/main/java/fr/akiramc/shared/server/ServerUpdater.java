@@ -26,7 +26,7 @@ public interface ServerUpdater {
      * @param port The port of the server
      * @return The server id
      */
-    default String getServerId(int port) {
-        return API.getServerHandler().getServerId(port);
+    default String getServerId(String ip, int port) {
+        return API.getServerHandler().getServerId(ip, port);
     }
 }

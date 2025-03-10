@@ -75,8 +75,14 @@ public class ClientAPI implements API.Implementation {
     private final TranslationHandler translationHandler;
     private final ClientModeHandler modeHandler;
 
+    private final String ip;
+    private final int port;
+
     public ClientAPI(String ip, int port, Logger logger) {
         instance = this;
+
+        this.ip = ip;
+        this.port = port;
 
         this.logger = logger;
         this.executorService = MoreExecutors.listeningDecorator(new CombinedExecutor(this, "Shared-Client"));

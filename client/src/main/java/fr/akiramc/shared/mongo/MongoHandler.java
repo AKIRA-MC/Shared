@@ -39,13 +39,13 @@ public class MongoHandler {
         this.clientAPI = clientAPI;
 
         try {
-            var uri = "mongodb://" + System.getenv("AKIRA_KEY") + "@" + System.getenv("MONGO_IPS");
+            String mongoIps = System.getenv("MONGO_IPS");
+            String akiraKey = System.getenv("AKIRA_KEY");
 
             client = MongoClients.create(MongoClientSettings.builder()
                     .codecRegistry(CODEC_REGISTRY)
                     .applicationName("Infrastructure")
-                    .applyToClusterSettings(builder -> builder.applyConnectionString(new ConnectionString(uri)))
-                    .applyConnectionString(new ConnectionString(uri))
+                    .applyConnectionString(new ConnectionString("mongodb://" + akiraKey + '@' + mongoIps))
                     .retryWrites(true)
 //                    .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(5, TimeUnit.SECONDS))
                     .build());
