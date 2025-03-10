@@ -29,6 +29,7 @@ import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
 import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.commons.lang3.function.TriConsumer;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -102,23 +103,23 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void createServer(String templateName, Map<String, String> options, BiConsumer<Integer, String> portAndNameConsumer) {
+    public void createServer(String templateName, Map<String, String> options, TriConsumer<String, Integer, String> portAndNameConsumer) {
         this.createServer(templateName, new UUID(0, 0), options, portAndNameConsumer);
     }
 
     @Override
-    public void createServer(String templateName, UUID creator, BiConsumer<Integer, String> portAndNameConsumer) {
+    public void createServer(String templateName, UUID creator, TriConsumer<String, Integer, String> portAndNameConsumer) {
         this.createServer(templateName, creator, new HashMap<>(), portAndNameConsumer);
     }
 
     @Override
-    public void createServer(String templateName, BiConsumer<Integer, String> portAndNameConsumer) {
+    public void createServer(String templateName, TriConsumer<String, Integer, String> portAndNameConsumer) {
         this.createServer(templateName, new UUID(0, 0), new HashMap<>(), portAndNameConsumer);
     }
 
     @Override
     public void createServer(String templateName, UUID creator, Map<String, String> options,
-                             BiConsumer<Integer, String> portAndNameConsumer) {
+                             TriConsumer<String, Integer, String> portAndNameConsumer) {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot create server.");
         }
@@ -144,8 +145,9 @@ public class ClientServerHandler implements ServerHandler {
             provider.startAsync();
             int port = serviceInfo.address().port();
             String serverName = serviceInfo.name();
+            String ip = serviceInfo.address().host();
 
-            portAndNameConsumer.accept(port, serverName);
+            portAndNameConsumer.accept(ip, port, serverName);
         });
     }
 
@@ -244,9 +246,9 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public void removeServer(int port) {
+    public void removeServer(String ip, int port) {
         for (ClientServerData value : this.serversData.values()) {
-            if (value.getPort() == port) {
+            if (value.getPort() == port && value.getIp().equals(ip)) {
                 this.removeServer(value.getId());
                 break;
             }
@@ -283,9 +285,9 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public ServerData getServer(int port) {
+    public ServerData getServer(String ip, int port) {
         for (ServerData server : serversData.values()) {
-            if (server.getPort() == port) {
+            if (server.getPort() == port && server.getIp().equals(ip)) {
                 return server;
             }
         }
@@ -294,13 +296,13 @@ public class ClientServerHandler implements ServerHandler {
     }
 
     @Override
-    public String getServerId(int port) {
+    public String getServerId(String ip, int port) {
         if (!cloudNet) {
             throw new UnsupportedOperationException("CloudNet module not found, cannot get server id.");
         }
 
         for (ServiceInfoSnapshot runningService : InjectionLayer.ext().instance(CloudServiceProvider.class).runningServices()) {
-            if (runningService.address().port() == port) {
+            if (runningService.address().port() == port && runningService.address().host().equals(ip)) {
                 return runningService.name();
             }
         }

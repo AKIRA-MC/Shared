@@ -10,6 +10,7 @@ import fr.akiramc.shared.server.bukkit.impl.lobby.LobbyServerData;
 import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCBlacklist;
 import fr.akiramc.shared.server.bukkit.impl.mode.uhc.UHCServerData;
+import org.apache.commons.lang3.function.TriConsumer;
 
 import java.util.Collection;
 import java.util.List;
@@ -86,7 +87,7 @@ public interface ServerHandler {
      * @param port The port of the server
      * @return The server data
      */
-    ServerData getServer(int port);
+    ServerData getServer(String ip, int port);
 
     /**
      * This method is not supposed to be used if a server
@@ -108,7 +109,7 @@ public interface ServerHandler {
      *
      * @param port The port of the server to remove
      */
-    void removeServer(int port);
+    void removeServer(String ip, int port);
 
     /**
      * This method remove the server with the specified server data
@@ -139,7 +140,7 @@ public interface ServerHandler {
      * @param port The port of the server
      * @return The unique identifier of the server
      */
-    String getServerId(int port);
+    String getServerId(String ip, int port);
 
     /**
      * This method is used to create a new practice server data object
@@ -182,19 +183,16 @@ public interface ServerHandler {
      * This method will create a new server with the specified template
      *
      * @param templateName        The name of the template
-     * @param privateServer       If the server is private
-     * @param mumble              If the server has mumble
-     * @param vanillaForests      If the server has vanilla forests
      * @param portAndNameConsumer The port and the name of the server
      */
     void createServer(String templateName, Map<String, String> options,
-                      BiConsumer<Integer, String> portAndNameConsumer);
+                      TriConsumer<String, Integer, String> portAndNameConsumer);
 
     void createServer(String templateName,
-                      BiConsumer<Integer, String> portAndNameConsumer);
+                      TriConsumer<String, Integer, String> portAndNameConsumer);
 
     void createServer(String templateName, UUID creator,
-                      BiConsumer<Integer, String> portAndNameConsumer);
+                      TriConsumer<String, Integer, String> portAndNameConsumer);
 
 
     /**
@@ -202,13 +200,10 @@ public interface ServerHandler {
      *
      * @param templateName        The name of the template
      * @param creator             The unique identifier of the creator
-     * @param privateServer       If the server is private
-     * @param mumble              If the server has mumble
-     * @param vanillaForests      If the server has vanilla forests
      * @param portAndNameConsumer The port and the name of the server
      */
     void createServer(String templateName, UUID creator, Map<String, String> options,
-                      BiConsumer<Integer, String> portAndNameConsumer);
+                      TriConsumer<String, Integer, String> portAndNameConsumer);
 
     /**
      * This method is used to create a new lobby server data object

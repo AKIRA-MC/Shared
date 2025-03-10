@@ -9,6 +9,7 @@ import org.redisson.Redisson;
 import org.redisson.api.RTopic;
 import org.redisson.api.RedissonClient;
 import org.redisson.api.listener.MessageListener;
+import org.redisson.config.Config;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -29,7 +30,10 @@ public class ClientProtocolHandler implements ProtocolHandler {
     public ClientProtocolHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
-        this.client = Redisson.create();
+        Config config = new Config();
+        config.useClusterServers().addNodeAddress("redis://" + clientAPI.getIp() + ":6379").setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
+
+        this.client = Redisson.create(config);
         this.topic = this.client.getTopic(ClientAPI.DEV ? "shared-client-dev" : ClientAPI.BETA ? "shared-client-beta" : "shared-client");
 
         this.topic.addListener(String.class, new MessagingListener());
