@@ -11,7 +11,5 @@ repositories {
 dependencies {
     implementation project(":api")
 
-    compileOnly "eu.cloudnetservice.cloudnet:akira-driver:4.0.0-CUSTOM"
-    compileOnly "eu.cloudnetservice.cloudnet:akira-bridge:4.0.0-CUSTOM"
-    compileOnly "dev.derklaro.aerogel:aerogel:2.1.0"
+    compileOnly "eu.cloudnetservice.cloudnet:driver-api:4.0.0-RC12-SNAPSHOT"
 }
