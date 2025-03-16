@@ -3,7 +3,7 @@ package fr.akiramc.shared.match.profile.defaults;
 /**
  * This interface is used to represent the profile of a player in the Role match system.
  */
-public interface MatchRoleProfile {
+public interface MatchRoleProfile extends MatchUHCProfile {
     /**
      * Returns the role name of the player
      *

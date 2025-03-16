@@ -2,11 +2,7 @@ package fr.akiramc.shared.match;
 
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.data.MatchData;
-import fr.akiramc.shared.match.defaults.MatchAS;
-import fr.akiramc.shared.match.defaults.MatchJJK;
-import fr.akiramc.shared.match.defaults.MatchUHC;
-import fr.akiramc.shared.match.profile.defaults.MatchUHCProfile;
-import fr.akiramc.shared.match.win.MatchWinData;
+import fr.akiramc.shared.mode.Mode;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -74,25 +70,5 @@ public interface MatchHandler {
 
     void deleteMatch(UUID id);
 
-    /**
-     * Create the match data of the JJK game
-     *
-     * @return The match data of the JJK game
-     */
-    MatchData<MatchJJK> createJJKMatch();
-
-    /**
-     * Create the match data of the AllStars game
-     *
-     * @return The match data of the AllStars game
-     */
-    MatchData<MatchAS> createASMatch();
-
-    MatchData<MatchUHC> createClassicMatch();
-
-    MatchData<MatchUHC> createTaupeGunMatch();
-
-    MatchData<MatchUHC> createSwitchMatch();
-
-    <T extends Match> MatchData<T> createMatch(Class<T> type);
+    <T extends Match> MatchData<T> createMatch(Mode mode);
 }

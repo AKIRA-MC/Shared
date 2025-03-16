@@ -30,4 +30,6 @@ public interface MatchData<T extends Match> {
      * @return The match data (always extends Match)
      */
     T getMatch();
+
+    String getModeId();
 }

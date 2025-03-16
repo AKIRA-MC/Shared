@@ -4,8 +4,11 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.match.ClientMatch;
-import fr.akiramc.shared.match.MatchType;
+import fr.akiramc.shared.mode.Mode;
+import fr.akiramc.shared.mode.statistics.ModeStatistics;
+import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,7 +24,7 @@ public class ClientMatchData<T extends ClientMatch> implements MatchData<T>, Dat
     @SerializedName("_id")
     private UUID id;
 
-    private MatchType type;
+    private String modeId;
     private T match;
     private long time;
 
@@ -32,7 +35,7 @@ public class ClientMatchData<T extends ClientMatch> implements MatchData<T>, Dat
 
         output.writeLong(time);
 
-        output.writeInt(type.ordinal());
+        ObjectDataHelper.writeString(output, modeId);
 
         match.writeData(output);
     }
@@ -44,9 +47,12 @@ public class ClientMatchData<T extends ClientMatch> implements MatchData<T>, Dat
 
         time = input.readLong();
 
-        type = MatchType.values()[input.readInt()];
+        modeId = ObjectDataHelper.readString(input);
 
-        match = (T) type.getMatchClass().getDeclaredConstructor().newInstance();
+        Mode mode = API.getModeHandler().getMode(modeId);
+        ModeStatistics statistics = mode.getStatistics();
+
+        match = (T) statistics.getMatchClass().getDeclaredConstructor().newInstance();
         match.readData(input);
     }
 }

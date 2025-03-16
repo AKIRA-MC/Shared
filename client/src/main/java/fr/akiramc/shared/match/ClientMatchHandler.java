@@ -6,10 +6,9 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.match.data.ClientMatchData;
 import fr.akiramc.shared.match.data.MatchData;
-import fr.akiramc.shared.match.defaults.MatchAS;
-import fr.akiramc.shared.match.defaults.MatchJJK;
-import fr.akiramc.shared.match.defaults.MatchUHC;
-import fr.akiramc.shared.match.impl.*;
+import fr.akiramc.shared.mode.Mode;
+import fr.akiramc.shared.mode.statistics.ClientModeStatistics;
+import fr.akiramc.shared.mode.statistics.ModeStatistics;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -148,39 +147,15 @@ public class ClientMatchHandler implements MatchHandler {
     }
 
     @Override
-    public MatchData<MatchJJK> createJJKMatch() {
-        return new ClientMatchData(UUID.randomUUID(), MatchType.JJK, new ClientMatchJJK(), System.currentTimeMillis());
-    }
-
-    @Override
-    public MatchData<MatchAS> createASMatch() {
-        return new ClientMatchData(UUID.randomUUID(), MatchType.ALL_STARS, new ClientMatchAS(), System.currentTimeMillis());
-    }
-
-    @Override
-    public MatchData<MatchUHC> createClassicMatch() {
-        return new ClientMatchData(UUID.randomUUID(), MatchType.CLASSIC, new ClientMatchClassic(), System.currentTimeMillis());
-    }
-
-    @Override
-    public MatchData<MatchUHC> createTaupeGunMatch() {
-        return new ClientMatchData(UUID.randomUUID(), MatchType.TAUPE_GUN, new ClientMatchTaupeGun(), System.currentTimeMillis());
-    }
-
-    @Override
-    public MatchData<MatchUHC> createSwitchMatch() {
-        return new ClientMatchData(UUID.randomUUID(), MatchType.SWITCH, new ClientMatchSwitch(), System.currentTimeMillis());
-    }
-
-    @Override
     @SneakyThrows
-    public <T extends Match> MatchData<T> createMatch(Class<T> type) {
-        MatchType matchType = MatchType.fromClass(type);
+    public <T extends Match> MatchData<T> createMatch(Mode mode) {
+        ModeStatistics modeStatistics = mode.getStatistics();
+        Class<? extends Match> matchClass = modeStatistics.getMatchClass();
 
-        if (matchType == null) {
+        if (!modeStatistics.isEnable() || matchClass == null) {
             return null;
         }
 
-        return new ClientMatchData(UUID.randomUUID(), matchType, matchType.getMatchClass().newInstance(), System.currentTimeMillis());
+        return new ClientMatchData(UUID.randomUUID(), mode.getId(), (ClientMatch) matchClass.newInstance(), System.currentTimeMillis());
     }
 }

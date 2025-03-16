@@ -49,12 +49,7 @@ public class ClientModeHandler implements ModeHandler {
     public void addMode(Mode mode) {
         modeMap.put(mode.getId().toLowerCase(), (ClientMode) mode);
 
-        clientAPI.getMongoHandler().getModeCollection().saveMode(mode).doOnError(Throwable::printStackTrace).subscribe((updateResult) -> {
-            System.out.println("Mode added: " + mode.getId());
-            System.out.println("ModifiedCount: " + updateResult.getModifiedCount());
-            System.out.println("MatchedCount: " + updateResult.getMatchedCount());
-            System.out.println("UpsertedId: " + updateResult.getUpsertedId());
-        });
+        clientAPI.getMongoHandler().getModeCollection().saveMode(mode).doOnError(Throwable::printStackTrace).subscribe();
         clientAPI.getProtocolHandler().sendPacket(new ModeUpdatePacket((ClientMode) mode));
     }
 
