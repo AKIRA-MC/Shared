@@ -1,6 +1,7 @@
 package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
+import fr.akiramc.shared.achievement.AchievementHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.match.MatchHandler;
@@ -215,6 +216,10 @@ public class API {
         return implementation.getModeHandler();
     }
 
+    public static AchievementHandler getAchievementHandler() {
+        return implementation.getAchievementHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -304,5 +309,7 @@ public class API {
         TranslationHandler getTranslationHandler();
 
         ModeHandler getModeHandler();
+
+        AchievementHandler getAchievementHandler();
     }
 }

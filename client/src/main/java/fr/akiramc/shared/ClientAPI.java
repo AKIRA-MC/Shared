@@ -2,6 +2,7 @@ package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
+import fr.akiramc.shared.achievement.ClientAchievementHandler;
 import fr.akiramc.shared.errata.ErrataHandler;
 import fr.akiramc.shared.guild.ClientGuildHandler;
 import fr.akiramc.shared.guild.protocol.delete.GuildDeleteListener;
@@ -74,6 +75,7 @@ public class ClientAPI implements API.Implementation {
     private final ListeningScheduledExecutorService executorService;
     private final TranslationHandler translationHandler;
     private final ClientModeHandler modeHandler;
+    private final ClientAchievementHandler achievementHandler;
 
     private final String ip;
     private final int port;
@@ -104,6 +106,7 @@ public class ClientAPI implements API.Implementation {
         this.reportHandler = new ClientReportHandler(this);
         this.errataHandler = new ErrataHandler(this);
         this.modeHandler = new ClientModeHandler(this);
+        this.achievementHandler = new ClientAchievementHandler();
 
         this.registerPackets();
     }

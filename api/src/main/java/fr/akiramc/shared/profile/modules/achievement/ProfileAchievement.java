@@ -1,19 +1,9 @@
 package fr.akiramc.shared.profile.modules.achievement;
 
-import java.util.Collection;
+import java.util.Map;
+import java.util.UUID;
 
 public interface ProfileAchievement {
-    void addAchievement(Achievement achievement);
-
-    void removeAchievement(Achievement achievement);
-
-    Achievement createAchievement(AchievementType achievementType);
-
-    Achievement createAchievement(short id, int goal);
-
-    Achievement getAchievement(AchievementType achievementType);
-
-    Achievement getAchievement(short id);
-
-    Collection<Achievement> getAchievements();
+    Map<String, AchievementProgress> getAchievements();
+    void progressAchievement(String achievementId, String stepId, short progress);
 }

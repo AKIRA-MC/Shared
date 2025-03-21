@@ -3,64 +3,49 @@ package fr.akiramc.shared.profile.modules.achievement;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.API;
 
 import java.io.IOException;
 import java.util.*;
 
 public class ClientProfileAchievement implements ProfileAchievement, DataSerializable {
-    private final Map<Short, ClientAchievement> achievements = new HashMap<>();
+    private final Map<String, ClientAchievementProgress> achievements = new HashMap<>();
+
+    @Override
+    public void progressAchievement(String achievementId, String stepId, short progress) {
+        if (!achievements.containsKey(achievementId)) {
+            Set<AchievementStep> steps = API.getAchievementHandler().getAchievement(achievementId).getSteps();
+
+            List<ClientAchievementStepProgress> stepProgresses = new ArrayList<>();
+            for (AchievementStep step : steps) {
+                stepProgresses.add(new ClientAchievementStepProgress(step.getId(), step.getGoal()));
+            }
+
+            achievements.put(achievementId, new ClientAchievementProgress(achievementId, stepProgresses));
+        }
+        achievements.get(achievementId).progressStep(stepId, progress);
+    }
+
+    @Override
+    public Map<String, AchievementProgress> getAchievements() {
+        return Collections.unmodifiableMap(achievements);
+    }
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeInt(this.achievements.size());
-        for (ClientAchievement achievement : this.achievements.values()) {
-            achievement.writeData(output);
+        for (ClientAchievementProgress achievementProgresses : this.achievements.values()) {
+            achievementProgresses.writeData(output);
         }
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
-        this.achievements.clear();
         int size = input.readInt();
         for (int i = 0; i < size; i++) {
-            ClientAchievement achievement = new ClientAchievement();
-            achievement.readData(input);
-            this.achievements.put(achievement.getId(), achievement);
+            ClientAchievementProgress achievementProgress = new ClientAchievementProgress();
+            achievementProgress.readData(input);
+            this.achievements.put(achievementProgress.getAchievementId(), achievementProgress);
         }
-    }
-
-    @Override
-    public void addAchievement(Achievement achievement) {
-        this.achievements.put(achievement.getId(), (ClientAchievement) achievement);
-    }
-
-    @Override
-    public void removeAchievement(Achievement achievement) {
-        this.achievements.remove(achievement.getId());
-    }
-
-    @Override
-    public Achievement createAchievement(AchievementType achievementType) {
-        return new ClientAchievement(achievementType.getId(), achievementType.getGoal(), 0);
-    }
-
-    @Override
-    public Achievement createAchievement(short id, int goal) {
-        return new ClientAchievement(id, goal, 0);
-    }
-
-    @Override
-    public Achievement getAchievement(short id) {
-        return this.achievements.get(id);
-    }
-
-    @Override
-    public Achievement getAchievement(AchievementType achievementType) {
-        return this.achievements.get(achievementType.getId());
-    }
-
-    @Override
-    public Collection<Achievement> getAchievements() {
-        return Collections.unmodifiableCollection(this.achievements.values());
     }
 }
