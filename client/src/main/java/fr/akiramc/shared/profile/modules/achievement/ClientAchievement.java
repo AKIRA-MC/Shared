@@ -1,40 +1,38 @@
 package fr.akiramc.shared.profile.modules.achievement;
 
-import com.hazelcast.nio.ObjectDataInput;
-import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.io.IOException;
+import java.util.List;
+import java.util.UUID;
 
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
-public class ClientAchievement implements Achievement, DataSerializable {
-    private short id;
-    private int goal;
-    private int progress;
+public abstract class ClientAchievement implements Achievement {
+    private final String id;
+    private final String nameKey;
+    private final String descriptionKey;
+    private UUID firstUnlocker;
 
-    @Override
-    public void writeData(ObjectDataOutput output) throws IOException {
-        output.writeShort(id);
-        output.writeInt(goal);
-        output.writeInt(progress);
+    public ClientAchievement(String id, String nameKey, String descriptionKey) {
+        this.id = id;
+        this.nameKey = nameKey;
+        this.descriptionKey = descriptionKey;
+        this.firstUnlocker = null;
     }
 
     @Override
-    public void readData(ObjectDataInput input) throws IOException {
-        id = input.readShort();
-        goal = input.readInt();
-        progress = input.readInt();
+    public String getName(Profile translateTo) {
+        return API.getTranslationHandler().getTranslation(translateTo, nameKey);
     }
 
     @Override
-    public boolean isCompleted() {
-        return progress >= goal;
+    public List<String> getDescription(Profile translateTo) {
+        return API.getTranslationHandler().getTranslations(translateTo, descriptionKey);
     }
 }

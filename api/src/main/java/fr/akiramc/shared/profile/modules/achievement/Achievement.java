@@ -1,13 +1,23 @@
 package fr.akiramc.shared.profile.modules.achievement;
 
+import fr.akiramc.shared.profile.Profile;
+
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
 public interface Achievement {
-    short getId();
+    String getId();
 
-    int getProgress();
+    String getName(Profile translateTo);
 
-    void setProgress(int progress);
+    List<String> getDescription(Profile translateTo);
 
-    int getGoal();
+    Set<AchievementStep> getSteps();
 
-    boolean isCompleted();
+    UUID getFirstUnlocker();
+
+    void setFirstUnlocker(UUID firstUnlocker);
+
+    void reward(Profile player);
 }
