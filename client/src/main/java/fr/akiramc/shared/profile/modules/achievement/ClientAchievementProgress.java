@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
 
 @Getter
@@ -21,6 +22,11 @@ public class ClientAchievementProgress implements AchievementProgress, DataSeria
     public ClientAchievementProgress(String achievementId, List<ClientAchievementStepProgress> stepsProgress) {
         this.achievementId = achievementId;
         this.stepsProgress = stepsProgress;
+    }
+
+    @Override
+    public List<AchievementStepProgress> getStepsProgress() {
+        return Collections.unmodifiableList(stepsProgress);
     }
 
     @Override
