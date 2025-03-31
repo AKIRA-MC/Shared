@@ -29,7 +29,7 @@ public class ClientTranslationHandler implements TranslationHandler {
     private final String apiKey;
 
     private final List<WrapperProject> projects = new ArrayList<>();
-    private final Map<TranslationLang, Map<String, String>> translations = new HashMap<>();
+    private Map<TranslationLang, Map<String, String>> translations = new HashMap<>();
 
     public ClientTranslationHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -123,6 +123,23 @@ public class ClientTranslationHandler implements TranslationHandler {
             int size = this.translations.get(lang).size();
             lang.translated((double) size / defaultSize);
         }
+
+        Map<TranslationLang, Map<String, String>> optimizedTranslations = new HashMap<>(TranslationLang.values().length);
+
+        for (Map.Entry<TranslationLang, Map<String, String>> langEntry : this.translations.entrySet()) {
+            Map<String, String> langTranslations = langEntry.getValue();
+            Map<String, String> optimizedLangMap = new HashMap<>(langTranslations.size());
+
+            for (Map.Entry<String, String> entry : langTranslations.entrySet()) {
+                String internedKey = entry.getKey().intern();
+                optimizedLangMap.put(internedKey, entry.getValue());
+            }
+
+            optimizedTranslations.put(langEntry.getKey(), Map.copyOf(optimizedLangMap));
+        }
+
+        this.translations = Map.copyOf(optimizedTranslations);
+        System.gc();
     }
 
     @Override
