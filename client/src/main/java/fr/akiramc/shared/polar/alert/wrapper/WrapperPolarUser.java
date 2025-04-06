@@ -1,4 +1,4 @@
-package fr.akiramc.shared.errata.alert.wrapper;
+package fr.akiramc.shared.polar.alert.wrapper;
 
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.hazelcast.nio.ObjectDataInput;
@@ -15,20 +15,12 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class WrapperErrataUser implements DataSerializable {
+public class WrapperPolarUser implements DataSerializable {
     private UUID uniqueId;
 
     private String clientBrand;
 
-    private double currentClicksPerSecond;
-
-    private double highestClicksPerSecond;
-
     private int ping;
-
-    private int averagePing;
-
-    private int versionId;
 
     private String versionName;
 
@@ -47,11 +39,7 @@ public class WrapperErrataUser implements DataSerializable {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
         ObjectDataHelper.writeString(output, clientBrand);
-        output.writeDouble(currentClicksPerSecond);
-        output.writeDouble(highestClicksPerSecond);
         output.writeInt(ping);
-        output.writeInt(averagePing);
-        output.writeInt(versionId);
         ObjectDataHelper.writeString(output, versionName);
         ObjectDataHelper.writeString(output, gameMode);
         output.writeBoolean(flying);
@@ -68,11 +56,7 @@ public class WrapperErrataUser implements DataSerializable {
     public void readData(ObjectDataInput input) throws IOException {
         uniqueId = new UUID(input.readLong(), input.readLong());
         clientBrand = ObjectDataHelper.readString(input);
-        currentClicksPerSecond = input.readDouble();
-        highestClicksPerSecond = input.readDouble();
         ping = input.readInt();
-        averagePing = input.readInt();
-        versionId = input.readInt();
         versionName = ObjectDataHelper.readString(input);
         gameMode = ObjectDataHelper.readString(input);
         flying = input.readBoolean();

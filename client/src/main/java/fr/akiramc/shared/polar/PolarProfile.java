@@ -1,10 +1,10 @@
-package fr.akiramc.shared.errata;
+package fr.akiramc.shared.polar;
 
 import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.errata.alert.WrapperErrataAlert;
+import fr.akiramc.shared.polar.alert.WrapperPolarAlert;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -15,15 +15,15 @@ import java.util.UUID;
 
 @Data
 @NoArgsConstructor
-public class ErrataProfile implements DataSerializable {
+public class PolarProfile implements DataSerializable {
     @SerializedName("_id")
     private UUID uniqueId;
 
-    private Map<Long, WrapperErrataAlert> violations = new HashMap<>();
+    private Map<Long, WrapperPolarAlert> violations = new HashMap<>();
 
-    private Map<Long, WrapperErrataAlert> punishments = new HashMap<>();
+    private Map<Long, WrapperPolarAlert> punishments = new HashMap<>();
 
-    public ErrataProfile(UUID uniqueId) {
+    public PolarProfile(UUID uniqueId) {
         this.uniqueId = uniqueId;
     }
 
@@ -33,13 +33,13 @@ public class ErrataProfile implements DataSerializable {
         output.writeLong(uniqueId.getLeastSignificantBits());
 
         output.writeInt(violations.size());
-        for (Map.Entry<Long, WrapperErrataAlert> entry : violations.entrySet()) {
+        for (Map.Entry<Long, WrapperPolarAlert> entry : violations.entrySet()) {
             output.writeLong(entry.getKey());
             entry.getValue().writeData(output);
         }
 
         output.writeInt(punishments.size());
-        for (Map.Entry<Long, WrapperErrataAlert> entry : punishments.entrySet()) {
+        for (Map.Entry<Long, WrapperPolarAlert> entry : punishments.entrySet()) {
             output.writeLong(entry.getKey());
             entry.getValue().writeData(output);
         }
@@ -52,7 +52,7 @@ public class ErrataProfile implements DataSerializable {
         int violationsSize = input.readInt();
         for (int i = 0; i < violationsSize; i++) {
             long key = input.readLong();
-            WrapperErrataAlert value = new WrapperErrataAlert();
+            WrapperPolarAlert value = new WrapperPolarAlert();
             value.readData(input);
             violations.put(key, value);
         }
@@ -60,7 +60,7 @@ public class ErrataProfile implements DataSerializable {
         int punishmentsSize = input.readInt();
         for (int i = 0; i < punishmentsSize; i++) {
             long key = input.readLong();
-            WrapperErrataAlert value = new WrapperErrataAlert();
+            WrapperPolarAlert value = new WrapperPolarAlert();
             value.readData(input);
             punishments.put(key, value);
         }

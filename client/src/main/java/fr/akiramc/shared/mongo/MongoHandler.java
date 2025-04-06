@@ -33,7 +33,7 @@ public class MongoHandler {
     private final MatchCollection matchCollection;
     private final PunishmentsCollection punishmentsCollection;
     private final StatisticCollection statisticCollection;
-    private final ErrataProfileCollection errataProfileCollection;
+    private final PolarProfileCollection polarProfileCollection;
     private final ModeCollection modeCollection;
 
     public MongoHandler(ClientAPI clientAPI) {
@@ -70,7 +70,7 @@ public class MongoHandler {
         this.matchCollection = new MatchCollection(this);
         this.punishmentsCollection = new PunishmentsCollection(this);
         this.statisticCollection = new StatisticCollection(this);
-        this.errataProfileCollection = new ErrataProfileCollection(this);
+        this.polarProfileCollection = new PolarProfileCollection(this);
         this.modeCollection = new ModeCollection(this);
     }
 }

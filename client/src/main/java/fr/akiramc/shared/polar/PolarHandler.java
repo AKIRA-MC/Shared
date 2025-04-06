@@ -1,4 +1,4 @@
-package fr.akiramc.shared.errata;
+package fr.akiramc.shared.polar;
 
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
@@ -8,44 +8,44 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-public class ErrataHandler {
+public class PolarHandler {
     private final ClientAPI clientAPI;
 
-    private final IMap<UUID, ErrataProfile> playersCache;
+    private final IMap<UUID, PolarProfile> playersCache;
 
-    public ErrataHandler(ClientAPI clientAPI) {
+    public PolarHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         HazelcastHandler hazelcastHandler = clientAPI.getHazelcastHandler();
-        this.playersCache = hazelcastHandler.getMap(HazelcastHandler.ERRATA_PROFILES);
+        this.playersCache = hazelcastHandler.getMap(HazelcastHandler.POLAR_PROFILES);
     }
 
-    public ErrataProfile createProfile(UUID uniqueId) {
-        ErrataProfile newProfile = new ErrataProfile(uniqueId);
+    public PolarProfile createProfile(UUID uniqueId) {
+        PolarProfile newProfile = new PolarProfile(uniqueId);
         this.playersCache.putAsync(uniqueId, newProfile);
-        clientAPI.getMongoHandler().getErrataProfileCollection().saveProfile(newProfile).subscribe();
+        clientAPI.getMongoHandler().getPolarProfileCollection().saveProfile(newProfile).subscribe();
 
         return newProfile;
     }
 
-    public void saveProfile(ErrataProfile profile) {
+    public void saveProfile(PolarProfile profile) {
         this.playersCache.putAsync(profile.getUniqueId(), profile);
 
-        clientAPI.getMongoHandler().getErrataProfileCollection().saveProfile(profile).subscribe();
+        clientAPI.getMongoHandler().getPolarProfileCollection().saveProfile(profile).subscribe();
     }
 
     public boolean hasProfile(UUID uniqueId) {
-        return Objects.equals(clientAPI.getMongoHandler().getErrataProfileCollection().hasProfile(uniqueId).block(), true);
+        return Objects.equals(clientAPI.getMongoHandler().getPolarProfileCollection().hasProfile(uniqueId).block(), true);
     }
 
-    public void loadProfile(UUID uniqueId, Consumer<ErrataProfile> consumer) {
+    public void loadProfile(UUID uniqueId, Consumer<PolarProfile> consumer) {
         this.loadProfileResult(consumer, uniqueId);
     }
 
-    public ErrataProfile loadProfile(UUID uniqueId) {
+    public PolarProfile loadProfile(UUID uniqueId) {
         if (this.playersCache.containsKey(uniqueId)) {
             try {
-                ErrataProfile profile = this.playersCache.get(uniqueId);
+                PolarProfile profile = this.playersCache.get(uniqueId);
 
                 if (profile != null) {
                     return profile;
@@ -56,10 +56,10 @@ public class ErrataHandler {
             }
         }
 
-        return this.clientAPI.getMongoHandler().getErrataProfileCollection().loadProfile(uniqueId).block();
+        return this.clientAPI.getMongoHandler().getPolarProfileCollection().loadProfile(uniqueId).block();
     }
 
-    private void loadProfileResult(Consumer<ErrataProfile> consumer, UUID uniqueId) {
+    private void loadProfileResult(Consumer<PolarProfile> consumer, UUID uniqueId) {
         if (this.playersCache.containsKey(uniqueId)) {
             try {
                 this.playersCache.getAsync(uniqueId).thenAccept(consumer);
@@ -73,8 +73,8 @@ public class ErrataHandler {
         this.loadFromMongo(consumer, uniqueId);
     }
 
-    private void loadFromMongo(Consumer<ErrataProfile> consumer, UUID uniqueId) {
-        this.clientAPI.getMongoHandler().getErrataProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
+    private void loadFromMongo(Consumer<PolarProfile> consumer, UUID uniqueId) {
+        this.clientAPI.getMongoHandler().getPolarProfileCollection().loadProfile(uniqueId).subscribe(clientProfile -> {
             if (clientProfile != null) {
                 this.playersCache.putAsync(uniqueId, clientProfile);
                 consumer.accept(clientProfile);

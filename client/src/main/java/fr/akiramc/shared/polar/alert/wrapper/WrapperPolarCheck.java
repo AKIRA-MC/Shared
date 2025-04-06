@@ -1,4 +1,4 @@
-package fr.akiramc.shared.errata.alert.wrapper;
+package fr.akiramc.shared.polar.alert.wrapper;
 
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
@@ -13,40 +13,40 @@ import java.io.IOException;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class WrapperErrataCheck implements DataSerializable {
+public class WrapperPolarCheck implements DataSerializable {
     private String friendlyName;
-
-    private String identifier;
 
     private String name;
 
-    private double punishThreshold;
+    private boolean cloudCheck;
 
-    private String checkType;
+    private double punishThreshold;
 
     private double violations;
 
     private long currentTimestamp;
 
+    private String details;
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         ObjectDataHelper.writeString(output, friendlyName);
-        ObjectDataHelper.writeString(output, identifier);
         ObjectDataHelper.writeString(output, name);
+        output.writeBoolean(cloudCheck);
         output.writeDouble(punishThreshold);
-        ObjectDataHelper.writeString(output, checkType);
         output.writeDouble(violations);
         output.writeLong(currentTimestamp);
+        ObjectDataHelper.writeString(output, details);
     }
 
     @Override
     public void readData(ObjectDataInput input) throws IOException {
         friendlyName = ObjectDataHelper.readString(input);
-        identifier = ObjectDataHelper.readString(input);
         name = ObjectDataHelper.readString(input);
+        cloudCheck = input.readBoolean();
         punishThreshold = input.readDouble();
-        checkType = ObjectDataHelper.readString(input);
         violations = input.readDouble();
         currentTimestamp = input.readLong();
+        details = ObjectDataHelper.readString(input);
     }
 }
