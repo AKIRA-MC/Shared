@@ -57,7 +57,7 @@ public class ClientTranslationHandler implements TranslationHandler {
             try (okhttp3.Response response = httpclient.newCall(request.build()).execute()) {
                 if (!response.isSuccessful() || response.body() == null) {
                     clientAPI.getLogger().severe("Failed to load translations for project " + project.getName() + ": " + response.code());
-                    return;
+                    continue;
                 }
 
                 // ex: {
