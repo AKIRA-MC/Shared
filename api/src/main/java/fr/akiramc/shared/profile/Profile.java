@@ -11,7 +11,6 @@ import fr.akiramc.shared.profile.modules.data.ProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
-import fr.akiramc.shared.profile.modules.match.ProfileMatch;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
 import fr.akiramc.shared.profile.modules.prestige.ProfilePrestige;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
@@ -119,13 +118,6 @@ public interface Profile {
      * @return The blacklists of the player
      */
     ProfileBlacklists getBlacklists();
-
-    /**
-     * The match of the player
-     *
-     * @return The match of the player
-     */
-    ProfileMatch getMatch();
 
     /**
      * The inventory of the player

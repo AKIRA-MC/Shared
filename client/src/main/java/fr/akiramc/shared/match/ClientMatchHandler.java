@@ -9,6 +9,7 @@ import fr.akiramc.shared.match.data.MatchData;
 import fr.akiramc.shared.mode.Mode;
 import fr.akiramc.shared.mode.statistics.ClientModeStatistics;
 import fr.akiramc.shared.mode.statistics.ModeStatistics;
+import fr.akiramc.shared.mongo.collections.MatchCollection;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -50,13 +51,22 @@ public class ClientMatchHandler implements MatchHandler {
 
     @Override
     public void loadMatchFromPlayer(UUID player, Consumer<MatchData<?>> consumer) {
+        MatchCollection matchCollection = this.clientAPI.getMongoHandler().getMatchCollection();
         API.getProfileHandler().loadProfile(player, profile -> {
             if (profile == null) {
                 consumer.accept(null);
                 return;
             }
 
-            profile.getMatch().getMatchIds().forEach(uuid -> this.loadMatch(uuid, consumer));
+            matchCollection.findMatches(profile).doOnError(Throwable::printStackTrace).subscribe(matchData -> {
+                if (matchData == null) {
+                    consumer.accept(null);
+                    return;
+                }
+
+                consumer.accept(matchData);
+                this.matchCache.putAsync(matchData.getId(), matchData);
+            });
         });
     }
 
