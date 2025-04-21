@@ -116,4 +116,12 @@ public interface PunishmentHandler {
      * @return The created punishment
      */
     Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason, long duration);
+
+    boolean isScreenShare(UUID uniqueId);
+
+    void addScreenShare(UUID uniqueId);
+
+    void removeScreenShare(UUID uniqueId);
+
+    List<UUID> getScreenShare();
 }

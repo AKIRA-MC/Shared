@@ -5,6 +5,7 @@ import com.hazelcast.client.config.ClientConfig;
 import com.hazelcast.client.config.ClientConnectionStrategyConfig;
 import com.hazelcast.client.config.ClientNetworkConfig;
 import com.hazelcast.client.config.ConnectionRetryConfig;
+import com.hazelcast.collection.IList;
 import com.hazelcast.config.*;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
@@ -29,6 +30,7 @@ public class HazelcastHandler {
     public static final String MATCH_MAP = "match";
 
     public static final String PUNISHMENTS_MAP = "punishments";
+    public static final String SCREENSHARE_LIST = "screenshare";
 
     public static final String STATISTICS_MAP = "statistics";
 
@@ -81,6 +83,18 @@ public class HazelcastHandler {
         }
 
         return hzcInstance.getMap(var1);
+    }
+
+    public <E> IList<E> getList(@Nonnull String var1) {
+        if (ClientAPI.DEV) {
+            var1 += "_dev";
+        }
+
+        if (ClientAPI.BETA) {
+            var1 += "_beta";
+        }
+
+        return hzcInstance.getList(var1);
     }
 
     private void setupNearCache(ClientConfig config) {
