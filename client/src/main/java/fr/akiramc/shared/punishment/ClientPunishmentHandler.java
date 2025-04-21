@@ -6,15 +6,19 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.alts.Alt;
+import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.discord.Field;
+import fr.akiramc.shared.punishment.protocol.*;
+import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.util.TimeUtil;
 import lombok.Getter;
 
 import java.awt.*;
 import java.util.List;
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Getter
 public class ClientPunishmentHandler implements PunishmentHandler {
@@ -26,6 +30,10 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         this.clientAPI = clientAPI;
 
         this.punishments = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.PUNISHMENTS_MAP);
+
+        ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
+        protocolHandler.registerAdapter(PunishmentAddPacket.class, null);
+        protocolHandler.registerAdapter(PunishmentRemovePacket.class, null);
     }
 
     @Override
@@ -76,6 +84,8 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         String issuerName = punishment.getExecutor().getLeastSignificantBits() == 0L ? "Console" :
                 clientAPI.getProfileHandler().getUsername(punishment.getExecutor());
 
+        ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
+
         // discord embed
         DiscordMessagePacket packet = new DiscordMessagePacket(
                 Channel.PUNISHMENTS,
@@ -93,7 +103,8 @@ public class ClientPunishmentHandler implements PunishmentHandler {
                 ),
                 Color.GREEN
         );
-        API.getProtocolHandler().sendPacket(packet);
+        protocolHandler.sendPacket(packet);
+        protocolHandler.sendPacket(new PunishmentAddPacket((ClientPunishment) punishment));
     }
 
     @Override
@@ -107,6 +118,7 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         punishments.putAsync(punishment.getPlayer(), playerPunishments);
 
         clientAPI.getMongoHandler().getPunishmentsCollection().deletePunishment(punishment.getId()).subscribe();
+        API.getProtocolHandler().sendPacket(new PunishmentRemovePacket((ClientPunishment) punishment));
     }
 
     @Override
@@ -121,22 +133,44 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         punishments.putAsync(punishment.getPlayer(), playerPunishments);
 
         clientAPI.getMongoHandler().getPunishmentsCollection().savePunishment((ClientPunishment) punishment).subscribe();
+        API.getProtocolHandler().sendPacket(new PunishmentUpdatePacket((ClientPunishment) punishment));
     }
 
     @Override
     public Punishment getActivePunishment(UUID uuid, PunishmentType type) {
+        return getActivePunishments(uuid, type).stream().findFirst().orElse(null);
+    }
+
+    @Override
+    public List<Punishment> getActivePunishments(UUID uuid, PunishmentType type) {
+        return getActivePunishments(uuid).stream()
+                .filter(punishment -> punishment.getType() == type && punishment.isValid()).toList();
+    }
+
+    @Override
+    public List<Punishment> getActivePunishments(UUID uuid) {
         List<ClientPunishment> playerPunishments = new ArrayList<>();
 
         if (punishments.containsKey(uuid)) {
             playerPunishments.addAll(punishments.get(uuid));
         }
 
-        return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid())
-                .findFirst().orElse(null);
+        return playerPunishments.stream()
+                .filter(ClientPunishment::isValid).collect(Collectors.toUnmodifiableList());
     }
 
     @Override
     public Punishment getActivePunishmentWithAlts(UUID uuid, PunishmentType type) {
+        return getActivePunishmentsWithAlts(uuid, type).stream().findFirst().orElse(null);
+    }
+
+    @Override
+    public List<Punishment> getActivePunishmentsWithAlts(UUID uuid, PunishmentType type) {
+        return getActivePunishmentsWithAlts(uuid).stream().filter(punishment -> punishment.getType() == type).toList();
+    }
+
+    @Override
+    public List<Punishment> getActivePunishmentsWithAlts(UUID uuid) {
         List<ClientPunishment> playerPunishments = new ArrayList<>();
 
         if (punishments.containsKey(uuid)) {
@@ -153,17 +187,16 @@ public class ClientPunishmentHandler implements PunishmentHandler {
             }
         }
 
-        return playerPunishments.stream().filter(punishment -> punishment.getType() == type && punishment.isValid())
-                .findFirst().orElse(null);
+        return playerPunishments.stream().filter(ClientPunishment::isValid).collect(Collectors.toUnmodifiableList());
     }
 
     @Override
-    public Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason) {
-        return new ClientPunishment(player, executor, type, reason, -2L);
+    public Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason) {
+        return new ClientPunishment(player, executor, type, serverType, reason, -2L);
     }
 
     @Override
-    public Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason, long duration) {
-        return new ClientPunishment(player, executor, type, reason, duration);
+    public Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason, long duration) {
+        return new ClientPunishment(player, executor, type, serverType, reason, duration);
     }
 }

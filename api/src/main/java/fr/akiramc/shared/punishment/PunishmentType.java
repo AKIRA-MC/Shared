@@ -5,11 +5,6 @@ package fr.akiramc.shared.punishment;
  */
 public enum PunishmentType {
     /**
-     * Warns the player. A warn typically does not have a duration and
-     * is only used to notify the player that they are breaking the rules.
-     */
-    WARN("warn", "Warn", false, false),
-    /**
      * Kicks the player from the server. A kick typically does not have a duration and
      * is only used to remove the player from the server.
      */

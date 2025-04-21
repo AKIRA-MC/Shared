@@ -3,7 +3,9 @@ package fr.akiramc.shared.profile;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
+import fr.akiramc.shared.profile.modules.alts.protocol.*;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
+import fr.akiramc.shared.protocol.ProtocolHandler;
 import lombok.Getter;
 
 import java.util.*;
@@ -38,6 +40,10 @@ public class ClientProfileHandler implements ProfileHandler {
         this.discordToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
         this.discordCodeToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
         this.nameToTextureCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
+
+        ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
+        protocolHandler.registerAdapter(ProfileAltAddPacket.class, null);
+        protocolHandler.registerAdapter(ProfileAltRemovePacket.class, null);
     }
 
     @Override

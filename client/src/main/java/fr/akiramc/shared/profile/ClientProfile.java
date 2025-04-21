@@ -12,6 +12,7 @@ import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
+import fr.akiramc.shared.profile.modules.alts.protocol.ProfileAltAddPacket;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
@@ -126,7 +127,7 @@ public class ClientProfile implements Profile, DataSerializable {
             return;
         }
 
-        if (ClientAPI.DEV) {
+        if (ClientAPI.DEV || ClientAPI.BETA) {
             return;
         }
 
@@ -146,6 +147,8 @@ public class ClientProfile implements Profile, DataSerializable {
             long matchedTime = System.currentTimeMillis();
             profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp, matchedTime));
             this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp, matchedTime));
+
+            API.getProtocolHandler().sendPacket(new ProfileAltAddPacket(uniqueId, profile.getUniqueId()));
 
             clientAPI.getProfileHandler().saveProfile(profile);
         }

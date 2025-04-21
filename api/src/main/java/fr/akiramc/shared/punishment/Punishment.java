@@ -1,5 +1,7 @@
 package fr.akiramc.shared.punishment;
 
+import fr.akiramc.shared.server.bukkit.BukkitServerType;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -20,6 +22,13 @@ public interface Punishment {
      * @return The type of punishment.
      */
     PunishmentType getType();
+
+    /**
+     * Returns the server type where the punishment was applied.
+     *
+     * @return The server type where the punishment was applied.
+     */
+    BukkitServerType getServerType();
 
     /**
      * Returns the unique identifier of the player that is being punished.

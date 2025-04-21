@@ -1,8 +1,10 @@
 package fr.akiramc.shared.punishment;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.server.bukkit.BukkitServerType;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -70,8 +72,12 @@ public interface PunishmentHandler {
      * @param type The type of punishment
      * @return The active punishment of the player
      */
+
     Punishment getActivePunishment(UUID uuid, PunishmentType type);
 
+    List<Punishment> getActivePunishments(UUID uuid);
+
+    List<Punishment> getActivePunishments(UUID uuid, PunishmentType type);
     /**
      * This method returns the active punishment of the player and their alts.
      * A player cannot have multiple active punishments of the same type.
@@ -84,6 +90,10 @@ public interface PunishmentHandler {
      */
     Punishment getActivePunishmentWithAlts(UUID uuid, PunishmentType type);
 
+    List<Punishment> getActivePunishmentsWithAlts(UUID uuid, PunishmentType type);
+
+    List<Punishment> getActivePunishmentsWithAlts(UUID uuid);
+
     /**
      * Create a punishment for a player without a duration.
      *
@@ -93,7 +103,7 @@ public interface PunishmentHandler {
      * @param reason   The reason for the punishment
      * @return The created punishment
      */
-    Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason);
+    Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason);
 
     /**
      * Create a punishment for a player.
@@ -105,5 +115,5 @@ public interface PunishmentHandler {
      * @param duration The duration of the punishment in milliseconds
      * @return The created punishment
      */
-    Punishment createPunishment(PunishmentType type, UUID player, UUID executor, String reason, long duration);
+    Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason, long duration);
 }

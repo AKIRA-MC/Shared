@@ -8,6 +8,7 @@ import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.discord.Field;
+import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import fr.akiramc.shared.util.TimeUtil;
 import lombok.Getter;
@@ -29,16 +30,18 @@ public class ClientPunishment implements Punishment, DataSerializable {
 
     private UUID executor;
     private PunishmentType type;
+    private BukkitServerType serverType;
     private String reason;
     private long creationTime = System.currentTimeMillis();
     private List<ClientPunishmentModification> modifications = new ArrayList<>();
     private long duration;
     private boolean valid = true;
 
-    public ClientPunishment(UUID player, UUID executor, PunishmentType type, String reason, long duration) {
+    public ClientPunishment(UUID player, UUID executor, PunishmentType type, BukkitServerType serverType, String reason, long duration) {
         this.player = player;
         this.executor = executor;
         this.type = type;
+        this.serverType = serverType;
         this.reason = reason;
         this.duration = duration;
     }
@@ -119,6 +122,7 @@ public class ClientPunishment implements Punishment, DataSerializable {
         output.writeLong(executor.getLeastSignificantBits());
 
         output.writeInt(type.ordinal());
+        output.writeInt(serverType.ordinal());
         ObjectDataHelper.writeString(output, reason);
         output.writeLong(creationTime);
         output.writeLong(duration);
@@ -138,6 +142,7 @@ public class ClientPunishment implements Punishment, DataSerializable {
         executor = new UUID(input.readLong(), input.readLong());
 
         type = PunishmentType.values()[input.readInt()];
+        serverType = BukkitServerType.values()[input.readInt()];
         reason = ObjectDataHelper.readString(input);
         creationTime = input.readLong();
         duration = input.readLong();
