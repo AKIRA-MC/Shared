@@ -12,6 +12,7 @@ import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.punishment.PunishmentHandler;
 import fr.akiramc.shared.rank.RankHandler;
 import fr.akiramc.shared.report.ReportHandler;
+import fr.akiramc.shared.screenshare.ScreenShareHandler;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.QueueHandler;
 import fr.akiramc.shared.statistics.StatisticsHandler;
@@ -220,6 +221,10 @@ public class API {
         return implementation.getAchievementHandler();
     }
 
+    public static ScreenShareHandler getScreenShareHandler() {
+        return implementation.getScreenShareHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -311,5 +316,7 @@ public class API {
         ModeHandler getModeHandler();
 
         AchievementHandler getAchievementHandler();
+
+        ScreenShareHandler getScreenShareHandler();
     }
 }
