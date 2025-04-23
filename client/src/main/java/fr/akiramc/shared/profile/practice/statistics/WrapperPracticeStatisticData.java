@@ -3,6 +3,7 @@ package fr.akiramc.shared.profile.practice.statistics;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.profile.practice.PracticeStatisticData;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,7 +15,7 @@ import java.io.IOException;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class WrapperPracticeStatisticData implements DataSerializable {
+public class WrapperPracticeStatisticData implements DataSerializable, PracticeStatisticData {
     private int elo = 1400;
     private int highestElo = 1400;
     private int wins = 0;

@@ -1,6 +1,7 @@
 package fr.akiramc.shared.profile;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.util.chat.SharedColor;
 
 import java.util.Collection;
 import java.util.Map;
@@ -180,4 +181,9 @@ public interface ProfileHandler {
      * @return The profile of the player
      */
     Profile loadProfile(String name);
+
+    // Practice stuff
+    SharedColor getColor(UUID uniqueId);
+
+    void setColor(UUID uniqueId, SharedColor color);
 }

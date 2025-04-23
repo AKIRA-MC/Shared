@@ -35,6 +35,8 @@ public class HazelcastHandler {
 
     public static final String PRACTICE_PROFILES = "practice_profiles";
 
+    public static final String PROFILE_COLORS_MAP = "profile_colors";
+
     public static final String POLAR_PROFILES = "polar_profiles";
 
     private final ClientAPI clientAPI;

@@ -5,8 +5,10 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.modules.alts.protocol.*;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
+import fr.akiramc.shared.profile.practice.collection.ProfileDataCollection;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ProtocolHandler;
+import fr.akiramc.shared.util.chat.SharedColor;
 import lombok.Getter;
 
 import java.util.*;
@@ -33,6 +35,9 @@ public class ClientProfileHandler implements ProfileHandler {
 
     // Practice, only usefull for the rest api for now
     private final IMap<UUID, WrapperProfileData> profileDataMap;
+    private final IMap<UUID, SharedColor> profileColors;
+
+    private final ProfileDataCollection profileDataCollection;
 
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -44,11 +49,15 @@ public class ClientProfileHandler implements ProfileHandler {
         this.discordToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
         this.discordCodeToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
         this.nameToTextureCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
-        this.profileDataMap = hazelcastHandler.getMap(HazelcastHandler.PRACTICE_PROFILES);
 
         ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
         protocolHandler.registerAdapter(ProfileAltAddPacket.class, null);
         protocolHandler.registerAdapter(ProfileAltRemovePacket.class, null);
+
+        // Practice
+        this.profileDataMap = hazelcastHandler.getMap(HazelcastHandler.PRACTICE_PROFILES);
+        this.profileColors = hazelcastHandler.getMap(HazelcastHandler.PROFILE_COLORS_MAP);
+        this.profileDataCollection = new ProfileDataCollection();
     }
 
     @Override
@@ -318,6 +327,38 @@ public class ClientProfileHandler implements ProfileHandler {
             } else {
                 consumer.accept(null);
             }
+        });
+    }
+
+
+    // Practice stuff
+    @Override
+    public SharedColor getColor(UUID uniqueId) {
+        return this.profileColors.getOrDefault(uniqueId, SharedColor.GRAY);
+    }
+
+    @Override
+    public void setColor(UUID uniqueId, SharedColor color) {
+        this.profileColors.putAsync(uniqueId, color);
+    }
+
+    public WrapperProfileData loadProfileData(UUID uniqueId) {
+        if (profileDataMap.containsKey(uniqueId)) {
+            return profileDataMap.get(uniqueId);
+        }
+
+        return profileDataCollection.loadProfileData(uniqueId).block();
+    }
+
+    public void loadProfileData(UUID uniqueId, Consumer<WrapperProfileData> callback) {
+        if (profileDataMap.containsKey(uniqueId)) {
+            profileDataMap.getAsync(uniqueId).thenAccept(callback);
+            return;
+        }
+
+        profileDataCollection.loadProfileData(uniqueId).subscribe(engineProfileData -> {
+            callback.accept(engineProfileData);
+            profileDataMap.putAsync(uniqueId, engineProfileData);
         });
     }
 }
