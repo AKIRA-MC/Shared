@@ -4,6 +4,7 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.modules.alts.protocol.*;
+import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import lombok.Getter;
@@ -30,6 +31,9 @@ public class ClientProfileHandler implements ProfileHandler {
     private final Map<UUID, ClientProfile> disguiseFakeProfilesUniqueId = new HashMap<>();
     private final Map<UUID, UUID> disguiseToRealProfile = new HashMap<>();
 
+    // Practice, only usefull for the rest api for now
+    private final IMap<UUID, WrapperProfileData> profileDataMap;
+
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
@@ -40,6 +44,7 @@ public class ClientProfileHandler implements ProfileHandler {
         this.discordToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_TO_UUID_MAP);
         this.discordCodeToUUIDCache = hazelcastHandler.getMap(HazelcastHandler.DISCORD_CACHE_TO_UUID_MAP);
         this.nameToTextureCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
+        this.profileDataMap = hazelcastHandler.getMap(HazelcastHandler.PRACTICE_PROFILES);
 
         ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
         protocolHandler.registerAdapter(ProfileAltAddPacket.class, null);
