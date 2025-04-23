@@ -30,7 +30,6 @@ public class HazelcastHandler {
     public static final String MATCH_MAP = "match";
 
     public static final String PUNISHMENTS_MAP = "punishments";
-    public static final String SCREENSHARE_LIST = "screenshare";
 
     public static final String STATISTICS_MAP = "statistics";
 

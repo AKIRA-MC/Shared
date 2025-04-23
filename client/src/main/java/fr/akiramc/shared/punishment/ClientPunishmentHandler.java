@@ -1,6 +1,5 @@
 package fr.akiramc.shared.punishment;
 
-import com.hazelcast.collection.IList;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
@@ -26,13 +25,11 @@ public class ClientPunishmentHandler implements PunishmentHandler {
     private final ClientAPI clientAPI;
 
     private final IMap<UUID, List<ClientPunishment>> punishments;
-    private final IList<UUID> screenshare;
 
     public ClientPunishmentHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
         this.punishments = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.PUNISHMENTS_MAP);
-        this.screenshare = clientAPI.getHazelcastHandler().getList(HazelcastHandler.SCREENSHARE_LIST);
 
         ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
         protocolHandler.registerAdapter(PunishmentAddPacket.class, null);
@@ -201,27 +198,5 @@ public class ClientPunishmentHandler implements PunishmentHandler {
     @Override
     public Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason, long duration) {
         return new ClientPunishment(player, executor, type, serverType, reason, duration);
-    }
-
-    @Override
-    public boolean isScreenShare(UUID uniqueId) {
-        return screenshare.contains(uniqueId);
-    }
-
-    @Override
-    public void addScreenShare(UUID uniqueId) {
-        if (!screenshare.contains(uniqueId)) {
-            screenshare.add(uniqueId);
-        }
-    }
-
-    @Override
-    public void removeScreenShare(UUID uniqueId) {
-        screenshare.remove(uniqueId);
-    }
-
-    @Override
-    public List<UUID> getScreenShare() {
-        return Collections.unmodifiableList(screenshare);
     }
 }

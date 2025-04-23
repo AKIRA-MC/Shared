@@ -29,6 +29,7 @@ import fr.akiramc.shared.protocol.impl.staff.StaffBroadcastPacket;
 import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import fr.akiramc.shared.rank.ClientRankHandler;
 import fr.akiramc.shared.report.ClientReportHandler;
+import fr.akiramc.shared.screenshare.ClientScreenShareHandler;
 import fr.akiramc.shared.server.ClientServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.ClientQueueHandler;
 import fr.akiramc.shared.server.protocol.entityid.EntityIdChangeListener;
@@ -76,6 +77,7 @@ public class ClientAPI implements API.Implementation {
     private final TranslationHandler translationHandler;
     private final ClientModeHandler modeHandler;
     private final ClientAchievementHandler achievementHandler;
+    private final ClientScreenShareHandler screenShareHandler;
 
     private final String ip;
     private final int port;
@@ -107,6 +109,7 @@ public class ClientAPI implements API.Implementation {
         this.polarHandler = new PolarHandler(this);
         this.modeHandler = new ClientModeHandler(this);
         this.achievementHandler = new ClientAchievementHandler();
+        this.screenShareHandler = new ClientScreenShareHandler(this);
 
         this.registerPackets();
     }
