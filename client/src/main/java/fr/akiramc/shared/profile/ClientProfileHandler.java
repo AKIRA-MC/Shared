@@ -126,9 +126,13 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public Profile createProfile(UUID uniqueId, String name, boolean online, String ip) {
         ClientProfile newProfile = new ClientProfile(uniqueId, name);
-        newProfile.setFirstSeen(System.currentTimeMillis());
+
+        long timeMillis = System.currentTimeMillis();
+
+        newProfile.setFirstSeen(timeMillis);
         newProfile.setPlayTime(0);
-        newProfile.setLastSeen(System.currentTimeMillis());
+        newProfile.setLastSeen(timeMillis);
+        newProfile.setLastLogin(timeMillis);
         newProfile.setNewIp(ip);
 
         this.playersCache.putAsync(uniqueId, newProfile);
