@@ -21,7 +21,7 @@ import fr.akiramc.shared.profile.modules.disguise.ClientProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
-import fr.akiramc.shared.profile.modules.prestige.ClientProfilePrestige;
+import fr.akiramc.shared.profile.modules.level.ClientProfileLevel;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
@@ -59,7 +59,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfile2fa twoFactor = new ClientProfile2fa();
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
     private ClientProfileInventory inventory = new ClientProfileInventory();
-    private ClientProfilePrestige prestige = new ClientProfilePrestige();
+    private ClientProfileLevel level = new ClientProfileLevel();
     private ClientProfileCoins coins = new ClientProfileCoins();
     private ClientProfileHeads heads = new ClientProfileHeads();
     private ClientProfileStaff staff = new ClientProfileStaff();
@@ -67,12 +67,12 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileRawData rawData = new ClientProfileRawData();
     private ClientProfileAchievement achievement = new ClientProfileAchievement();
 
+    private long lastLogin = -1L;
     private long lastSeen = -1L;
     private long firstSeen = -1L;
     private long playTime = -1L;
 
     private int hosts = 0;
-    private int asHosts = 0;
 
     private UUID guildId = null;
     private String discordId = ClientAPI.DEV || ClientAPI.BETA ? "000000000000000000" : null;
@@ -176,18 +176,18 @@ public class ClientProfile implements Profile, DataSerializable {
         twoFactor.writeData(output);
         blacklists.writeData(output);
         inventory.writeData(output);
-        prestige.writeData(output);
+        level.writeData(output);
         coins.writeData(output);
         staff.writeData(output);
         disguise.writeData(output);
         rawData.writeData(output);
         achievement.writeData(output);
 
+        output.writeLong(lastLogin);
         output.writeLong(lastSeen);
         output.writeLong(firstSeen);
         output.writeLong(playTime);
         output.writeInt(hosts);
-        output.writeInt(asHosts);
 
         ObjectDataHelper.writeString(output, discordId == null ? "$undefined" : discordId);
 
@@ -228,18 +228,18 @@ public class ClientProfile implements Profile, DataSerializable {
         twoFactor.readData(input);
         blacklists.readData(input);
         inventory.readData(input);
-        prestige.readData(input);
+        level.readData(input);
         coins.readData(input);
         staff.readData(input);
         disguise.readData(input);
         rawData.readData(input);
         achievement.readData(input);
 
+        lastLogin = input.readLong();
         lastSeen = input.readLong();
         firstSeen = input.readLong();
         playTime = input.readLong();
         hosts = input.readInt();
-        asHosts = input.readInt();
 
         String discordId = ObjectDataHelper.readString(input);
         if (discordId.equals("$undefined")) {

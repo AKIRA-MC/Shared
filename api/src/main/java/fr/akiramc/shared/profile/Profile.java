@@ -12,7 +12,7 @@ import fr.akiramc.shared.profile.modules.disguise.ProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
-import fr.akiramc.shared.profile.modules.prestige.ProfilePrestige;
+import fr.akiramc.shared.profile.modules.level.ProfileLevel;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -138,14 +138,14 @@ public interface Profile {
      *
      * @return The staff of the player
      */
-    ProfileStaff getStaff();
+    ProfileLevel getLevel();
 
     /**
-     * The prestige of the player
+     * The staff of the player
      *
-     * @return The prestige of the player
+     * @return The staff of the player
      */
-    ProfilePrestige getPrestige();
+    ProfileStaff getStaff();
 
     /**
      * The coins of the player
@@ -169,6 +169,10 @@ public interface Profile {
     ProfileRawData getRawData();
 
     ProfileAchievement getAchievement();
+
+    long getLastLogin();
+
+    void setLastLogin(long lastLogin);
 
     /**
      * The last time the player was seen
@@ -225,20 +229,6 @@ public interface Profile {
      * @param hosts The total hosts to set
      */
     void setHosts(int hosts);
-
-    /**
-     * The all-stars hosts of the player
-     *
-     * @return The all-stars hosts of the player
-     */
-    int getAsHosts();
-
-    /**
-     * The all-stars hosts to set
-     *
-     * @param asHosts The all-stars hosts to set
-     */
-    void setAsHosts(int asHosts);
 
     /**
      * The guild id of the player (may be null)

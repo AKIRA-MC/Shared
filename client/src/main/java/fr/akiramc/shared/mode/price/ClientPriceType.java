@@ -53,26 +53,6 @@ public enum ClientPriceType implements PriceType {
 
         profile.setHosts(Math.max(0, profile.getHosts() - mode.getPrice().getPrice()));
         API.getProfileHandler().saveProfile(profile);
-    }),
-    AS_HOST("ASHost", (profile, mode) -> {
-        if (mode.isUnlimitedHost(profile.getUniqueId()) || profile.getRanks().hasPermission(1000) || !mode.getPrice().isEnable()) {
-            return null;
-        }
-
-        if (profile.getAsHosts() < mode.getPrice().getPrice()) {
-            return String.join("\n",
-                    "§4┃ §cTu n'as pas assez de crédits §4All Stars UHC§c pour créer une partie.",
-                    " §8» §fTu peux en obtenir en achetant des tickets sur le discord officiel: §bhttps://discord.gg/wdg8rVnXg4"
-            );
-        }
-        return null;
-    }, (profile, mode) -> {
-        if (mode.isUnlimitedHost(profile.getUniqueId()) || profile.getRanks().hasPermission(1000) || !mode.getPrice().isEnable()) {
-            return;
-        }
-
-        profile.setAsHosts(Math.max(0, profile.getAsHosts() - mode.getPrice().getPrice()));
-        API.getProfileHandler().saveProfile(profile);
     });
 
     private final String name;
