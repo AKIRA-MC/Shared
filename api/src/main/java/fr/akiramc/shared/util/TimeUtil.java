@@ -1,9 +1,11 @@
 package fr.akiramc.shared.util;
 
 import org.apache.commons.lang3.time.DurationFormatUtils;
+import org.apache.commons.lang3.tuple.Pair;
 
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
+import java.time.*;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -14,15 +16,18 @@ import java.util.concurrent.TimeUnit;
  * This class contains utility methods for time.
  */
 public class TimeUtil {
+    public static final Calendar CALENDAR = GregorianCalendar.getInstance();
     public static final long PERMANENT = -1;
+    public static final TimeZone TIME_ZONE = TimeZone.getTimeZone("Europe/Paris");
     public static final SimpleDateFormat FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
     public static final SimpleDateFormat TIME_FORMAT = new SimpleDateFormat("HH:mm:ss");
     public static final ThreadLocal<DecimalFormat> SECONDS = ThreadLocal.withInitial(() -> new DecimalFormat("0.#"));
     public static final ThreadLocal<DecimalFormat> TRAILING = ThreadLocal.withInitial(() -> new DecimalFormat("0"));
 
     static {
-        FORMAT.setTimeZone(TimeZone.getTimeZone("Europe/Paris"));
-        TIME_FORMAT.setTimeZone(TimeZone.getTimeZone("Europe/Paris"));
+        CALENDAR.setTimeZone(TIME_ZONE);
+        FORMAT.setTimeZone(TIME_ZONE);
+        TIME_FORMAT.setTimeZone(TIME_ZONE);
     }
 
     private static String formatDuration(long input) {
@@ -328,5 +333,17 @@ public class TimeUtil {
         } else {
             return minutes > 0L ? minutes + "m" : seconds + "s";
         }
+    }
+
+    public static Pair<Integer, Month> convertMillisToDateParts(long millis) {
+        LocalDateTime dateTime = LocalDateTime.ofInstant(
+                Instant.ofEpochMilli(millis),
+                TIME_ZONE.toZoneId()
+        );
+
+        int dayOfMonth = dateTime.getDayOfMonth();
+        Month month = dateTime.getMonth();
+
+        return Pair.of(dayOfMonth, month);
     }
 }
