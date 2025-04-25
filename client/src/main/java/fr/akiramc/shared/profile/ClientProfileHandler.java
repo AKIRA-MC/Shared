@@ -5,6 +5,7 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
 import fr.akiramc.shared.profile.modules.alts.protocol.*;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
+import fr.akiramc.shared.profile.practice.collection.NameColorCollection;
 import fr.akiramc.shared.profile.practice.collection.ProfileDataCollection;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ProtocolHandler;
@@ -38,6 +39,7 @@ public class ClientProfileHandler implements ProfileHandler {
     private final IMap<UUID, SharedColor> profileColors;
 
     private final ProfileDataCollection profileDataCollection;
+    private final NameColorCollection nameColorCollection;
 
     public ClientProfileHandler(ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
@@ -57,7 +59,9 @@ public class ClientProfileHandler implements ProfileHandler {
         // Practice
         this.profileDataMap = hazelcastHandler.getMap(HazelcastHandler.PRACTICE_PROFILES);
         this.profileColors = hazelcastHandler.getMap(HazelcastHandler.PROFILE_COLORS_MAP);
-        this.profileDataCollection = new ProfileDataCollection();
+
+        this.profileDataCollection = new ProfileDataCollection(clientAPI.getMongoHandler());
+        this.nameColorCollection = new NameColorCollection(clientAPI.getMongoHandler());
     }
 
     @Override
@@ -344,6 +348,7 @@ public class ClientProfileHandler implements ProfileHandler {
     @Override
     public void setColor(UUID uniqueId, SharedColor color) {
         this.profileColors.putAsync(uniqueId, color);
+        nameColorCollection.saveNameColor(uniqueId, color).subscribe();
     }
 
     public WrapperProfileData loadProfileData(UUID uniqueId) {

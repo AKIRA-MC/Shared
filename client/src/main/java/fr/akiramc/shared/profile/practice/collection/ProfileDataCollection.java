@@ -5,6 +5,7 @@ import com.mongodb.client.model.ReplaceOptions;
 import com.mongodb.client.result.UpdateResult;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mongo.MongoCollection;
+import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import org.bson.Document;
 import reactor.core.publisher.Mono;
@@ -12,8 +13,8 @@ import reactor.core.publisher.Mono;
 import java.util.UUID;
 
 public class ProfileDataCollection extends MongoCollection {
-    public ProfileDataCollection() {
-        super("practice_profiles", ClientAPI.getInstance().getMongoHandler());
+    public ProfileDataCollection(MongoHandler mongoHandler) {
+        super("practice_profiles", mongoHandler);
     }
 
     public Mono<WrapperProfileData> loadProfileData(UUID uniqueId) {
