@@ -102,6 +102,16 @@ public class EloRankingUtil {
         );
     }
 
+    public synchronized List<RankingData> getTopRankings(int count, int offset) {
+        if (localTopRankings.isEmpty() || offset >= localTopRankings.size()) {
+            return Collections.emptyList();
+        }
+
+        return Collections.unmodifiableList(
+                localTopRankings.subList(offset, Math.min(offset + count, localTopRankings.size()))
+        );
+    }
+
     public synchronized int getMinimumCachedElo() {
         if (localTopRankings.isEmpty()) {
             return 0;

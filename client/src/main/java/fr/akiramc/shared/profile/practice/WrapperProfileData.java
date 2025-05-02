@@ -28,6 +28,34 @@ public class WrapperProfileData implements DataSerializable {
 
     protected long playTime = 0L;
 
+    private PracticeSeason getCurrentSeason() {
+        return PracticeSeason.values()[PracticeSeason.values().length - 1];
+    }
+
+    public int getMatches() {
+        int matches = 0;
+
+        for (String ladder : getCurrentSeason().getLadders()) {
+            if (rankedStatistics.containsKey(ladder)) {
+                matches += rankedStatistics.get(ladder).getMatches();
+            }
+        }
+
+        return matches;
+    }
+
+    public int getWins() {
+        int wins = 0;
+
+        for (String ladder : getCurrentSeason().getLadders()) {
+            if (rankedStatistics.containsKey(ladder)) {
+                wins += rankedStatistics.get(ladder).getWins();
+            }
+        }
+
+        return wins;
+    }
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());

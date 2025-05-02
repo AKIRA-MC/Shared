@@ -9,8 +9,13 @@ import com.hazelcast.collection.IList;
 import com.hazelcast.config.*;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
+import com.hazelcast.nio.serialization.StreamSerializer;
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.practice.WrapperProfileData;
+import fr.akiramc.shared.profile.practice.hazelcast.WrapperProfileDataSerializer;
 import lombok.Getter;
+import lombok.SneakyThrows;
+import org.checkerframework.checker.units.qual.C;
 
 import javax.annotation.Nonnull;
 
@@ -42,6 +47,7 @@ public class HazelcastHandler {
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 
+    @SneakyThrows
     public HazelcastHandler(String ip, ClientAPI clientAPI) {
         this.clientAPI = clientAPI;
 
@@ -70,6 +76,40 @@ public class HazelcastHandler {
                 .setJitter(0.2);
 
         this.setupNearCache(config);
+
+        SerializerConfig serializerConfig;
+
+        try {
+            Class<?> clazz = Class.forName("fr.akiramc.practice.profile.data.hazelcast.PracticeProfileDataSerializer");
+            StreamSerializer<WrapperProfileData> object = (StreamSerializer<WrapperProfileData>) clazz.getDeclaredConstructor().newInstance();
+
+            serializerConfig = new SerializerConfig()
+                    .setImplementation(object)
+                    .setTypeClass(WrapperProfileData.class);
+
+            System.out.println("Serializer loaded: " + object.getClass().getName());
+        } catch (Exception e) {
+            ClassLoader classLoader = new ClassLoader() {
+                @Override
+                public Class<?> loadClass(String name) throws ClassNotFoundException {
+                    if (name.equals("fr.akiramc.practice.profile.data.EngineProfileData")) {
+                        // Retourner WrapperProfileData à la place
+                        return WrapperProfileData.class;
+                    }
+                    return super.loadClass(name);
+                }
+            };
+
+            config.setClassLoader(classLoader);
+
+            serializerConfig = new SerializerConfig()
+                    .setImplementation(new WrapperProfileDataSerializer())
+                    .setTypeClass(WrapperProfileData.class);
+
+            System.out.println("Default serializer loaded: " + serializerConfig.getImplementation().getClass().getName());
+        }
+
+        config.getSerializationConfig().addSerializerConfig(serializerConfig);
 
         hzcInstance = HazelcastClient.newHazelcastClient(config);
     }

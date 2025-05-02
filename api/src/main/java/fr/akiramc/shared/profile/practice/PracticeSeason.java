@@ -1,0 +1,33 @@
+package fr.akiramc.shared.profile.practice;
+
+import lombok.Getter;
+
+import java.util.List;
+
+@Getter
+public enum PracticeSeason {
+    ONE(1, "I", List.of(
+            "AllStars",
+            "UHC",
+            "CaveUHC",
+            "HG-Simulator",
+            "NoDebuff",
+            "SkyWars",
+            "Random"
+    ), 1704132000000L, 1767290400000L);
+
+    private final int id;
+    private final String name;
+    private final List<String> ladders;
+
+    private final long startDate;
+    private final long endDate;
+
+    PracticeSeason(int id, String name, List<String> ladders, long startDate, long endDate) {
+        this.id = id;
+        this.name = name;
+        this.ladders = ladders;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+}

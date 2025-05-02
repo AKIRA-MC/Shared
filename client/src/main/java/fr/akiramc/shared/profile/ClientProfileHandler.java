@@ -1,5 +1,6 @@
 package fr.akiramc.shared.profile;
 
+import com.hazelcast.config.SerializerConfig;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
@@ -7,6 +8,7 @@ import fr.akiramc.shared.profile.modules.alts.protocol.*;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import fr.akiramc.shared.profile.practice.collection.NameColorCollection;
 import fr.akiramc.shared.profile.practice.collection.ProfileDataCollection;
+import fr.akiramc.shared.profile.practice.hazelcast.WrapperProfileDataSerializer;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.util.chat.SharedColor;
@@ -361,13 +363,9 @@ public class ClientProfileHandler implements ProfileHandler {
 
     public void loadProfileData(UUID uniqueId, Consumer<WrapperProfileData> callback) {
         if (profileDataMap.containsKey(uniqueId)) {
-            profileDataMap.getAsync(uniqueId).thenAccept(callback);
             return;
         }
 
-        profileDataCollection.loadProfileData(uniqueId).subscribe(engineProfileData -> {
-            callback.accept(engineProfileData);
-            profileDataMap.putAsync(uniqueId, engineProfileData);
-        });
+        profileDataCollection.loadProfileData(uniqueId).subscribe(callback);
     }
 }
