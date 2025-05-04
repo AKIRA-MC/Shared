@@ -1,11 +1,10 @@
 package fr.akiramc.shared.server;
 
 import com.google.common.util.concurrent.ListenableScheduledFuture;
-import fr.akiramc.shared.API;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.discord.Field;
-import fr.akiramc.shared.server.protocol.update.ServerCreatePacket;
+import fr.akiramc.shared.server.protocol.update.packet.ServerCreatePacket;
 import fr.akiramc.shared.util.TimeUtil;
 
 import java.awt.*;
@@ -46,22 +45,6 @@ public class ServerUpdaterThread {
             if (first) {
                 first = false;
                 serverHandler.getClientAPI().getProtocolHandler().sendPacket(new ServerCreatePacket((ClientServerData) serverData));
-
-                List<Field> fields = new ArrayList<>();
-                fields.add(new Field("ID", serverData.getId(), true));
-                fields.add(new Field("Date", TimeUtil.formatDate(serverData.getFirstUpdate()), true));
-                fields.add(new Field("Type", serverData.getServerType().getName(), true));
-                fields.add(new Field("Nom", serverData.getName(), true));
-
-                DiscordMessagePacket packet = new DiscordMessagePacket(
-                        Channel.SERVERS,
-                        "Nouveau Serveur",
-                        "Un nouveau serveur vient de se lancer. Voici les informations sur le serveur.",
-                        "",
-                        fields,
-                        Color.GREEN
-                );
-                serverHandler.getClientAPI().getProtocolHandler().sendPacket(packet);
             }
         }
     }

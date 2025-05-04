@@ -1,19 +1,19 @@
-package fr.akiramc.shared.server.protocol.update;
+package fr.akiramc.shared.server.protocol.update.packet;
 
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.protocol.Packet;
 import fr.akiramc.shared.server.ClientServerData;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 
 @Getter
-@NoArgsConstructor
-public class ServerUpdatePacket implements Packet {
+@RequiredArgsConstructor
+public class ServerDeletePacket implements Packet {
     private String data;
     private String className;
 
-    public ServerUpdatePacket(ClientServerData serverData) {
+    public ServerDeletePacket(ClientServerData serverData) {
         this.className = serverData.getClass().getName();
         this.data = ClientAPI.getInstance().getProtocolHandler().getGson().toJson(serverData);
     }

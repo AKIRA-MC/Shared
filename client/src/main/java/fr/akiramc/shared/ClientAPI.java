@@ -39,7 +39,6 @@ import fr.akiramc.shared.server.protocol.network.NetworkUpdateListener;
 import fr.akiramc.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.akiramc.shared.server.protocol.queue.*;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
-import fr.akiramc.shared.server.protocol.update.*;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
 import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
 import fr.akiramc.shared.util.IPUtil;
@@ -97,6 +96,7 @@ public class ClientAPI implements API.Implementation {
         this.mongoHandler = new MongoHandler(this);
         this.hazelcastHandler = new HazelcastHandler(ip, this);
         this.protocolHandler = new ClientProtocolHandler(ip, this);
+        this.eventHandler = new ClientEventHandler(this);
 
         this.profileHandler = new ClientProfileHandler(this);
         this.rankHandler = new ClientRankHandler(this);
@@ -112,7 +112,6 @@ public class ClientAPI implements API.Implementation {
         this.modeHandler = new ClientModeHandler(this);
         this.achievementHandler = new ClientAchievementHandler();
         this.screenShareHandler = new ClientScreenShareHandler(this);
-        this.eventHandler = new ClientEventHandler(this);
 
         this.registerPackets();
     }
@@ -123,14 +122,11 @@ public class ClientAPI implements API.Implementation {
 
     private void registerPackets() {
         protocolHandler.registerAdapter(ProfileUpdatePacket.class, new ProfileUpdateListener(profileHandler));
-        protocolHandler.registerAdapter(ServerUpdatePacket.class, new ServerUpdateListener(serverHandler));
-        protocolHandler.registerAdapter(ServerDeletePacket.class, new ServerDeleteListener(serverHandler));
         protocolHandler.registerAdapter(NetworkUpdatePacket.class, new NetworkUpdateListener(serverHandler));
         protocolHandler.registerAdapter(EntityIdChangePacket.class, new EntityIdChangeListener(serverHandler));
         protocolHandler.registerAdapter(GuildUpdatePacket.class, new GuildUpdateListener(guildHandler));
         protocolHandler.registerAdapter(GuildDeletePacket.class, new GuildDeleteListener(guildHandler));
 
-        protocolHandler.registerAdapter(ServerCreatePacket.class, null);
         protocolHandler.registerAdapter(SendPlayerPacket.class, null);
         protocolHandler.registerAdapter(FriendListMenuPacket.class, null);
         protocolHandler.registerAdapter(GrantListMenuPacket.class, null);

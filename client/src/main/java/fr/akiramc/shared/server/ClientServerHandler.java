@@ -12,6 +12,7 @@ import eu.cloudnetservice.driver.service.ServiceTask;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mode.impl.MiniGameMode;
 import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.impl.game.ClientGameServerData;
 import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
@@ -25,15 +26,16 @@ import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import fr.akiramc.shared.server.bukkit.impl.uhc.*;
 import fr.akiramc.shared.server.protocol.entityid.EntityIdChangePacket;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
-import fr.akiramc.shared.server.protocol.update.ServerDeletePacket;
-import fr.akiramc.shared.server.protocol.update.ServerUpdatePacket;
+import fr.akiramc.shared.server.protocol.update.packet.ServerCreatePacket;
+import fr.akiramc.shared.server.protocol.update.packet.ServerDeletePacket;
+import fr.akiramc.shared.server.protocol.update.listener.ServerListener;
+import fr.akiramc.shared.server.protocol.update.packet.ServerUpdatePacket;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.function.TriConsumer;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BiConsumer;
 
 @Getter
 @Setter
@@ -71,6 +73,12 @@ public class ClientServerHandler implements ServerHandler {
         this.customData = clientAPI.getHazelcastHandler().getMap("customData");
 
         this.currentPictureEntityId = customData.getOrDefault(PICTURES_ENTITY_ID, 1_000);
+
+        ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
+        ServerListener serverListener = new ServerListener(clientAPI, this);
+        protocolHandler.registerAdapter(ServerCreatePacket.class, serverListener);
+        protocolHandler.registerAdapter(ServerDeletePacket.class, serverListener);
+        protocolHandler.registerAdapter(ServerUpdatePacket.class, serverListener);
 
         this.testCloudNet();
     }
@@ -241,8 +249,12 @@ public class ClientServerHandler implements ServerHandler {
 
     @Override
     public void removeServer(String id) {
-        this.serversData.remove(id);
-        clientAPI.getProtocolHandler().sendPacket(new ServerDeletePacket(id));
+        ClientServerData clientServerData = this.serversData.remove(id);
+
+        if (clientServerData == null) {
+            return;
+        }
+        clientAPI.getProtocolHandler().sendPacket(new ServerDeletePacket(clientServerData));
     }
 
     @Override
