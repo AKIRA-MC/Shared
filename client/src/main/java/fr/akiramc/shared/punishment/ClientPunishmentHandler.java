@@ -10,7 +10,10 @@ import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.protocol.discord.Channel;
 import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
 import fr.akiramc.shared.protocol.discord.Field;
-import fr.akiramc.shared.punishment.protocol.*;
+import fr.akiramc.shared.punishment.protocol.listener.PunishmentListener;
+import fr.akiramc.shared.punishment.protocol.packet.PunishmentAddPacket;
+import fr.akiramc.shared.punishment.protocol.packet.PunishmentRemovePacket;
+import fr.akiramc.shared.punishment.protocol.packet.PunishmentUpdatePacket;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.util.TimeUtil;
 import lombok.Getter;
@@ -32,8 +35,11 @@ public class ClientPunishmentHandler implements PunishmentHandler {
         this.punishments = clientAPI.getHazelcastHandler().getMap(HazelcastHandler.PUNISHMENTS_MAP);
 
         ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
-        protocolHandler.registerAdapter(PunishmentAddPacket.class, null);
-        protocolHandler.registerAdapter(PunishmentRemovePacket.class, null);
+
+        PunishmentListener punishmentListener = new PunishmentListener(clientAPI);
+        protocolHandler.registerAdapter(PunishmentAddPacket.class, punishmentListener);
+        protocolHandler.registerAdapter(PunishmentRemovePacket.class, punishmentListener);
+        protocolHandler.registerAdapter(PunishmentUpdatePacket.class, punishmentListener);
     }
 
     @Override
