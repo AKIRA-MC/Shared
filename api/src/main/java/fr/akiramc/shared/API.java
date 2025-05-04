@@ -2,6 +2,7 @@ package fr.akiramc.shared;
 
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import fr.akiramc.shared.achievement.AchievementHandler;
+import fr.akiramc.shared.event.EventHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
 import fr.akiramc.shared.match.MatchHandler;
@@ -225,6 +226,10 @@ public class API {
         return implementation.getScreenShareHandler();
     }
 
+    public static EventHandler getEventHandler() {
+        return implementation.getEventHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -318,5 +323,7 @@ public class API {
         AchievementHandler getAchievementHandler();
 
         ScreenShareHandler getScreenShareHandler();
+
+        EventHandler getEventHandler();
     }
 }
