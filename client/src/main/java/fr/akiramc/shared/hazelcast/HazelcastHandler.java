@@ -7,6 +7,7 @@ import com.hazelcast.client.config.ClientNetworkConfig;
 import com.hazelcast.client.config.ConnectionRetryConfig;
 import com.hazelcast.collection.IList;
 import com.hazelcast.config.*;
+import com.hazelcast.core.Hazelcast;
 import com.hazelcast.core.HazelcastInstance;
 import com.hazelcast.map.IMap;
 import com.hazelcast.nio.serialization.StreamSerializer;
@@ -15,7 +16,6 @@ import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import fr.akiramc.shared.profile.practice.hazelcast.WrapperProfileDataSerializer;
 import lombok.Getter;
 import lombok.SneakyThrows;
-import org.checkerframework.checker.units.qual.C;
 
 import javax.annotation.Nonnull;
 
@@ -81,25 +81,21 @@ public class HazelcastHandler {
 
         try {
             Class<?> clazz = Class.forName("fr.akiramc.practice.profile.data.hazelcast.PracticeProfileDataSerializer");
-            StreamSerializer<WrapperProfileData> object = (StreamSerializer<WrapperProfileData>) clazz.getDeclaredConstructor().newInstance();
-
-            serializerConfig = new SerializerConfig()
-                    .setImplementation(object)
-                    .setTypeClass(WrapperProfileData.class);
-
+            StreamSerializer object = (StreamSerializer) clazz.getDeclaredConstructor(new Class[0]).newInstance(new Object[0]);
+            serializerConfig = new SerializerConfig().setImplementation(object).setTypeClass(WrapperProfileData.class);
             System.out.println("Serializer loaded: " + object.getClass().getName());
         } catch (Exception e) {
-            ClassLoader classLoader = new ClassLoader() {
+            final ClassLoader hazelcastClassLoader = Hazelcast.class.getClassLoader();
+            ClassLoader classLoader = new ClassLoader(hazelcastClassLoader) {
+
                 @Override
                 public Class<?> loadClass(String name) throws ClassNotFoundException {
                     if (name.equals("fr.akiramc.practice.profile.data.EngineProfileData")) {
-                        // Retourner WrapperProfileData à la place
                         return WrapperProfileData.class;
                     }
-                    return super.loadClass(name);
+                    return hazelcastClassLoader.loadClass(name);
                 }
             };
-
             config.setClassLoader(classLoader);
 
             serializerConfig = new SerializerConfig()
