@@ -31,7 +31,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.clientAPI = clientAPI;
 
         Config config = new Config();
-        config.useClusterServers().addNodeAddress("redis://" + clientAPI.getIp() + ":6379").setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
+        config.useClusterServers().addNodeAddress("redis://" + ip + ":6379").setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
 
         this.client = Redisson.create(config);
         this.topic = this.client.getTopic(ClientAPI.DEV ? "shared-client-dev" : ClientAPI.BETA ? "shared-client-beta" : "shared-client");
