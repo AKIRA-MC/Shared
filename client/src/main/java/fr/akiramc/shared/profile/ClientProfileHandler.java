@@ -1,14 +1,14 @@
 package fr.akiramc.shared.profile;
 
-import com.hazelcast.config.SerializerConfig;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.profile.modules.alts.protocol.*;
+import fr.akiramc.shared.profile.modules.alts.protocol.listener.AltListener;
+import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltAddPacket;
+import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltRemovePacket;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import fr.akiramc.shared.profile.practice.collection.NameColorCollection;
 import fr.akiramc.shared.profile.practice.collection.ProfileDataCollection;
-import fr.akiramc.shared.profile.practice.hazelcast.WrapperProfileDataSerializer;
 import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.util.chat.SharedColor;
@@ -55,8 +55,10 @@ public class ClientProfileHandler implements ProfileHandler {
         this.nameToTextureCache = hazelcastHandler.getMap(HazelcastHandler.UUID_TO_TEXTURE_MAP);
 
         ProtocolHandler protocolHandler = clientAPI.getProtocolHandler();
-        protocolHandler.registerAdapter(ProfileAltAddPacket.class, null);
-        protocolHandler.registerAdapter(ProfileAltRemovePacket.class, null);
+
+        AltListener altListener = new AltListener(clientAPI);
+        protocolHandler.registerAdapter(ProfileAltAddPacket.class, altListener);
+        protocolHandler.registerAdapter(ProfileAltRemovePacket.class, altListener);
 
         // Practice
         this.profileDataMap = hazelcastHandler.getMap(HazelcastHandler.PRACTICE_PROFILES);

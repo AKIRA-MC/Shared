@@ -12,7 +12,7 @@ import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
 import fr.akiramc.shared.profile.modules.alts.ClientAlt;
 import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
-import fr.akiramc.shared.profile.modules.alts.protocol.ProfileAltAddPacket;
+import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltAddPacket;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;

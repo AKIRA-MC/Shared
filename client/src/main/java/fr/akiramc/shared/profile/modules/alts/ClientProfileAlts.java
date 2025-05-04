@@ -3,10 +3,6 @@ package fr.akiramc.shared.profile.modules.alts;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import fr.akiramc.shared.API;
-import fr.akiramc.shared.profile.modules.alts.protocol.ProfileAltAddPacket;
-import fr.akiramc.shared.profile.modules.alts.protocol.ProfileAltRemovePacket;
-import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.Getter;
 
 import java.io.IOException;
