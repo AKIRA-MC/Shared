@@ -7,6 +7,5 @@ import lombok.Getter;
 @AllArgsConstructor
 public class RegisteredListener {
     private final Listener listener;
-    private final EventHandler eventHandler;
     private final EventPriority priority;
 }

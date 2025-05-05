@@ -31,7 +31,7 @@ public class ClientEventHandler implements EventHandler {
                 @SuppressWarnings("unchecked")
                 Class<? extends Event> eventClass = (Class<? extends Event>) parameterTypes[0];
 
-                var registeredListener = new RegisteredListener(listener, this, annotation.priority());
+                var registeredListener = new RegisteredListener(listener, annotation.priority());
 
                 lock.writeLock().lock();
                 try {
