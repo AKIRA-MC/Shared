@@ -4,6 +4,7 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.protocol.IncomingPacketHandler;
 import fr.akiramc.shared.protocol.PacketListener;
 import fr.akiramc.shared.punishment.event.list.PunishmentAddEvent;
+import fr.akiramc.shared.punishment.event.list.PunishmentRemoveEvent;
 import fr.akiramc.shared.punishment.event.list.PunishmentUpdateEvent;
 import fr.akiramc.shared.punishment.protocol.packet.PunishmentAddPacket;
 import fr.akiramc.shared.punishment.protocol.packet.PunishmentRemovePacket;
@@ -26,6 +27,6 @@ public class PunishmentListener implements PacketListener {
 
     @IncomingPacketHandler
     public void onRemove(PunishmentRemovePacket packet) {
-        clientAPI.getEventHandler().callEvent(new PunishmentUpdateEvent(packet.getPunishment()));
+        clientAPI.getEventHandler().callEvent(new PunishmentRemoveEvent(packet.getPunishment()));
     }
 }
