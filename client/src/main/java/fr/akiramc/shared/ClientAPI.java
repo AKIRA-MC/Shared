@@ -3,6 +3,7 @@ package fr.akiramc.shared;
 import com.google.common.util.concurrent.ListeningScheduledExecutorService;
 import com.google.common.util.concurrent.MoreExecutors;
 import fr.akiramc.shared.achievement.ClientAchievementHandler;
+import fr.akiramc.shared.cup.CupHandler;
 import fr.akiramc.shared.event.ClientEventHandler;
 import fr.akiramc.shared.polar.PolarHandler;
 import fr.akiramc.shared.guild.ClientGuildHandler;
@@ -72,6 +73,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientTwoFactorHandler twoFactorHandler;
     private final ClientReportHandler reportHandler;
     private final PolarHandler polarHandler;
+    private final CupHandler cupHandler;
 
     private final ListeningScheduledExecutorService executorService;
     private final TranslationHandler translationHandler;
@@ -109,6 +111,7 @@ public class ClientAPI implements API.Implementation {
         this.twoFactorHandler = new ClientTwoFactorHandler(this);
         this.reportHandler = new ClientReportHandler(this);
         this.polarHandler = new PolarHandler(this);
+        this.cupHandler = new CupHandler(this);
         this.modeHandler = new ClientModeHandler(this);
         this.achievementHandler = new ClientAchievementHandler();
         this.screenShareHandler = new ClientScreenShareHandler(this);
