@@ -8,9 +8,9 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.i18n.wrapper.WrapperProject;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.json.PostProcessAdapterFactory;
-import okhttp3.OkHttpClient;
-import okhttp3.Request;
+import okhttp3.*;
 
+import java.io.IOException;
 import java.time.Duration;
 import java.util.*;
 
@@ -178,5 +178,93 @@ public class ClientTranslationHandler implements TranslationHandler {
     public List<String> getTranslations(Profile profile, String key, String... placeholders) {
         String result = getTranslation(profile, key, placeholders);
         return new ArrayList<>(List.of(result.split("\n")));
+    }
+    
+    @Override
+    public String getOrCreateTranslation(Profile profile, String key, String defaultValue, String... placeholders) {
+        TranslationLang lang = profile.getLang();
+        String result = getTranslation(lang, key);
+        
+        // If translation doesn't exist, create it in Tolgee
+        if (result == null) {
+            createTranslationKey(key, defaultValue);
+            result = defaultValue;
+        }
+        
+        // Replace placeholders
+        for (int i = 0; i < placeholders.length; i++) {
+            result = result.replace("{" + i + "}", placeholders[i]);
+        }
+        
+        return result;
+    }
+    
+    @Override
+    public List<String> getOrCreateTranslations(Profile profile, String key, String defaultValue, String... placeholders) {
+        String result = getOrCreateTranslation(profile, key, defaultValue, placeholders);
+        return new ArrayList<>(List.of(result.split("\n")));
+    }
+    
+    /**
+     * Creates a new translation key in Tolgee with the provided default value.
+     * The key will be added to all available projects in the default language.
+     *
+     * @param key The translation key to create
+     * @param defaultValue The default value for the translation
+     * @return true if the key was created successfully in at least one project, false otherwise
+     */
+    private boolean createTranslationKey(String key, String defaultValue) {
+        if (projects.isEmpty() || apiKey == null || apiKey.isBlank()) {
+            return false;
+        }
+        
+        boolean success = false;
+        MediaType jsonType = MediaType.parse("application/json; charset=utf-8");
+        
+        //for (WrapperProject project : projects) {
+            JsonObject requestBody = new JsonObject();
+            requestBody.addProperty("key", key);
+            
+            JsonObject translations = new JsonObject();
+            translations.addProperty(DEFAULT_LANGUAGE.identifier(), defaultValue);
+            requestBody.add("translations", translations);
+            
+            RequestBody body = RequestBody.create(GSON.toJson(requestBody), jsonType);
+            
+            Request.Builder request = new Request.Builder()
+                    .url(TRANSLATION_URL + "/2/translations")
+                    .addHeader("User-Agent", "AKIRA - Translations")
+                    .addHeader("X-API-Key", apiKey)
+                    .post(body);
+            
+            try (okhttp3.Response response = httpclient.newCall(request.build()).execute()) {
+                if (response.isSuccessful()) {
+                    clientAPI.getLogger().info("Created translation key '" + key + "' in project " + "PRACTICE");
+                    
+                    // Add the key to our local translations map
+                    Map<String, String> defaultLangMap = this.translations.get(DEFAULT_LANGUAGE);
+                    if (defaultLangMap != null && !defaultLangMap.containsKey(key)) {
+                        // Create a mutable copy of the map
+                        Map<String, String> mutableMap = new HashMap<>(defaultLangMap);
+                        mutableMap.put(key, defaultValue);
+                        
+                        // Update the translations map with a new immutable map
+                        Map<TranslationLang, Map<String, String>> updatedTranslations = new HashMap<>(this.translations);
+                        updatedTranslations.put(DEFAULT_LANGUAGE, Map.copyOf(mutableMap));
+                        this.translations = Map.copyOf(updatedTranslations);
+                    }
+                    
+                    success = true;
+                } else {
+                    clientAPI.getLogger().warning("Failed to create translation key '" + key + "' in project " + 
+                            "PRACTICE" + ": " + response.code() + " " + response.message());
+                }
+            } catch (IOException e) {
+                clientAPI.getLogger().severe("Error creating translation key '" + key + "' in project " + 
+                        "PRACTICE" + ": " + e.getMessage());
+            }
+       // }
+        
+        return success;
     }
 }
