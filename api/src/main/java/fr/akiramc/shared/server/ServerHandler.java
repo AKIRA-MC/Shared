@@ -2,7 +2,7 @@ package fr.akiramc.shared.server;
 
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.mode.impl.MiniGameMode;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.impl.mode.ModeStatus;
 import fr.akiramc.shared.server.bukkit.impl.mode.game.GameServerData;
@@ -16,7 +16,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.BiConsumer;
 
 /**
  * This interface is used to manage the servers

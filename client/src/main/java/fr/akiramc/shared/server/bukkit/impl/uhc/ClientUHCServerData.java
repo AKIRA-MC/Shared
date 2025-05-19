@@ -1,7 +1,7 @@
 package fr.akiramc.shared.server.bukkit.impl.uhc;
 
 import fr.akiramc.shared.mode.impl.ClientUHCMode;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.server.ServerType;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.ClientBukkitServerData;

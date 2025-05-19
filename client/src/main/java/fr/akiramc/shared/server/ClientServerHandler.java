@@ -11,7 +11,7 @@ import eu.cloudnetservice.driver.service.ServiceInfoSnapshot;
 import eu.cloudnetservice.driver.service.ServiceTask;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.mode.impl.MiniGameMode;
-import fr.akiramc.shared.mode.impl.UHCMode;
+import fr.akiramc.shared.mode.impl.uhc.UHCMode;
 import fr.akiramc.shared.protocol.ProtocolHandler;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
 import fr.akiramc.shared.server.bukkit.impl.game.ClientGameServerData;
