@@ -7,11 +7,14 @@ import com.hazelcast.nio.serialization.DataSerializable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.io.IOException;
+import java.text.Normalizer;
 import java.util.UUID;
 
 @Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class ClientScreenShare implements ScreenShare, DataSerializable {
@@ -20,6 +23,7 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
 
     private UUID from;
     private long addedAt;
+    private ScreenSharePriority priority;
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
@@ -30,6 +34,8 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
         output.writeLong(from.getLeastSignificantBits());
 
         output.writeLong(addedAt);
+
+        output.writeInt(priority.ordinal());
     }
 
     @Override
@@ -37,6 +43,7 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
         player = new UUID(input.readLong(), input.readLong());
         from = new UUID(input.readLong(), input.readLong());
         addedAt = input.readLong();
+        priority = ScreenSharePriority.values()[input.readInt()];
     }
 
     @Override

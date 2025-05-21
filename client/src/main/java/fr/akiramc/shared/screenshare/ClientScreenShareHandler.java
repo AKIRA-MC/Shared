@@ -37,11 +37,19 @@ public class ClientScreenShareHandler implements ScreenShareHandler {
 
     @Override
     public void addScreenShare(UUID player, UUID from) {
-        ClientScreenShare screenShare = new ClientScreenShare(player, from, System.currentTimeMillis());
+        ClientScreenShare screenShare = new ClientScreenShare(player, from, System.currentTimeMillis(), ScreenSharePriority.NORMAL);
         collection.saveScreenShare(screenShare).subscribe();
         this.screenSharesMap.put(player, screenShare);
 
         API.getProtocolHandler().sendPacket(new ScreenShareAddPacket(screenShare));
+    }
+
+    @Override
+    public void saveScreenShare(ScreenShare screenShare) {
+        collection.saveScreenShare(screenShare).subscribe();
+        this.screenSharesMap.put(screenShare.getPlayer(), (ClientScreenShare) screenShare);
+
+        API.getProtocolHandler().sendPacket(new ScreenShareAddPacket((ClientScreenShare) screenShare));
     }
 
     @Override

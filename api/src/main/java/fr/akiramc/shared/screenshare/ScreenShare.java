@@ -8,4 +8,8 @@ public interface ScreenShare {
     UUID getFrom();
 
     long getAddedAt();
+
+    ScreenSharePriority getPriority();
+
+    void setPriority(ScreenSharePriority priority);
 }

@@ -6,6 +6,8 @@ import java.util.UUID;
 public interface ScreenShareHandler {
     void addScreenShare(UUID player, UUID from);
 
+    void saveScreenShare(ScreenShare screenShare);
+
     void removeScreenShare(ScreenShare screenShare);
 
     Collection<ScreenShare> getScreenShares();

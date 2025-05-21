@@ -13,22 +13,12 @@ public class ScreenShareListener implements PacketListener {
     @IncomingPacketHandler
     public void onAdd(ScreenShareAddPacket packet) {
         ClientScreenShare screenShare = packet.getScreenShare();
-
-        if (screenShareHandler.getScreenSharesMap().containsKey(screenShare.getPlayer())) {
-            return;
-        }
-
         screenShareHandler.getScreenSharesMap().put(screenShare.getPlayer(), screenShare);
     }
 
     @IncomingPacketHandler
     public void onRemove(ScreenShareRemovePacket packet) {
         ClientScreenShare screenShare = packet.getScreenShare();
-
-        if (!screenShareHandler.getScreenSharesMap().containsKey(screenShare.getPlayer())) {
-            return;
-        }
-
         screenShareHandler.getScreenSharesMap().remove(screenShare.getPlayer());
     }
 }
