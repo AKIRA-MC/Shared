@@ -1,9 +1,9 @@
 package fr.akiramc.shared.screenshare;
 
 public enum ScreenSharePriority {
-    HIGH("screenshare_priority.high"),
-    NORMAL("screenshare_priority.normal"),
-    LOW("screenshare_priority.low");
+    HIGH("screenshare_priority_high"),
+    NORMAL("screenshare_priority_normal"),
+    LOW("screenshare_priority_low");
 
     private final String translationKey;
 

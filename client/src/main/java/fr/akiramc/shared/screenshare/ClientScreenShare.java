@@ -47,6 +47,11 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
     }
 
     @Override
+    public ScreenSharePriority getPriority() {
+        return priority == null ? ScreenSharePriority.NORMAL : priority;
+    }
+
+    @Override
     public int hashCode() {
         return player.hashCode();
     }
