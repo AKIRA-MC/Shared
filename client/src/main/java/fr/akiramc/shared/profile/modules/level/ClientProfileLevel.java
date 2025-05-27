@@ -48,10 +48,10 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     @Override
     public int updateExperienceNeeded(int level) {
         if (prestigeLevel >= 10) {
-            return (int) ((0.2 * level) + (0.0006 * Math.pow(level, 2)));
+            return (int) Math.round(0.75 * level + 0.00085 * Math.pow(level, 2));
         }
 
-        return (4 * level + 1) * (int) Math.pow(level, 2);
+        return (int) Math.round((4 * level + 1) * Math.pow(level, 2));
     }
 
     @Override
