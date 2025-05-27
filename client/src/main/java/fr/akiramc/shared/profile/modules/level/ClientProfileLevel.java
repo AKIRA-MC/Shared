@@ -16,11 +16,15 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     private int level;
     private int experience;
     private int experienceNeeded;
+    private int prestigeLevel;
+    private PrestigeType prestigeType;
 
     public ClientProfileLevel() {
         this.level = 1;
         this.experience = 0;
-        this.experienceNeeded = updateExperienceNeeded(level);
+        this.experienceNeeded = updateExperienceNeeded(level + 1);
+        this.prestigeLevel = 0;
+        this.prestigeType = PrestigeType.NONE;
     }
 
     @Override
@@ -28,6 +32,8 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
         output.writeInt(level);
         output.writeInt(experience);
         output.writeInt(experienceNeeded);
+        output.writeInt(prestigeLevel);
+        output.writeInt(prestigeType.ordinal());
     }
 
     @Override
@@ -35,10 +41,25 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
         level = input.readInt();
         experience = input.readInt();
         experienceNeeded = input.readInt();
+        prestigeLevel = input.readInt();
+        prestigeType = PrestigeType.values()[input.readInt()];
     }
 
     @Override
     public int updateExperienceNeeded(int level) {
-        return (int) Math.round(0.00090000 * level * level + 48.25 * level + 51.30);
+        if (prestigeLevel >= 10) {
+            return (int) ((0.2 * level) + (0.0006 * Math.pow(level, 2)));
+        }
+
+        return (4 * level + 1) * (int) Math.pow(level, 2);
+    }
+
+    @Override
+    public int getMaxLevel() {
+        if (prestigeLevel >= 10) {
+            return 1000;
+        }
+
+        return 50;
     }
 }
