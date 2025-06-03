@@ -14,19 +14,24 @@ public enum PracticeSeason {
             "NoDebuff",
             "SkyWars",
             "Random"
+    ), List.of(
+            "SkyWars",
+            "Random"
     ), 1704132000000L, 1767290400000L);
 
     private final int id;
     private final String name;
     private final List<String> ladders;
+    private final List<String> unrankedLadders;
 
     private final long startDate;
     private final long endDate;
 
-    PracticeSeason(int id, String name, List<String> ladders, long startDate, long endDate) {
+    PracticeSeason(int id, String name, List<String> ladders, List<String> unrankedLadders, long startDate, long endDate) {
         this.id = id;
         this.name = name;
         this.ladders = ladders;
+        this.unrankedLadders = unrankedLadders;
         this.startDate = startDate;
         this.endDate = endDate;
     }
