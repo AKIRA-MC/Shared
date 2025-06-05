@@ -23,7 +23,4 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
       
       - name: Publish with Gradle
-        env:
-          akiraBaseUsername: ${{ secrets.AKIRA_BASE_USERNAME }}
-          akiraBasePassword: ${{ secrets.AKIRA_BASE_PASSWORD }}
-        run: gradle akiraPublish
+        run: gradle akiraPublish -PakiraBaseUsername=${{ secrets.AKIRA_BASE_USERNAME }} -PakiraBasePassword=${{ secrets.AKIRA_BASE_PASSWORD }}
