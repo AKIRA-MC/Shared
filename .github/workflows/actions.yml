@@ -10,17 +10,10 @@ jobs:
   build:
     name: Check Compilation
     runs-on: ubuntu-latest
+    container:
+      image: gradle:8.10-jdk23
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Set up JDK
-        uses: actions/setup-java@v4
-        with:
-          java-version: '23'
-          distribution: 'temurin'
-      
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
       
       - name: Publish with Gradle
         run: gradle akiraPublish -PakiraBaseUsername=${{ secrets.AKIRA_BASE_USERNAME }} -PakiraBasePassword=${{ secrets.AKIRA_BASE_PASSWORD }}
