@@ -19,11 +19,11 @@ jobs:
           java-version: '23'
           distribution: 'temurin'
       
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
       
       - name: Publish with Gradle
         env:
           akiraBaseUsername: ${{ secrets.AKIRA_BASE_USERNAME }}
           akiraBasePassword: ${{ secrets.AKIRA_BASE_PASSWORD }}
-        run: ./gradlew akiraPublish
+        run: gradle akiraPublish
