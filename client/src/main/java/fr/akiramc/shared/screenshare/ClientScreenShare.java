@@ -4,6 +4,7 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,6 +25,7 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
     private UUID from;
     private long addedAt;
     private ScreenSharePriority priority;
+    private String note;
 
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
@@ -36,6 +38,8 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
         output.writeLong(addedAt);
 
         output.writeInt(priority.ordinal());
+
+        ObjectDataHelper.writeString(output, note == null ? "$null$" : note);
     }
 
     @Override
@@ -44,6 +48,11 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
         from = new UUID(input.readLong(), input.readLong());
         addedAt = input.readLong();
         priority = ScreenSharePriority.values()[input.readInt()];
+
+        String noteString = ObjectDataHelper.readString(input);
+        if (noteString.equals("$null$")) {
+            note = null;
+        }
     }
 
     @Override
