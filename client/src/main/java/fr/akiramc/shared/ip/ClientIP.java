@@ -48,11 +48,11 @@ public class ClientIP implements IP, DataSerializable {
         output.writeLong(owner.getMostSignificantBits());
         output.writeLong(owner.getLeastSignificantBits());
         ObjectDataHelper.writeString(output, ip);
-        ObjectDataHelper.writeString(output, isp);
-        ObjectDataHelper.writeString(output, country);
-        ObjectDataHelper.writeString(output, region);
-        ObjectDataHelper.writeString(output, city);
-        ObjectDataHelper.writeString(output, zip);
+        ObjectDataHelper.writeString(output, isp == null ? "$$" : isp);
+        ObjectDataHelper.writeString(output, country == null ? "$$" : country);
+        ObjectDataHelper.writeString(output, region == null ? "$$" : region);
+        ObjectDataHelper.writeString(output, city == null ? "$$" : city);
+        ObjectDataHelper.writeString(output, zip == null ? "$$" : zip);
         output.writeInt(asn);
         output.writeLong(date);
     }
@@ -69,5 +69,11 @@ public class ClientIP implements IP, DataSerializable {
         zip = ObjectDataHelper.readString(input);
         asn = input.readInt();
         date = input.readLong();
+
+        if (isp.equals("$$")) isp = null;
+        if (country.equals("$$")) country = null;
+        if (region.equals("$$")) region = null;
+        if (city.equals("$$")) city = null;
+        if (zip.equals("$$")) zip = null;
     }
 }
