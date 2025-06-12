@@ -140,6 +140,10 @@ public class ClientPunishmentHandler implements PunishmentHandler {
 
         if (profile != null) {
             for (Alt alt : profile.getAlts()) {
+                if (alt.isUnlinked()) {
+                    continue;
+                }
+
                 if (punishments.containsKey(alt.getTargetId())) {
                     playerPunishments.addAll(punishments.get(alt.getTargetId()));
                 }
