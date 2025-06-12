@@ -5,6 +5,7 @@ import fr.akiramc.shared.achievement.AchievementHandler;
 import fr.akiramc.shared.event.EventHandler;
 import fr.akiramc.shared.guild.GuildHandler;
 import fr.akiramc.shared.i18n.TranslationHandler;
+import fr.akiramc.shared.ip.IPHandler;
 import fr.akiramc.shared.match.MatchHandler;
 import fr.akiramc.shared.mode.ModeHandler;
 import fr.akiramc.shared.profile.ProfileHandler;
@@ -230,6 +231,10 @@ public class API {
         return implementation.getEventHandler();
     }
 
+    public static IPHandler getIpHandler() {
+        return implementation.getIpHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -325,5 +330,7 @@ public class API {
         ScreenShareHandler getScreenShareHandler();
 
         EventHandler getEventHandler();
+
+        IPHandler getIpHandler();
     }
 }

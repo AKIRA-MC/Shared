@@ -1,4 +1,4 @@
-package fr.akiramc.shared.profile.modules.alts.protocol.packet;
+package fr.akiramc.shared.ip.protocol.packet;
 
 import fr.akiramc.shared.protocol.Packet;
 import lombok.Getter;

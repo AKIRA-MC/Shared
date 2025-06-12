@@ -3,7 +3,6 @@ package fr.akiramc.shared.profile;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ProfileAchievement;
-import fr.akiramc.shared.profile.modules.alts.ProfileAlts;
 import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
@@ -57,20 +56,6 @@ public interface Profile {
     String getDisplayName();
 
     /**
-     * Returns the hash of the current ip of the player
-     *
-     * @return The current ip of the player
-     */
-    String getCurrentIp();
-
-    /**
-     * Returns the hashed ips of the player
-     *
-     * @return The ips of the player
-     */
-    Collection<String> getIps();
-
-    /**
      * The settings of the player
      *
      * @return The settings of the player
@@ -97,13 +82,6 @@ public interface Profile {
      * @return The blocks of the player
      */
     ProfileBlocks getBlocks();
-
-    /**
-     * The alts of the player
-     *
-     * @return The alts of the player
-     */
-    ProfileAlts getAlts();
 
     /**
      * The two factor authentication of the player
@@ -267,14 +245,6 @@ public interface Profile {
      * @param discordId The discord id to set
      */
     void setDiscordId(String discordId);
-
-    /**
-     * Returns if the ip was added and if it the alts should be checked
-     *
-     * @param ip The (non-hashed) ip to add
-     * @return If the ip was added and if it the alts should be checked
-     */
-    boolean setNewIp(String ip);
 
     /**
      * The last time the profile created a server

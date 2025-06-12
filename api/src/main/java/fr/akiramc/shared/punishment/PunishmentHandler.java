@@ -29,18 +29,6 @@ public interface PunishmentHandler {
     Collection<Punishment> getPunishments(UUID uuid);
 
     /**
-     * Get all punishments for a player and their alts synchronously.
-     * This method blocks the calling thread until the data is available.
-     * <p>
-     * The method returns an unmodifiable collection, to edit the collection
-     * use {@link #addPunishment(Punishment)} and {@link #removePunishment(Punishment)}.
-     *
-     * @param uuid The UUID of the player
-     * @return A collection of all punishments for the player and their alts
-     */
-    Collection<Punishment> getAllPunishments(UUID uuid);
-
-    /**
      * Add a punishment to the punishment handler.
      *
      * @param punishment The punishment to add

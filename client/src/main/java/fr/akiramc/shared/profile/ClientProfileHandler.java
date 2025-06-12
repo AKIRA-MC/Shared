@@ -3,9 +3,9 @@ package fr.akiramc.shared.profile;
 import com.hazelcast.map.IMap;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.profile.modules.alts.protocol.listener.AltListener;
-import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltAddPacket;
-import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltRemovePacket;
+import fr.akiramc.shared.ip.protocol.listener.AltListener;
+import fr.akiramc.shared.ip.protocol.packet.ProfileAltAddPacket;
+import fr.akiramc.shared.ip.protocol.packet.ProfileAltRemovePacket;
 import fr.akiramc.shared.profile.practice.WrapperProfileData;
 import fr.akiramc.shared.profile.practice.collection.NameColorCollection;
 import fr.akiramc.shared.profile.practice.collection.ProfileDataCollection;
@@ -141,7 +141,6 @@ public class ClientProfileHandler implements ProfileHandler {
         newProfile.setPlayTime(0);
         newProfile.setLastSeen(timeMillis);
         newProfile.setLastLogin(timeMillis);
-        newProfile.setNewIp(ip);
 
         this.playersCache.putAsync(uniqueId, newProfile);
         this.nameToUUIDCache.putAsync(name.toLowerCase(), uniqueId);
@@ -212,7 +211,7 @@ public class ClientProfileHandler implements ProfileHandler {
             } else {
                 consumer.accept(null);
             }
-        }).exceptionally(throwable -> {
+        }).exceptionally(_ -> {
             consumer.accept(null);
             return null;
         });

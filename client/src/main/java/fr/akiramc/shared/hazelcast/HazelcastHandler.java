@@ -44,6 +44,8 @@ public class HazelcastHandler {
 
     public static final String POLAR_PROFILES = "polar_profiles";
 
+    public static final String ALT_PROFILES_MAP = "alt_profiles";
+
     private final ClientAPI clientAPI;
     private final HazelcastInstance hzcInstance;
 

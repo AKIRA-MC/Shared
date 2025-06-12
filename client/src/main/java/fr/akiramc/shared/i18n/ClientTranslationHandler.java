@@ -8,12 +8,14 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.i18n.wrapper.WrapperProject;
 import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.util.json.PostProcessAdapterFactory;
+import lombok.Getter;
 import okhttp3.*;
 
 import java.io.IOException;
 import java.time.Duration;
 import java.util.*;
 
+@Getter
 public class ClientTranslationHandler implements TranslationHandler {
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()

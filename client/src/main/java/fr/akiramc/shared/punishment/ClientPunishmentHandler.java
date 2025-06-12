@@ -4,23 +4,20 @@ import com.hazelcast.map.IMap;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.hazelcast.HazelcastHandler;
-import fr.akiramc.shared.profile.Profile;
-import fr.akiramc.shared.profile.modules.alts.Alt;
+import fr.akiramc.shared.ip.alt.Alt;
+import fr.akiramc.shared.ip.profile.AltProfile;
 import fr.akiramc.shared.protocol.ProtocolHandler;
-import fr.akiramc.shared.protocol.discord.Channel;
-import fr.akiramc.shared.protocol.discord.DiscordMessagePacket;
-import fr.akiramc.shared.protocol.discord.Field;
 import fr.akiramc.shared.punishment.protocol.listener.PunishmentListener;
 import fr.akiramc.shared.punishment.protocol.packet.PunishmentAddPacket;
 import fr.akiramc.shared.punishment.protocol.packet.PunishmentRemovePacket;
 import fr.akiramc.shared.punishment.protocol.packet.PunishmentUpdatePacket;
 import fr.akiramc.shared.server.bukkit.BukkitServerType;
-import fr.akiramc.shared.util.TimeUtil;
 import lombok.Getter;
 
-import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
-import java.util.*;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Getter
@@ -48,27 +45,6 @@ public class ClientPunishmentHandler implements PunishmentHandler {
 
         if (punishments.containsKey(uuid)) {
             playerPunishments.addAll(punishments.get(uuid));
-        }
-
-        return playerPunishments;
-    }
-
-    @Override
-    public Collection<Punishment> getAllPunishments(UUID uuid) {
-        List<Punishment> playerPunishments = new ArrayList<>();
-
-        if (punishments.containsKey(uuid)) {
-            playerPunishments.addAll(punishments.get(uuid));
-        }
-
-        Profile profile = clientAPI.getProfileHandler().loadProfile(uuid);
-
-        if (profile != null) {
-            for (Alt alt : profile.getAlts().getAlts()) {
-                if (punishments.containsKey(alt.getUniqueId())) {
-                    playerPunishments.addAll(punishments.get(alt.getUniqueId()));
-                }
-            }
         }
 
         return playerPunishments;
@@ -160,12 +136,12 @@ public class ClientPunishmentHandler implements PunishmentHandler {
             playerPunishments.addAll(punishments.get(uuid));
         }
 
-        Profile profile = clientAPI.getProfileHandler().loadProfile(uuid);
+        AltProfile profile = clientAPI.getIpHandler().loadAltProfile(uuid);
 
         if (profile != null) {
-            for (Alt alt : profile.getAlts().getAlts()) {
-                if (punishments.containsKey(alt.getUniqueId())) {
-                    playerPunishments.addAll(punishments.get(alt.getUniqueId()));
+            for (Alt alt : profile.getAlts()) {
+                if (punishments.containsKey(alt.getTargetId())) {
+                    playerPunishments.addAll(punishments.get(alt.getTargetId()));
                 }
             }
         }

@@ -1,4 +1,4 @@
-package fr.akiramc.shared.profile.modules.alts.event;
+package fr.akiramc.shared.ip.alt.event;
 
 import fr.akiramc.shared.event.Event;
 

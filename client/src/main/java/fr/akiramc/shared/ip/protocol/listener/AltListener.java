@@ -1,9 +1,9 @@
-package fr.akiramc.shared.profile.modules.alts.protocol.listener;
+package fr.akiramc.shared.ip.protocol.listener;
 
 import fr.akiramc.shared.ClientAPI;
-import fr.akiramc.shared.profile.modules.alts.event.AltEvent;
-import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltAddPacket;
-import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltRemovePacket;
+import fr.akiramc.shared.ip.alt.event.AltEvent;
+import fr.akiramc.shared.ip.protocol.packet.ProfileAltAddPacket;
+import fr.akiramc.shared.ip.protocol.packet.ProfileAltRemovePacket;
 import fr.akiramc.shared.protocol.IncomingPacketHandler;
 import fr.akiramc.shared.protocol.PacketListener;
 import lombok.RequiredArgsConstructor;

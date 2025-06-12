@@ -5,6 +5,7 @@ import com.google.common.util.concurrent.MoreExecutors;
 import fr.akiramc.shared.achievement.ClientAchievementHandler;
 import fr.akiramc.shared.cup.CupHandler;
 import fr.akiramc.shared.event.ClientEventHandler;
+import fr.akiramc.shared.ip.ClientIPHandler;
 import fr.akiramc.shared.polar.PolarHandler;
 import fr.akiramc.shared.guild.ClientGuildHandler;
 import fr.akiramc.shared.guild.protocol.delete.GuildDeleteListener;
@@ -76,11 +77,12 @@ public class ClientAPI implements API.Implementation {
     private final CupHandler cupHandler;
 
     private final ListeningScheduledExecutorService executorService;
-    private final TranslationHandler translationHandler;
+    private final ClientTranslationHandler translationHandler;
     private final ClientModeHandler modeHandler;
     private final ClientAchievementHandler achievementHandler;
     private final ClientScreenShareHandler screenShareHandler;
     private final ClientEventHandler eventHandler;
+    private final ClientIPHandler ipHandler;
 
     private final String ip;
     private final int port;
@@ -115,6 +117,7 @@ public class ClientAPI implements API.Implementation {
         this.modeHandler = new ClientModeHandler(this);
         this.achievementHandler = new ClientAchievementHandler();
         this.screenShareHandler = new ClientScreenShareHandler(this);
+        this.ipHandler = new ClientIPHandler(this);
 
         this.registerPackets();
     }

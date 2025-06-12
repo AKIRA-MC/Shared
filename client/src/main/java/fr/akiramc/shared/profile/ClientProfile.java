@@ -4,15 +4,11 @@ import com.google.gson.annotations.SerializedName;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
-import com.mongodb.client.model.Filters;
 import fr.akiramc.shared.API;
 import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
-import fr.akiramc.shared.profile.modules.alts.ClientAlt;
-import fr.akiramc.shared.profile.modules.alts.ClientProfileAlts;
-import fr.akiramc.shared.profile.modules.alts.protocol.packet.ProfileAltAddPacket;
 import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
@@ -27,7 +23,6 @@ import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.ClientProfile2fa;
 import fr.akiramc.shared.rank.Rank;
-import fr.akiramc.shared.util.HashUtils;
 import fr.akiramc.shared.util.ObjectDataHelper;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,8 +30,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -48,14 +41,10 @@ public class ClientProfile implements Profile, DataSerializable {
     private UUID uniqueId;
     private String name;
 
-    private String currentIp = null;
-    private List<String> ips = new ArrayList<>();
-
     private ClientProfileSettings settings = new ClientProfileSettings();
     private ClientProfileRanks ranks = new ClientProfileRanks();
     private ClientProfileFriends friends = new ClientProfileFriends();
     private ClientProfileBlocks blocks = new ClientProfileBlocks();
-    private ClientProfileAlts alts = new ClientProfileAlts();
     private ClientProfile2fa twoFactor = new ClientProfile2fa();
     private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
     private ClientProfileInventory inventory = new ClientProfileInventory();
@@ -107,72 +96,16 @@ public class ClientProfile implements Profile, DataSerializable {
     }
 
     @Override
-    public boolean setNewIp(String ip) {
-        String hash = HashUtils.hash(ip);
-
-        if (currentIp == null || !currentIp.equals(hash)) {
-            currentIp = hash;
-            if (!ips.contains(hash)) {
-                ips.add(hash);
-            }
-            this.updateAlts();
-            return true;
-        }
-        return false;
-    }
-
-    public void updateAlts() {
-        ClientAPI clientAPI = ClientAPI.getInstance();
-        if (this.currentIp == null || this.currentIp.isEmpty()) {
-            return;
-        }
-
-        if (ClientAPI.DEV || ClientAPI.BETA) {
-            return;
-        }
-
-        List<ClientProfile> profiles = clientAPI.getMongoHandler().getProfileCollection()
-                .find(ClientProfile.class, Filters.eq("currentIp", this.currentIp))
-                .collectList().block();
-
-        if (profiles == null) {
-            return;
-        }
-
-        for (ClientProfile profile : profiles) {
-            if (profile.getUniqueId().equals(uniqueId) || profile.getAlts().isAlt(uniqueId)) {
-                continue;
-            }
-
-            long matchedTime = System.currentTimeMillis();
-            profile.getAlts().addAlt(new ClientAlt(uniqueId, currentIp, matchedTime));
-            this.getAlts().addAlt(new ClientAlt(profile.getUniqueId(), currentIp, matchedTime));
-
-            API.getProtocolHandler().sendPacket(new ProfileAltAddPacket(uniqueId, profile.getUniqueId()));
-
-            clientAPI.getProfileHandler().saveProfile(profile);
-        }
-    }
-
-    @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(uniqueId.getMostSignificantBits());
         output.writeLong(uniqueId.getLeastSignificantBits());
 
         ObjectDataHelper.writeString(output, name);
 
-        ObjectDataHelper.writeString(output, currentIp == null ? "" : currentIp);
-
-        output.writeInt(ips.size());
-        for (String ip : ips) {
-            ObjectDataHelper.writeString(output, ip);
-        }
-
         settings.writeData(output);
         ranks.writeData(output);
         friends.writeData(output);
         blocks.writeData(output);
-        alts.writeData(output);
         twoFactor.writeData(output);
         blacklists.writeData(output);
         inventory.writeData(output);
@@ -210,21 +143,10 @@ public class ClientProfile implements Profile, DataSerializable {
 
         name = ObjectDataHelper.readString(input);
 
-        currentIp = ObjectDataHelper.readString(input);
-        if (currentIp.isEmpty()) {
-            currentIp = null;
-        }
-
-        int ipsSize = input.readInt();
-        for (int i = 0; i < ipsSize; i++) {
-            ips.add(ObjectDataHelper.readString(input));
-        }
-
         settings.readData(input);
         ranks.readData(input);
         friends.readData(input);
         blocks.readData(input);
-        alts.readData(input);
         twoFactor.readData(input);
         blacklists.readData(input);
         inventory.readData(input);
