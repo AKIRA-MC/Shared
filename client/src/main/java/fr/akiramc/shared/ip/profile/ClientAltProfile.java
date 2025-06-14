@@ -22,6 +22,7 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
     private List<ClientAlt> alts = new ArrayList<>();
     private ClientIP lastIp;
     private List<ClientIP> ips = new ArrayList<>();
+    private boolean unlocked = false;
 
     public ClientAltProfile(UUID uniqueId, ClientIP lastIp) {
         this.uniqueId = uniqueId;
@@ -73,13 +74,15 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
             alt.writeData(output);
         }
 
-        ClientIP lastIp = (ClientIP) this.lastIp;
+        ClientIP lastIp = this.lastIp;
         lastIp.writeData(output);
 
         output.writeInt(ips.size());
         for (ClientIP ip : ips) {
             ip.writeData(output);
         }
+
+        output.writeBoolean(unlocked);
     }
 
     @Override
@@ -95,7 +98,7 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
         }
 
         lastIp = new ClientIP();
-        ((ClientIP) lastIp).readData(input);
+        lastIp.readData(input);
 
         int ipCount = input.readInt();
         ips = new ArrayList<>(ipCount);
@@ -104,5 +107,16 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
             ip.readData(input);
             ips.add(ip);
         }
+
+        unlocked = input.readBoolean();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (!(obj instanceof ClientAltProfile clientAltProfile)) {
+            return false;
+        }
+
+        return clientAltProfile.uniqueId.equals(this.uniqueId);
     }
 }

@@ -13,7 +13,6 @@ import fr.akiramc.shared.ip.profile.ClientAltProfile;
 import fr.akiramc.shared.ip.protocol.packet.AltProfileUpdatePacket;
 import fr.akiramc.shared.ip.protocol.packet.ProfileAltAddPacket;
 import fr.akiramc.shared.ip.protocol.packet.ProfileAltRemovePacket;
-import fr.akiramc.shared.profile.protocol.ProfileUpdatePacket;
 import lombok.Getter;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -218,8 +217,8 @@ public class ClientIPHandler implements IPHandler {
         });
     }
 
-    public List<ClientIP> getClientIPsByIP(String ip) {
-        return clientIPCollection.loadClientIPsByIP(ip).collectList().block();
+    public List<ClientAltProfile> getClientIPsByIP(String ip) {
+        return altProfileCollection.loadAltProfilesByIp(ip).collectList().block();
     }
 
     public void saveClientIP(ClientIP clientIP) {
@@ -233,51 +232,36 @@ public class ClientIPHandler implements IPHandler {
         ClientIP newClientIP = gatherIpInformation(clientProfile.getUniqueId(), rawIp);
         saveClientIP(newClientIP);
 
-        // Step 2: Update the profile's lastIp and add IP to ips collection if not already present
         clientProfile.setLastIp(newClientIP);
         if (!clientProfile.containsIp(newClientIP.getIp())) {
             clientProfile.addIp(newClientIP);
         }
+        clientProfile.setUnlocked(false);
 
-        // Step 3: Find all profiles that contain this IP (shared IP users)
-        List<ClientIP> sharedIPs = getClientIPsByIP(newClientIP.getIp());
+        List<ClientAltProfile> altProfiles = getClientIPsByIP(newClientIP.getIp());
 
-        // Step 4: Process each shared IP to find profiles that need to be linked
-        for (ClientIP sharedIP : sharedIPs) {
-            if (!sharedIP.getOwner().equals(clientProfile.getUniqueId())) {
-                // Load the profile that owns this shared IP
-                AltProfile sharedProfile = loadAltProfile(sharedIP.getOwner());
-                if (sharedProfile != null) {
-                    // Link the profiles bidirectionally
-                    linkProfiles(clientProfile, (ClientAltProfile) sharedProfile, newClientIP);
-                }
+        for (ClientAltProfile otherAltProfile : altProfiles) {
+            if (!otherAltProfile.equals(clientProfile)) {
+                linkProfiles(clientProfile, otherAltProfile, newClientIP);
             }
         }
 
-        // Step 5: Save the updated profile
         saveAltProfile(clientProfile);
     }
 
     private void linkProfiles(ClientAltProfile profile1, ClientAltProfile profile2, ClientIP linkedIP) {
         long currentTime = System.currentTimeMillis();
 
-        // Link profile2 as alt to profile1
         linkProfileAsAlt(profile1, profile2.getUniqueId(), linkedIP, currentTime);
-
-        // Link profile1 as alt to profile2 (bidirectional)
         linkProfileAsAlt(profile2, profile1.getUniqueId(), linkedIP, currentTime);
-
-        // Save both profiles
         saveAltProfile(profile2);
     }
 
     private void linkProfileAsAlt(ClientAltProfile profile, UUID targetId, ClientIP linkedIP, long currentTime) {
-        // Check if this alt already exists
         ClientAlt existingAlt = profile.getAlts().stream()
                 .map(alt -> (ClientAlt) alt)
                 .filter(alt -> alt.getTargetId().equals(targetId))
-                .findFirst()
-                .orElse(null);
+                .findFirst().orElse(null);
 
         if (existingAlt != null) {
             existingAlt.setUnlinked(false);
@@ -286,7 +270,6 @@ public class ClientIPHandler implements IPHandler {
 
             existingAlt.setDate(currentTime);
             existingAlt.setLinkedIp(linkedIP);
-            existingAlt.setCount(existingAlt.getCount() + 1);
         } else {
             ClientAlt newAlt = new ClientAlt(targetId, linkedIP);
             profile.addAlt(newAlt);
@@ -308,6 +291,7 @@ public class ClientIPHandler implements IPHandler {
             alt.setUnlinkedDate(System.currentTimeMillis());
             alt.setUnlinkedBy(unlinkedBy);
             alt.setCount(alt.getCount() + 1);
+            profile.setUnlocked(true);
 
             ProfileAltRemovePacket packet = new ProfileAltRemovePacket(profile.getUniqueId(), altUniqueId);
             clientAPI.getProtocolHandler().sendPacket(packet);

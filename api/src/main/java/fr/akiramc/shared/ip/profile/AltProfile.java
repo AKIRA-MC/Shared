@@ -25,4 +25,8 @@ public interface AltProfile {
     void addIp(IP ip);
 
     boolean containsIp(String hashedIp);
+
+    boolean isUnlocked();
+
+    void setUnlocked(boolean unlocked);
 }
