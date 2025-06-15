@@ -47,7 +47,7 @@ public enum PrestigeType {
         return NONE;
     }
 
-    public static PrestigeType findBySymbole(String symbol) {
+    public static PrestigeType findBySymbol(String symbol) {
         for (PrestigeType prestigeType : values()) {
             if (prestigeType.getSymbol().equals(symbol)) {
                 return prestigeType;

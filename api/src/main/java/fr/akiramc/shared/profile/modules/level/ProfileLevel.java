@@ -1,5 +1,9 @@
 package fr.akiramc.shared.profile.modules.level;
 
+import fr.akiramc.shared.util.chat.SharedColor;
+
+import java.util.UUID;
+
 public interface ProfileLevel {
     int getLevel();
 
@@ -9,11 +13,17 @@ public interface ProfileLevel {
 
     void setExperience(int experience);
 
+    void addExperience(int experience);
+
     int getExperienceNeeded();
 
     void setExperienceNeeded(int experienceToNextLevel);
 
     int updateExperienceNeeded(int level);
+
+    int updateMaxLevel(int prestigeLevel);
+
+    int updateMaxLevel();
 
     int getPrestigeLevel();
 
@@ -23,5 +33,7 @@ public interface ProfileLevel {
 
     void setPrestigeType(PrestigeType prestigeType);
 
-    int getMaxLevel();
+    SharedColor getPrestigeColor();
+
+    void setPrestigeColor(SharedColor prestigeColor);
 }
