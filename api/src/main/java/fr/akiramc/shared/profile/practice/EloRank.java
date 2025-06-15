@@ -13,7 +13,7 @@ public enum EloRank {
     GOLD(1500, 1599, SharedColor.GOLD, SharedColor.GOLD, "Gold", ItemStack.builder().type(ItemTypes.GOLD_INGOT).build()),
     PLATINIUM(1600, 1699, SharedColor.WHITE, SharedColor.GRAY, "Platinium", ItemStack.builder().type(ItemTypes.IRON_INGOT).build()),
     EMERALD(1700, 1799, SharedColor.GREEN, SharedColor.DARK_GREEN, "Emerald", ItemStack.builder().type(ItemTypes.EMERALD).build()),
-    SAPPHIRE(1800, 1899, SharedColor.BLUE, SharedColor.DARK_BLUE, "Sapphire", ItemStack.builder().type(ItemTypes.LAPIS_LAZULI).build()),
+    SAPPHIRE(1800, 1899, SharedColor.BLUE, SharedColor.DARK_BLUE, "Sapphire", ItemStack.builder().type(ItemTypes.BLUE_DYE).build()),
     DIAMOND(1900, 1999, SharedColor.AQUA, SharedColor.BLUE, "Diamond", ItemStack.builder().type(ItemTypes.DIAMOND).build()),
     MASTER(2000, 2099, SharedColor.DARK_PURPLE, SharedColor.DARK_PURPLE, "Master", ItemStack.builder().type(ItemTypes.GOLDEN_APPLE).build()),
     GRANDMASTER(2100, 2199, SharedColor.RED, SharedColor.DARK_RED, "Grandmaster", ItemStack.builder().type(ItemTypes.RED_DYE).build()),
