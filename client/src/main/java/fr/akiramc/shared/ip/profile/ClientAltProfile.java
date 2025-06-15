@@ -73,7 +73,7 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
             alt.writeData(output);
         }
 
-        ClientIP lastIp = (ClientIP) this.lastIp;
+        ClientIP lastIp = this.lastIp;
         lastIp.writeData(output);
 
         output.writeInt(ips.size());
@@ -95,7 +95,7 @@ public class ClientAltProfile implements AltProfile, DataSerializable {
         }
 
         lastIp = new ClientIP();
-        ((ClientIP) lastIp).readData(input);
+        lastIp.readData(input);
 
         int ipCount = input.readInt();
         ips = new ArrayList<>(ipCount);
