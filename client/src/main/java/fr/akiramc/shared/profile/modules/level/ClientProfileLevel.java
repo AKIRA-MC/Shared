@@ -3,8 +3,8 @@ package fr.akiramc.shared.profile.modules.level;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.util.chat.SharedColor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
@@ -18,6 +18,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     private int experienceNeeded;
     private int prestigeLevel;
     private PrestigeType prestigeType;
+    private SharedColor prestigeColor;
 
     public ClientProfileLevel() {
         this.level = 1;
@@ -25,6 +26,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
         this.experienceNeeded = updateExperienceNeeded(level + 1);
         this.prestigeLevel = 0;
         this.prestigeType = PrestigeType.NONE;
+        this.prestigeColor = prestigeType.getColor();
     }
 
     @Override
@@ -34,6 +36,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
         output.writeInt(experienceNeeded);
         output.writeInt(prestigeLevel);
         output.writeInt(prestigeType.ordinal());
+        output.writeChar(prestigeColor.getCode());
     }
 
     @Override
@@ -43,6 +46,21 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
         experienceNeeded = input.readInt();
         prestigeLevel = input.readInt();
         prestigeType = PrestigeType.values()[input.readInt()];
+        prestigeColor = SharedColor.getByChar(input.readChar());
+    }
+
+    @Override
+    public void addExperience(int experience) {
+        int newExperience = this.experience + experience;
+
+        while (newExperience >= experienceNeeded && level < updateMaxLevel(prestigeLevel)) {
+            newExperience -= experienceNeeded;
+            level++;
+
+            experienceNeeded = updateExperienceNeeded(level + 1);
+        }
+
+        this.experience = newExperience;
     }
 
     @Override
@@ -55,11 +73,16 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     }
 
     @Override
-    public int getMaxLevel() {
+    public int updateMaxLevel(int prestigeLevel) {
         if (prestigeLevel >= 10) {
             return 1000;
         }
 
         return 50;
+    }
+
+    @Override
+    public int updateMaxLevel() {
+        return updateMaxLevel(prestigeLevel);
     }
 }
