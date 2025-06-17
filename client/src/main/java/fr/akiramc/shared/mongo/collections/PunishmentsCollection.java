@@ -6,8 +6,11 @@ import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
 import fr.akiramc.shared.punishment.ClientPunishment;
 import org.bson.Document;
+import org.bson.conversions.Bson;
+import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.util.Arrays;
 import java.util.UUID;
 
 public class PunishmentsCollection extends MongoCollection {
@@ -21,5 +24,53 @@ public class PunishmentsCollection extends MongoCollection {
 
     public Mono<Document> deletePunishment(UUID id) {
         return delete(Filters.eq("_id", id.toString()));
+    }
+
+    public Mono<Long> countValidPunishments() {
+        long currentTime = System.currentTimeMillis();
+
+        return count(Filters.and(
+                Filters.or(
+                        Filters.not(Filters.exists("valid")),
+                        Filters.eq("valid", true)
+                ),
+                Filters.or(
+                        Filters.eq("duration", "-1"),
+                        Filters.expr(
+                                new Document("$gte", Arrays.asList(
+                                        new Document("$add", Arrays.asList(
+                                                new Document("$toLong", "$creationTime"),
+                                                new Document("$toLong", "$duration")
+                                        )),
+                                        currentTime
+                                ))
+                        )
+                )
+        ));
+    }
+
+    public Flux<ClientPunishment> findValidPunishments(int limit, int skip) {
+        long currentTime = System.currentTimeMillis();
+
+        Bson query = Filters.and(
+                Filters.or(
+                        Filters.not(Filters.exists("valid")),
+                        Filters.eq("valid", true)
+                ),
+                Filters.or(
+                        Filters.eq("duration", "-1"),
+                        Filters.expr(
+                                new Document("$gte", Arrays.asList(
+                                        new Document("$add", Arrays.asList(
+                                                new Document("$toLong", "$creationTime"),
+                                                new Document("$toLong", "$duration")
+                                        )),
+                                        currentTime
+                                ))
+                        ))
+        );
+
+        return Flux.from(collection.find(query).skip(skip).limit(limit).sort(Filters.eq("creationTime", -1)))
+                .map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), ClientPunishment.class));
     }
 }
