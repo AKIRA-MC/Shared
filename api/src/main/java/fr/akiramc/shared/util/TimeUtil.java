@@ -19,7 +19,7 @@ public class TimeUtil {
     public static final Calendar CALENDAR = GregorianCalendar.getInstance();
     public static final long PERMANENT = -1;
     public static final TimeZone TIME_ZONE = TimeZone.getTimeZone("Europe/Paris");
-    public static final SimpleDateFormat FORMAT = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+    public static final SimpleDateFormat FORMAT = new SimpleDateFormat("MMM dd, yyyy 'at' HH:mm");
     public static final SimpleDateFormat TIME_FORMAT = new SimpleDateFormat("HH:mm:ss");
     public static final ThreadLocal<DecimalFormat> SECONDS = ThreadLocal.withInitial(() -> new DecimalFormat("0.#"));
     public static final ThreadLocal<DecimalFormat> TRAILING = ThreadLocal.withInitial(() -> new DecimalFormat("0"));
