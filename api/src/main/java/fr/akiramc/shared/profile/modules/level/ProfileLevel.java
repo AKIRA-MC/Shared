@@ -19,11 +19,11 @@ public interface ProfileLevel {
 
     void setExperienceNeeded(int experienceToNextLevel);
 
-    int updateExperienceNeeded(int level);
+    int getExperienceNeeded(int level);
 
-    int updateMaxLevel(int prestigeLevel);
+    int getMaxLevel(int prestigeLevel);
 
-    int updateMaxLevel();
+    int getMaxLevel();
 
     int getPrestigeLevel();
 

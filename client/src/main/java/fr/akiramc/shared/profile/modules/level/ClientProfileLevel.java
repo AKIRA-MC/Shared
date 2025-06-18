@@ -23,7 +23,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     public ClientProfileLevel() {
         this.level = 1;
         this.experience = 0;
-        this.experienceNeeded = updateExperienceNeeded(level + 1);
+        this.experienceNeeded = getExperienceNeeded(level + 1);
         this.prestigeLevel = 0;
         this.prestigeType = PrestigeType.NONE;
         this.prestigeColor = prestigeType.getColor();
@@ -53,18 +53,18 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     public void addExperience(int experience) {
         int newExperience = this.experience + experience;
 
-        while (newExperience >= experienceNeeded && level < updateMaxLevel(prestigeLevel)) {
+        while (newExperience >= experienceNeeded && level < getMaxLevel(prestigeLevel)) {
             newExperience -= experienceNeeded;
             level++;
 
-            experienceNeeded = updateExperienceNeeded(level + 1);
+            experienceNeeded = getExperienceNeeded(level + 1);
         }
 
         this.experience = newExperience;
     }
 
     @Override
-    public int updateExperienceNeeded(int level) {
+    public int getExperienceNeeded(int level) {
         if (prestigeLevel >= 10) {
             return (int) Math.round(0.75 * level + 0.00085 * Math.pow(level, 2));
         }
@@ -73,7 +73,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     }
 
     @Override
-    public int updateMaxLevel(int prestigeLevel) {
+    public int getMaxLevel(int prestigeLevel) {
         if (prestigeLevel >= 10) {
             return 1000;
         }
@@ -82,7 +82,7 @@ public class ClientProfileLevel implements ProfileLevel, DataSerializable {
     }
 
     @Override
-    public int updateMaxLevel() {
-        return updateMaxLevel(prestigeLevel);
+    public int getMaxLevel() {
+        return getMaxLevel(prestigeLevel);
     }
 }
