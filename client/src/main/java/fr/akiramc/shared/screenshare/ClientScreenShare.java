@@ -27,6 +27,14 @@ public class ClientScreenShare implements ScreenShare, DataSerializable {
     private ScreenSharePriority priority;
     private String note;
 
+    public ClientScreenShare(UUID player, UUID from, ScreenSharePriority priority) {
+        this.player = player;
+        this.from = from;
+        this.priority = priority;
+        this.addedAt = System.currentTimeMillis();
+        this.note = null;
+    }
+
     @Override
     public void writeData(ObjectDataOutput output) throws IOException {
         output.writeLong(player.getMostSignificantBits());
