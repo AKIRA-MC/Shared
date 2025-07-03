@@ -76,6 +76,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
     private boolean vpnBypass = false;
 
+    private boolean choseLang = false;
+
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
         this.name = name;
@@ -135,6 +137,7 @@ public class ClientProfile implements Profile, DataSerializable {
         ObjectDataHelper.writeString(output, lang == null ? "fr" : lang.identifier());
 
         output.writeBoolean(vpnBypass);
+        output.writeBoolean(choseLang);
     }
 
     @Override
@@ -197,6 +200,12 @@ public class ClientProfile implements Profile, DataSerializable {
         lang = TranslationLang.getFromIdentifier(langId);
 
         this.vpnBypass = input.readBoolean();
+
+        try {
+            this.choseLang = input.readBoolean();
+        } catch (IOException e) {
+            this.choseLang = false;
+        }
     }
 
     public void postProcess() {

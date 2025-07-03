@@ -355,4 +355,8 @@ public interface Profile {
      * @param vpnBypass If the player is bypassing the vpn check
      */
     void setVpnBypass(boolean vpnBypass);
+
+    boolean isChoseLang();
+
+    void setChoseLang(boolean choseLang);
 }
