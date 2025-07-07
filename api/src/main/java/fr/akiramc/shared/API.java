@@ -18,6 +18,7 @@ import fr.akiramc.shared.screenshare.ScreenShareHandler;
 import fr.akiramc.shared.server.ServerHandler;
 import fr.akiramc.shared.server.bukkit.queue.QueueHandler;
 import fr.akiramc.shared.statistics.StatisticsHandler;
+import fr.akiramc.shared.tickets.TicketHandler;
 
 import java.util.logging.Logger;
 
@@ -235,6 +236,10 @@ public class API {
         return implementation.getIpHandler();
     }
 
+    public static TicketHandler getTicketHandler() {
+        return implementation.getTicketHandler();
+    }
+
     /**
      * This interface is used to get the different handlers of the API
      */
@@ -332,5 +337,7 @@ public class API {
         EventHandler getEventHandler();
 
         IPHandler getIpHandler();
+
+        TicketHandler getTicketHandler();
     }
 }

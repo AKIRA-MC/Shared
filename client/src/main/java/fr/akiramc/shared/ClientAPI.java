@@ -42,6 +42,7 @@ import fr.akiramc.shared.server.protocol.network.NetworkUpdatePacket;
 import fr.akiramc.shared.server.protocol.queue.*;
 import fr.akiramc.shared.server.protocol.send.SendPlayerPacket;
 import fr.akiramc.shared.statistics.ClientStatisticsHandler;
+import fr.akiramc.shared.tickets.ClientTicketHandler;
 import fr.akiramc.shared.twofactor.ClientTwoFactorHandler;
 import fr.akiramc.shared.util.IPUtil;
 import fr.akiramc.shared.util.concurrent.CombinedExecutor;
@@ -83,6 +84,7 @@ public class ClientAPI implements API.Implementation {
     private final ClientScreenShareHandler screenShareHandler;
     private final ClientEventHandler eventHandler;
     private final ClientIPHandler ipHandler;
+    private final ClientTicketHandler ticketHandler;
 
     private final String ip;
     private final int port;
@@ -118,6 +120,7 @@ public class ClientAPI implements API.Implementation {
         this.achievementHandler = new ClientAchievementHandler();
         this.screenShareHandler = new ClientScreenShareHandler(this);
         this.ipHandler = new ClientIPHandler(this);
+        this.ticketHandler = new ClientTicketHandler(this);
 
         this.registerPackets();
     }
