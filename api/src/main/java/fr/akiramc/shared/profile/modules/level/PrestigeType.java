@@ -5,7 +5,7 @@ import fr.akiramc.shared.util.chat.SharedColor;
 public enum PrestigeType {
     NONE(0, "", SharedColor.GRAY),
     ONE(1, "✰", SharedColor.WHITE),
-    TWO(2, "⚓", SharedColor.DARK_BLUE),
+    TWO(2, "⚓", SharedColor.BLUE),
     THREE(3, "✪", SharedColor.GOLD),
     FOUR(4, "✵", SharedColor.AQUA),
     FIVE(5, "❖", SharedColor.DARK_GREEN),
