@@ -154,6 +154,11 @@ public class ClientPunishmentHandler implements PunishmentHandler {
     }
 
     @Override
+    public Punishment loadPunishment(UUID id) {
+        return clientAPI.getMongoHandler().getPunishmentsCollection().loadPunishment(id).block();
+    }
+
+    @Override
     public Punishment createPunishment(PunishmentType type, BukkitServerType serverType, UUID player, UUID executor, String reason) {
         return new ClientPunishment(player, executor, type, serverType, reason, -2L);
     }

@@ -82,6 +82,8 @@ public interface PunishmentHandler {
 
     List<Punishment> getActivePunishmentsWithAlts(UUID uuid);
 
+    Punishment loadPunishment(UUID id);
+
     /**
      * Create a punishment for a player without a duration.
      *

@@ -4,12 +4,15 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.result.UpdateResult;
 import fr.akiramc.shared.mongo.MongoCollection;
 import fr.akiramc.shared.mongo.MongoHandler;
+import fr.akiramc.shared.profile.ClientProfile;
 import fr.akiramc.shared.punishment.ClientPunishment;
+import fr.akiramc.shared.punishment.ClientPunishmentHandler;
 import org.bson.Document;
 import org.bson.conversions.Bson;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
+import java.nio.channels.MembershipKey;
 import java.util.Arrays;
 import java.util.UUID;
 
@@ -72,5 +75,9 @@ public class PunishmentsCollection extends MongoCollection {
 
         return Flux.from(collection.find(query).skip(skip).limit(limit).sort(Filters.eq("creationTime", -1)))
                 .map(document -> GSON.fromJson(document.toJson(JSON_WRITER_SETTINGS), ClientPunishment.class));
+    }
+
+    public Mono<ClientPunishment> loadPunishment(UUID id) {
+        return findOne(ClientPunishment.class, Filters.eq("_id", id.toString()));
     }
 }
