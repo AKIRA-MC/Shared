@@ -153,7 +153,11 @@ public class ClientTranslationHandler implements TranslationHandler {
         }
 
         for (int i = 0; i < placeholders.length; i++) {
-            result = result.replace("{" + i + "}", placeholders[i]);
+            String placeholder = placeholders[i];
+            if (placeholder == null) {
+                placeholder = "null";
+            }
+            result = result.replace("{" + i + "}", placeholder);
         }
 
         return result;
