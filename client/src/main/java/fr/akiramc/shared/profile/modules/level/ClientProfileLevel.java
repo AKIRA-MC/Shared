@@ -3,11 +3,13 @@ package fr.akiramc.shared.profile.modules.level;
 import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
+import fr.akiramc.shared.API;
 import fr.akiramc.shared.util.chat.SharedColor;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.io.IOException;
+import java.util.UUID;
 
 @Getter
 @Setter

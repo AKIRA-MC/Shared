@@ -78,6 +78,8 @@ public class ClientProfile implements Profile, DataSerializable {
 
     private boolean choseLang = false;
 
+    private int loginStreak = 0;
+
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
         this.name = name;
@@ -138,6 +140,7 @@ public class ClientProfile implements Profile, DataSerializable {
 
         output.writeBoolean(vpnBypass);
         output.writeBoolean(choseLang);
+        output.writeInt(loginStreak);
     }
 
     @Override
@@ -205,6 +208,12 @@ public class ClientProfile implements Profile, DataSerializable {
             this.choseLang = input.readBoolean();
         } catch (IOException e) {
             this.choseLang = false;
+        }
+
+        try {
+            this.loginStreak = input.readInt();
+        } catch (IOException e) {
+            this.loginStreak = 0;
         }
     }
 
@@ -274,4 +283,6 @@ public class ClientProfile implements Profile, DataSerializable {
     public int hashCode() {
         return uniqueId.hashCode();
     }
+
+
 }

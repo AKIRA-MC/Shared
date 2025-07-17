@@ -359,4 +359,8 @@ public interface Profile {
     boolean isChoseLang();
 
     void setChoseLang(boolean choseLang);
+
+    void setLoginStreak(int loginStreak);
+
+    int getLoginStreak();
 }
