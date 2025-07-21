@@ -7,8 +7,8 @@ import java.util.List;
 @Getter
 public enum PracticeSeason {
     ONE(1, "I", List.of(
-            "AllStars",
             "UHC",
+            "BuildUHC",
             "CaveUHC",
             "HG-Simulator",
             "NoDebuff",
