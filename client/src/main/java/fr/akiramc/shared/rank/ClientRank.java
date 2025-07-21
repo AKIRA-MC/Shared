@@ -48,6 +48,17 @@ public class ClientRank implements Rank {
     }
 
     @Override
+    public String getPrefix() {
+        if (weight >= RankWeight.VIP && weight <= RankWeight.CUSTOM) {
+            String withoutTwoLastChars = prefix.length() > 2 ? prefix.substring(0, prefix.length() - 2) : prefix;
+            String lastTwoChars = prefix.length() > 2 ? prefix.substring(prefix.length() - 2) : "";
+            return withoutTwoLastChars + " §e✯ " + lastTwoChars;
+        }
+
+        return prefix;
+    }
+
+    @Override
     public int hashCode() {
         return id.hashCode();
     }
