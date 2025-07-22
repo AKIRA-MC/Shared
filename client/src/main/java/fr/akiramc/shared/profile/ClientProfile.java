@@ -18,7 +18,7 @@ import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.level.ClientProfileLevel;
-import fr.akiramc.shared.profile.modules.lootbox.ClientLootBox;
+import fr.akiramc.shared.profile.modules.lootbox.ClientProfileLootBoxes;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
@@ -56,7 +56,7 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileRawData rawData = new ClientProfileRawData();
     private ClientProfileAchievement achievement = new ClientProfileAchievement();
     private ClientProfileCosmetics cosmetics = new ClientProfileCosmetics();
-    private ClientLootBox lootBoxes = new ClientLootBox();
+    private ClientProfileLootBoxes lootBoxes = new ClientProfileLootBoxes();
 
     private long lastLogin = -1L;
     private long lastSeen = -1L;

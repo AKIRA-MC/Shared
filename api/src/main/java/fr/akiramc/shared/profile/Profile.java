@@ -19,7 +19,6 @@ import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
 import fr.akiramc.shared.rank.Rank;
 
-import java.util.Collection;
 import java.util.UUID;
 import java.util.function.Consumer;
 
