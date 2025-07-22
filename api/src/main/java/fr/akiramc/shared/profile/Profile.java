@@ -3,7 +3,6 @@ package fr.akiramc.shared.profile;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ProfileAchievement;
-import fr.akiramc.shared.profile.modules.blacklist.ProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
 import fr.akiramc.shared.profile.modules.data.ProfileRawData;
@@ -89,13 +88,6 @@ public interface Profile {
      * @return The two factor authentication of the player
      */
     Profile2fa getTwoFactor();
-
-    /**
-     * The blacklists of the player
-     *
-     * @return The blacklists of the player
-     */
-    ProfileBlacklists getBlacklists();
 
     /**
      * The inventory of the player

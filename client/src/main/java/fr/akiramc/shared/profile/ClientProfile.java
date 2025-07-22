@@ -9,7 +9,6 @@ import fr.akiramc.shared.ClientAPI;
 import fr.akiramc.shared.guild.Guild;
 import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
-import fr.akiramc.shared.profile.modules.blacklist.ClientProfileBlacklists;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
 import fr.akiramc.shared.profile.modules.data.ClientProfileRawData;
@@ -46,7 +45,6 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileFriends friends = new ClientProfileFriends();
     private ClientProfileBlocks blocks = new ClientProfileBlocks();
     private ClientProfile2fa twoFactor = new ClientProfile2fa();
-    private ClientProfileBlacklists blacklists = new ClientProfileBlacklists();
     private ClientProfileInventory inventory = new ClientProfileInventory();
     private ClientProfileLevel level = new ClientProfileLevel();
     private ClientProfileCoins coins = new ClientProfileCoins();
@@ -111,7 +109,6 @@ public class ClientProfile implements Profile, DataSerializable {
         friends.writeData(output);
         blocks.writeData(output);
         twoFactor.writeData(output);
-        blacklists.writeData(output);
         inventory.writeData(output);
         level.writeData(output);
         coins.writeData(output);
@@ -154,7 +151,6 @@ public class ClientProfile implements Profile, DataSerializable {
         friends.readData(input);
         blocks.readData(input);
         twoFactor.readData(input);
-        blacklists.readData(input);
         inventory.readData(input);
         level.readData(input);
         coins.readData(input);
