@@ -5,12 +5,14 @@ import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ProfileAchievement;
 import fr.akiramc.shared.profile.modules.block.ProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ProfileCoins;
+import fr.akiramc.shared.profile.modules.cosmetic.ProfileCosmetics;
 import fr.akiramc.shared.profile.modules.data.ProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ProfileHeads;
 import fr.akiramc.shared.profile.modules.inventory.ProfileInventory;
 import fr.akiramc.shared.profile.modules.level.ProfileLevel;
+import fr.akiramc.shared.profile.modules.lootbox.ProfileLootBoxes;
 import fr.akiramc.shared.profile.modules.rank.ProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
@@ -139,6 +141,20 @@ public interface Profile {
     ProfileRawData getRawData();
 
     ProfileAchievement getAchievement();
+
+    /**
+     * The cosmetics of the player
+     *
+     * @return The cosmetics of the player
+     */
+    ProfileCosmetics getCosmetics();
+
+    /**
+     * The loot boxes of the player
+     *
+     * @return The loot boxes of the player
+     */
+    ProfileLootBoxes getLootBoxes();
 
     long getLastLogin();
 
