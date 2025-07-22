@@ -11,12 +11,14 @@ import fr.akiramc.shared.i18n.TranslationLang;
 import fr.akiramc.shared.profile.modules.achievement.ClientProfileAchievement;
 import fr.akiramc.shared.profile.modules.block.ClientProfileBlocks;
 import fr.akiramc.shared.profile.modules.coins.ClientProfileCoins;
+import fr.akiramc.shared.profile.modules.cosmetic.ClientProfileCosmetics;
 import fr.akiramc.shared.profile.modules.data.ClientProfileRawData;
 import fr.akiramc.shared.profile.modules.disguise.ClientProfileDisguise;
 import fr.akiramc.shared.profile.modules.friend.ClientProfileFriends;
 import fr.akiramc.shared.profile.modules.heads.ClientProfileHeads;
 import fr.akiramc.shared.profile.modules.inventory.ClientProfileInventory;
 import fr.akiramc.shared.profile.modules.level.ClientProfileLevel;
+import fr.akiramc.shared.profile.modules.lootbox.ClientProfileLootBoxes;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileRanks;
 import fr.akiramc.shared.profile.modules.settings.ClientProfileSettings;
 import fr.akiramc.shared.profile.modules.staff.ClientProfileStaff;
@@ -53,6 +55,8 @@ public class ClientProfile implements Profile, DataSerializable {
     private ClientProfileDisguise disguise = new ClientProfileDisguise();
     private ClientProfileRawData rawData = new ClientProfileRawData();
     private ClientProfileAchievement achievement = new ClientProfileAchievement();
+    private ClientProfileCosmetics cosmetics = new ClientProfileCosmetics();
+    private ClientProfileLootBoxes lootBoxes = new ClientProfileLootBoxes();
 
     private long lastLogin = -1L;
     private long lastSeen = -1L;
@@ -116,6 +120,8 @@ public class ClientProfile implements Profile, DataSerializable {
         disguise.writeData(output);
         rawData.writeData(output);
         achievement.writeData(output);
+        cosmetics.writeData(output);
+        lootBoxes.writeData(output);
 
         output.writeLong(lastLogin);
         output.writeLong(lastSeen);
@@ -158,6 +164,8 @@ public class ClientProfile implements Profile, DataSerializable {
         disguise.readData(input);
         rawData.readData(input);
         achievement.readData(input);
+        cosmetics.readData(input);
+        lootBoxes.readData(input);
 
         lastLogin = input.readLong();
         lastSeen = input.readLong();
