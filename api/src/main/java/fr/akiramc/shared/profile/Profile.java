@@ -22,7 +22,7 @@ import fr.akiramc.shared.rank.Rank;
 import java.util.UUID;
 import java.util.function.Consumer;
 
-/**
+/** 
  * This interface represents the profile of a player
  */
 public interface Profile {
