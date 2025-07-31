@@ -238,7 +238,7 @@ public class ClientTranslationHandler implements TranslationHandler {
             RequestBody body = RequestBody.create(GSON.toJson(requestBody), jsonType);
             
             Request.Builder request = new Request.Builder()
-                    .url(TRANSLATION_URL + "/2/translations")
+                    .url(TRANSLATION_URL + "/3/translations")
                     .addHeader("User-Agent", "AKIRA - Translations")
                     .addHeader("X-API-Key", apiKey)
                     .post(body);
