@@ -27,6 +27,11 @@ public interface ServerUpdater {
      * @return The server id
      */
     default String getServerId(String ip, int port) {
-        return API.getServerHandler().getServerId(ip, port);
+        ServerHandler serverHandler = API.getServerHandler();
+        if (serverHandler.getCurrentFirstServerData() == null || serverHandler.getCurrentFirstServerData().getId() == null) {
+            return API.getServerHandler().getServerId(ip, port);
+        }
+
+        return serverHandler.getCurrentFirstServerData().getId();
     }
 }

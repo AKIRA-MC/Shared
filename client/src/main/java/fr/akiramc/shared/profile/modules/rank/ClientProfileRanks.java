@@ -4,6 +4,8 @@ import com.hazelcast.nio.ObjectDataInput;
 import com.hazelcast.nio.ObjectDataOutput;
 import com.hazelcast.nio.serialization.DataSerializable;
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.server.ServerData;
+import fr.akiramc.shared.server.bukkit.impl.practice.PracticeServerData;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,11 +23,34 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
     private List<ClientProfileGrant> grants = new ArrayList<>();
 
     @Override
+    public boolean isValidOnCurrentServer(ProfileGrant grant) {
+        if (!grant.isActive()) {
+            return false;
+        }
+
+        ServerData currentServerData = API.getServerHandler().getCurrentFirstServerData();
+        if (currentServerData == null) {
+            return true;
+        }
+
+        int weight = grant.getRank().getWeight();
+        if (weight == 1 || weight == 4 || weight == 8) {
+            return !(currentServerData instanceof PracticeServerData);
+        }
+
+        if (weight == 7 || weight == 2) {
+            return currentServerData instanceof PracticeServerData;
+        }
+
+        return true;
+    }
+
+    @Override
     public ProfileGrant getActiveGrant() {
         ProfileGrant toReturn = null;
 
         for (ProfileGrant grant : grants) {
-            if (grant.isActive() && !grant.getRank().isInvisible()) {
+            if (grant.isActive() && !grant.getRank().isInvisible() && isValidOnCurrentServer(grant)) {
                 if (toReturn == null || grant.getRank().getWeight() > toReturn.getRank().getWeight()) {
                     toReturn = grant;
                 }
@@ -44,7 +69,7 @@ public class ClientProfileRanks implements ProfileRanks, DataSerializable {
     public Collection<ProfileGrant> getActiveGrants() {
         List<ProfileGrant> list = new ArrayList<>();
         for (ClientProfileGrant grant : grants) {
-            if (grant.isActive()) {
+            if (grant.isActive() && isValidOnCurrentServer(grant)) {
                 list.add(grant);
             }
         }

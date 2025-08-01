@@ -11,6 +11,8 @@ public interface ProfileRanks {
      */
     Collection<ProfileGrant> getAllGrants();
 
+    boolean isValidOnCurrentServer(ProfileGrant grant);
+
     /**
      * Returns the active grant of the player
      *

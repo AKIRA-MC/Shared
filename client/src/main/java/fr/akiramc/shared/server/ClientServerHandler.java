@@ -59,6 +59,7 @@ public class ClientServerHandler implements ServerHandler {
     private ServerUpdater serverUpdater;
     private boolean cloudNet;
     private boolean stopped;
+    private ServerData currentFirstServerData = null;
 
     public ClientServerHandler(String ip, int port, ClientAPI clientAPI) {
         this.ip = ip;

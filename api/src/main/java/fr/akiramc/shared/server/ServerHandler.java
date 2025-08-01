@@ -311,4 +311,6 @@ public interface ServerHandler {
      * @return The unique identifier of the creator or null if the creator is not set
      */
     UUID getCreator();
+
+    ServerData getCurrentFirstServerData();
 }

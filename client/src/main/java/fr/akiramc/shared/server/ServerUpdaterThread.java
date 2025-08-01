@@ -40,6 +40,9 @@ public class ServerUpdaterThread {
 
         if (serverHandler.getServerUpdater() != null) {
             ServerData serverData = serverHandler.getServerUpdater().updateServer();
+            if (serverHandler.getCurrentFirstServerData() == null) {
+                serverHandler.setCurrentFirstServerData(serverData);
+            }
             serverHandler.updateServer(serverData);
 
             if (first) {

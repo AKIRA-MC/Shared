@@ -52,7 +52,10 @@ public class ClientRank implements Rank {
         if (weight >= RankWeight.VIP && weight <= RankWeight.CUSTOM) {
             String withoutTwoLastChars = prefix.length() > 2 ? prefix.substring(0, prefix.length() - 2) : prefix;
             String lastTwoChars = prefix.length() > 2 ? prefix.substring(prefix.length() - 2) : "";
-            return withoutTwoLastChars + " §e✯" + lastTwoChars;
+
+            char character = weight == RankWeight.VIP ? '✩' : weight == RankWeight.VIP_PLUS ? '✫' : '✰';
+
+            return withoutTwoLastChars + " §e" + character + lastTwoChars;
         }
 
         return prefix;
