@@ -17,7 +17,7 @@ public enum PracticeSeason {
     ), List.of(
             "SkyWars",
             "Random"
-    ), 1704132000000L, 1767290400000L);
+    ), 1755705600000L,  	1759939200000L);
 
     private final int id;
     private final String name;
