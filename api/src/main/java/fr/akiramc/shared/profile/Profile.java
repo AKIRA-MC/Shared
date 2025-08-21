@@ -19,6 +19,7 @@ import fr.akiramc.shared.profile.modules.staff.ProfileStaff;
 import fr.akiramc.shared.profile.modules.twofactor.Profile2fa;
 import fr.akiramc.shared.rank.Rank;
 
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -370,4 +371,14 @@ public interface Profile {
     void setLoginStreak(int loginStreak);
 
     int getLoginStreak();
+
+    List<String> getUnlockedRoles();
+
+    void addUnlockedRole(String role);
+
+    void removeUnlockedRole(String role);
+
+    int getPracticeStatsReset();
+
+    void setPracticeStatsReset(int practiceStatsReset);
 }

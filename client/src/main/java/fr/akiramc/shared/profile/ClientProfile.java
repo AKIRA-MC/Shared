@@ -31,6 +31,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -81,6 +83,10 @@ public class ClientProfile implements Profile, DataSerializable {
     private boolean choseLang = false;
 
     private int loginStreak = 0;
+
+    private List<String> unlockedRoles = new ArrayList<>();
+
+    private int practiceStatsReset = 0;
 
     public ClientProfile(UUID uniqueId, String name) {
         this.uniqueId = uniqueId;
@@ -144,6 +150,13 @@ public class ClientProfile implements Profile, DataSerializable {
         output.writeBoolean(vpnBypass);
         output.writeBoolean(choseLang);
         output.writeInt(loginStreak);
+
+        output.writeInt(unlockedRoles.size());
+        for (String role : unlockedRoles) {
+            ObjectDataHelper.writeString(output, role);
+        }
+
+        output.writeInt(practiceStatsReset);
     }
 
     @Override
@@ -219,6 +232,15 @@ public class ClientProfile implements Profile, DataSerializable {
         } catch (IOException e) {
             this.loginStreak = 0;
         }
+
+        unlockedRoles = new ArrayList<>();
+        int unlockedRolesSize = input.readInt();
+        for (int i = 0; i < unlockedRolesSize; i++) {
+            String role = ObjectDataHelper.readString(input);
+            unlockedRoles.add(role);
+        }
+
+        practiceStatsReset = input.readInt();
     }
 
     public void postProcess() {
@@ -281,6 +303,18 @@ public class ClientProfile implements Profile, DataSerializable {
     @Override
     public boolean isDisguiseProfile() {
         return ClientAPI.getInstance().getProfileHandler().getDisguiseFakeProfilesUniqueId().containsKey(this.uniqueId);
+    }
+
+    @Override
+    public void addUnlockedRole(String role) {
+        if (!unlockedRoles.contains(role)) {
+            unlockedRoles.add(role);
+        }
+    }
+
+    @Override
+    public void removeUnlockedRole(String role) {
+        unlockedRoles.remove(role);
     }
 
     @Override
