@@ -8,9 +8,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum LootBoxRarity {
 
-    COMMON("Common", SharedColor.GREEN),
-    RARE("Rare", SharedColor.BLUE),
-    LEGENDARY("Legendary", SharedColor.GOLD),
+    COMMON("Classic", SharedColor.GREEN),
+    RARE("Épique", SharedColor.DARK_PURPLE),
+    LEGENDARY("Légendaire", SharedColor.GOLD),
     ;
 
     public static final LootBoxRarity DEFAULT = COMMON;

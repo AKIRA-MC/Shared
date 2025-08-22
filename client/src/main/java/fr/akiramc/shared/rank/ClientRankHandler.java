@@ -1,11 +1,15 @@
 package fr.akiramc.shared.rank;
 
 import fr.akiramc.shared.ClientAPI;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.rank.ClientProfileGrant;
 import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
 import fr.akiramc.shared.rank.protocol.RankPacketListener;
 import fr.akiramc.shared.rank.protocol.RankRemovePacket;
 import fr.akiramc.shared.rank.protocol.RankUpdatePacket;
+import fr.akiramc.shared.rank.shop.ShopItem;
+import fr.akiramc.shared.rank.shop.ShopReward;
+import fr.akiramc.shared.rank.shop.packet.PurchasePacket;
 import lombok.Getter;
 
 import java.util.*;
@@ -24,6 +28,8 @@ public class ClientRankHandler implements RankHandler {
         RankPacketListener rankPacketListener = new RankPacketListener(this);
         this.clientAPI.getProtocolHandler().registerAdapter(RankUpdatePacket.class, rankPacketListener);
         this.clientAPI.getProtocolHandler().registerAdapter(RankRemovePacket.class, rankPacketListener);
+
+        this.clientAPI.getProtocolHandler().registerAdapter(PurchasePacket.class, null);
 
         this.refreshRanks();
     }
@@ -75,5 +81,17 @@ public class ClientRankHandler implements RankHandler {
     @Override
     public ProfileGrant getDefaultGrant() {
         return this.defaultGrant;
+    }
+
+    @Override
+    public void handlePurchase(Profile profile, ShopItem shopItem) {
+        ShopReward shopReward = ShopReward.getByShopItem(shopItem);
+        if (shopReward != null) {
+            shopReward.getAction().accept(profile);
+            clientAPI.getProfileHandler().saveProfile(profile);
+        }
+
+        PurchasePacket purchasePacket = new PurchasePacket(profile.getUniqueId(), shopItem);
+        clientAPI.getProtocolHandler().sendPacket(purchasePacket);
     }
 }

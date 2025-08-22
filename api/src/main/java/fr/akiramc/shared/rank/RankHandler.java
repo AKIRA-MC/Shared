@@ -1,7 +1,9 @@
 package fr.akiramc.shared.rank;
 
 import fr.akiramc.shared.API;
+import fr.akiramc.shared.profile.Profile;
 import fr.akiramc.shared.profile.modules.rank.ProfileGrant;
+import fr.akiramc.shared.rank.shop.ShopItem;
 
 import java.util.Collection;
 
@@ -59,4 +61,6 @@ public interface RankHandler {
      * @return The default grant for a profile.
      */
     ProfileGrant getDefaultGrant();
+
+    void handlePurchase(Profile profile, ShopItem shopItem);
 }
