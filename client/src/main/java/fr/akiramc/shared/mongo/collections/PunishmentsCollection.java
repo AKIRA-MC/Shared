@@ -33,6 +33,7 @@ public class PunishmentsCollection extends MongoCollection {
         long currentTime = System.currentTimeMillis();
 
         return count(Filters.and(
+                Filters.eq("type", "BAN"),
                 Filters.or(
                         Filters.not(Filters.exists("valid")),
                         Filters.eq("valid", true)
@@ -56,6 +57,7 @@ public class PunishmentsCollection extends MongoCollection {
         long currentTime = System.currentTimeMillis();
 
         Bson query = Filters.and(
+                Filters.eq("type", "BAN"),
                 Filters.or(
                         Filters.not(Filters.exists("valid")),
                         Filters.eq("valid", true)
