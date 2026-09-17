@@ -90,8 +90,9 @@ public class ClientIPHandler implements IPHandler {
         try {
             // Get API key from environment variable
             String apiKey = System.getenv("V4_KEY");
-            if (apiKey == null || apiKey.isEmpty()) {
-                throw new RuntimeException("V4_KEY environment variable is not set");
+            if (apiKey == null || apiKey.isBlank()) {
+                // No v4Guard key: keep the IP hash (alts/bans still work), skip geolocation
+                return new ClientIP(owner, getIPHash(rawIp), "Unknown", "Unknown", null, null, null, 0);
             }
 
             // Build the API URL
