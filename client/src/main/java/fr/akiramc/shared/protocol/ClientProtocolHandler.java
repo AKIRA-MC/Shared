@@ -14,6 +14,7 @@ import org.redisson.config.Config;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.HashMap;
+import java.util.Objects;
 import java.util.Map;
 
 @Getter
@@ -31,7 +32,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.clientAPI = clientAPI;
 
         Config config = new Config();
-        config.useClusterServers().addNodeAddress("redis://" + ip + ":6379").setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
+        config.useClusterServers().addNodeAddress("redis://" + ip + ":" + Objects.requireNonNullElse(System.getenv("REDIS_PORT"), "6379")).setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
 
         this.client = Redisson.create(config);
         this.topic = this.client.getTopic(ClientAPI.DEV ? "shared-client-dev" : ClientAPI.BETA ? "shared-client-beta" : "shared-client");
