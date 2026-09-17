@@ -62,7 +62,7 @@ public class HazelcastHandler {
         // Client network config
         ClientNetworkConfig networkConfig = config.getNetworkConfig();
         networkConfig.getAutoDetectionConfig().setEnabled(false);
-        networkConfig.addAddress(clientAPI.getIp());
+        networkConfig.addAddress(java.util.Objects.requireNonNullElse(System.getenv("INFRA_HOST"), clientAPI.getIp()));
 
         // Client connection strategy config
         ClientConnectionStrategyConfig connectionStrategyConfig = config.getConnectionStrategyConfig();

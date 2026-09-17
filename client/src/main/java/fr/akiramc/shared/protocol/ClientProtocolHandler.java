@@ -32,7 +32,7 @@ public class ClientProtocolHandler implements ProtocolHandler {
         this.clientAPI = clientAPI;
 
         Config config = new Config();
-        config.useClusterServers().addNodeAddress("redis://" + ip + ":" + Objects.requireNonNullElse(System.getenv("REDIS_PORT"), "6379")).setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
+        config.useClusterServers().addNodeAddress("redis://" + Objects.requireNonNullElse(System.getenv("INFRA_HOST"), ip) + ":" + Objects.requireNonNullElse(System.getenv("REDIS_PORT"), "6379")).setPassword(System.getenv("AKIRA_KEY").split(":")[1]);
 
         this.client = Redisson.create(config);
         this.topic = this.client.getTopic(ClientAPI.DEV ? "shared-client-dev" : ClientAPI.BETA ? "shared-client-beta" : "shared-client");
