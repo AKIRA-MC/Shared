@@ -6,18 +6,22 @@
 
 The common layer behind every AKIRA server: profiles, ranks, punishments, guilds, matches, stats and the messaging between them.
 
-[![Build](https://img.shields.io/github/actions/workflow/status/AKIRA-MC/Shared/actions.yml?branch=main&style=flat-square&label=build)](https://github.com/AKIRA-MC/Shared/actions)
-[![Commits](https://img.shields.io/github/commit-activity/t/AKIRA-MC/Shared?style=flat-square&label=commits)](https://github.com/AKIRA-MC/Shared/commits/main)
-[![Last commit](https://img.shields.io/github/last-commit/AKIRA-MC/Shared?style=flat-square)](https://github.com/AKIRA-MC/Shared/commits/main)
-[![Contributors](https://img.shields.io/github/contributors/AKIRA-MC/Shared?style=flat-square)](https://github.com/AKIRA-MC/Shared/graphs/contributors)
-[![Java](https://img.shields.io/badge/java-23-orange?style=flat-square)](https://openjdk.org/projects/jdk/23/)
-[![License](https://img.shields.io/github/license/AKIRA-MC/Shared?style=flat-square)](LICENSE)
+<a href="https://github.com/AKIRA-MC/Shared/commits/main"><img src="https://img.shields.io/github/commit-activity/t/AKIRA-MC/Shared?style=for-the-badge&label=commits&color=E8213F&labelColor=18181B" alt="Commits" /></a>
+<a href="https://github.com/AKIRA-MC/Shared/graphs/contributors"><img src="https://img.shields.io/github/contributors/AKIRA-MC/Shared?style=for-the-badge&color=E8213F&labelColor=18181B" alt="Contributors" /></a>
+<a href="https://github.com/AKIRA-MC/Shared/stargazers"><img src="https://img.shields.io/github/stars/AKIRA-MC/Shared?style=for-the-badge&color=E8213F&labelColor=18181B" alt="Stars" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4A63FF?style=for-the-badge&labelColor=18181B" alt="MIT" /></a>
+<br/>
+<img src="https://img.shields.io/badge/Java_23-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 23" />
+<img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+<img src="https://img.shields.io/badge/Hazelcast-2C7FF4?style=for-the-badge" alt="Hazelcast" />
+<img src="https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white" alt="Redis" />
+<a href="https://github.com/AKIRA-MC"><img src="https://img.shields.io/badge/part_of-AKIRA-E8213F?style=for-the-badge&logo=github&logoColor=white&labelColor=18181B" alt="Part of AKIRA" /></a>
 
 </div>
 
 ---
 
-Part of [AKIRA](https://github.com/AKIRA-MC). Every server on the network, game server or proxy, talks to players and to each other through this library.
+Part of [AKIRA](https://github.com/AKIRA-MC). Every server on the network, game server or proxy, talked to players and to each other through this library.
 
 ## Modules
 
@@ -51,7 +55,7 @@ Requires JDK 23 (preview features enabled).
 Shaded jars land in `api/build/libs` and `client/build/libs`.
 
 > [!NOTE]
-> Some dependencies (`akira-injector`, a patched CloudNet `driver-api`) live on AKIRA's private Maven repository. Without credentials, you'll need to install them in `mavenLocal()` yourself or swap them out.
+> Some dependencies (`akira-injector`, a patched CloudNet `driver-api`) were hosted on AKIRA's Maven repository, which is offline now. To build, install them in `mavenLocal()` yourself or swap them out.
 
 ## Contributors
 
