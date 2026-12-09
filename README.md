@@ -17,7 +17,7 @@ The common layer behind every AKIRA server: profiles, ranks, punishments, guilds
 
 ---
 
-AKIRA is a French Minecraft network (UHC, Practice, Lobby…). Every server on it, whether Spigot, Velocity or a standalone service, talks to players and to each other through this library. It's published as is: real production code, written since 2023 by a small team, not a polished framework.
+Part of [AKIRA](https://github.com/AKIRA-MC). Every server on the network, game server or proxy, talks to players and to each other through this library.
 
 ## Modules
 
